@@ -14,31 +14,31 @@ function Write-Logged { process { $line = "   $_"; $line | Out-File -Append -Enc
 
 function Read-Checks {   # t_failure_check.sql's name=value lines, as a table
     $values = @{}
-    Step "   read the run log" "reporting_test" "tests/sql/t_failure_check.sql" |
+    Invoke-SqlStep "   read the run log" "reporting_test" "tests/sql/t_failure_check.sql" |
         ForEach-Object { if ($_ -match "^(\w+)=(.*)$") { $values[$Matches[1]] = $Matches[2] } }
     return $values
 }
 function Test-FailedRun([string]$wrapper, [int]$code, [string]$page) {
-    Expect ($code -ne 0) "${wrapper}: exit code is not 0 (got $code)"
+    Assert-Check ($code -ne 0) "${wrapper}: exit code is not 0 (got $code)"
     $c = Read-Checks
-    Expect ($c["last_status"] -eq "failed") "${wrapper}: the run is recorded as failed at once (got '$($c["last_status"])')"
-    Expect ($c["last_finished_recorded"] -eq "true") "${wrapper}: the failed run has an end time"
-    Expect ($c["runs_left_running"] -eq "0") "${wrapper}: no run left marked running"
-    Expect ($c["patient_copy_rows"] -eq "0") "${wrapper}: no copied patient names left behind"
+    Assert-Check ($c["last_status"] -eq "failed") "${wrapper}: the run is recorded as failed at once (got '$($c["last_status"])')"
+    Assert-Check ($c["last_finished_recorded"] -eq "true") "${wrapper}: the failed run has an end time"
+    Assert-Check ($c["runs_left_running"] -eq "0") "${wrapper}: no run left marked running"
+    Assert-Check ($c["patient_copy_rows"] -eq "0") "${wrapper}: no copied patient names left behind"
     $html = (Get-Content $page) -join "`n"
-    Expect ($html -match "USE WITH CARE") "${wrapper}: the trust-check page says USE WITH CARE"
-    Expect ($html -match "<li>Last refresh run: run \d+: failed") "${wrapper}: the page names the failed refresh"
+    Assert-Check ($html -match "USE WITH CARE") "${wrapper}: the trust-check page says USE WITH CARE"
+    Assert-Check ($html -match "<li>Last refresh run: run \d+: failed") "${wrapper}: the page names the failed refresh"
     Save-Snapshot "snapshot_after_$wrapper.txt"
-    Expect (-not (Compare-Object (Lines "$dir/snapshot_good.txt") (Lines "$dir/snapshot_after_$wrapper.txt"))) `
+    Assert-Check (-not (Compare-Object (Get-NonEmptyLines "$dir/snapshot_good.txt") (Get-NonEmptyLines "$dir/snapshot_after_$wrapper.txt"))) `
         "${wrapper}: reporting tables unchanged (still the last good refresh)"
 }
 function Save-Snapshot([string]$name) {
-    Step "   snapshot the reporting tables" "reporting_test" "tests/sql/t_answers_snapshot.sql" |
+    Invoke-SqlStep "   snapshot the reporting tables" "reporting_test" "tests/sql/t_answers_snapshot.sql" |
         Out-File -Encoding utf8 "$dir/$name"
 }
 
 New-TestCopies
-Step "7. A good refresh first" "reporting_test" "sql/03_reporting/04_refresh.sql" | Out-Null
+Invoke-SqlStep "7. A good refresh first" "reporting_test" "sql/03_reporting/04_refresh.sql" | Out-Null
 Save-Snapshot "snapshot_good.txt"
 
 Write-Host "8. Windows: run_refresh.ps1, forced to fail inside the build"
@@ -55,12 +55,12 @@ Write-Host "10. Linux: run_refresh.sh, normal run (the nightly job on a Linux se
 & docker compose exec -T -e REPORTING_DB=reporting_test -e "REPORTS_DIR=$dir/linux" db `
     sh /lab/scripts/run_refresh.sh 2>&1 | Write-Logged
 $code = $LASTEXITCODE
-Expect ($code -eq 0) "run_refresh.sh: a normal run exits 0 (got $code)"
-Expect ((Read-Checks)["last_status"] -eq "succeeded") "run_refresh.sh: a normal run is recorded as succeeded"
+Assert-Check ($code -eq 0) "run_refresh.sh: a normal run exits 0 (got $code)"
+Assert-Check ((Read-Checks)["last_status"] -eq "succeeded") "run_refresh.sh: a normal run is recorded as succeeded"
 Save-Snapshot "snapshot_after_linux_success.txt"
-Expect (-not (Compare-Object (Lines "$dir/snapshot_good.txt") (Lines "$dir/snapshot_after_linux_success.txt"))) `
+Assert-Check (-not (Compare-Object (Get-NonEmptyLines "$dir/snapshot_good.txt") (Get-NonEmptyLines "$dir/snapshot_after_linux_success.txt"))) `
     "run_refresh.sh: same data, same tables as the good refresh"
 
 Remove-TestCopies "11. Delete both test databases"
 Test-ClinicalUnchanged "12. Fingerprint the REAL clinical database" "$dir/fingerprint_after_failure_test.txt"
-Finish
+Complete-Checks

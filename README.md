@@ -199,7 +199,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run_indexes_only.ps1 -Scale x4
 powershell -ExecutionPolicy Bypass -File scripts\run_indexes_only.ps1 -Scale x12
 ```
 
-Results: `evidence/indexes_only/<scale>/`; the comparison is in `docs/measurement_report.md` ("The simpler alternative, measured").
+Results: `evidence/copy_no_indexes/<scale>/` (before the indexes) and `evidence/indexes_only/<scale>/` (after); the comparison is in `docs/measurement_report.md` ("The simpler alternative, measured").
 
 ## Trust check: can I quote these numbers today? (improvement beyond the brief)
 

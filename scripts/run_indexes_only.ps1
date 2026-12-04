@@ -17,7 +17,7 @@ $dir = "evidence/indexes_only/$Scale"
 New-Item -ItemType Directory -Force $dir | Out-Null
 $psql = @("compose", "exec", "-T", "db", "psql", "-X", "-U", $AdminUser, "-v", "ON_ERROR_STOP=1")
 
-function Run([string]$label, [string[]]$cmd, [string]$file) {
+function Invoke-Step([string]$label, [string[]]$cmd, [string]$file) {
     Write-Host $label
     $out = & docker @cmd 2>&1 | ForEach-Object { "$_" }
     $code = $LASTEXITCODE
@@ -25,34 +25,34 @@ function Run([string]$label, [string[]]$cmd, [string]$file) {
     if ($code -ne 0) { throw "STOPPED: '$label' failed (exit $code). See $dir/$file" }
     return $out
 }
-function Time-Set([string]$set) {
+function Measure-QuerySet([string]$set) {
     & powershell -ExecutionPolicy Bypass -File scripts\run_timings.ps1 -Scale $Scale -Set $set
     if ($LASTEXITCODE -ne 0) { throw "STOPPED: timing set '$set' failed (exit $LASTEXITCODE)" }
 }
-function Lines([string]$path) { Get-Content $path | ForEach-Object { $_.TrimEnd() } | Where-Object { $_ -ne "" } }
+function Get-NonEmptyLines([string]$path) { Get-Content $path | ForEach-Object { $_.TrimEnd() } | Where-Object { $_ -ne "" } }
 
-Run "1/7 Fingerprint the REAL clinical data (before)" `
+Invoke-Step "1/7 Fingerprint the REAL clinical data (before)" `
     ($psql + @("-d", $ClinicalDb, "-f", "sql/00_setup/source_fingerprint.sql")) "fingerprint_before.txt" | Out-Null
 # The copy holds a full copy of the patient data: it is deleted whatever happens (finally), so a failed load or
 # index build never leaves patient records behind in clinical_test.
 $ok = $false
 try {
-    Run "2/7 Create the throwaway copy clinical_test" `
+    Invoke-Step "2/7 Create the throwaway copy clinical_test" `
         ($psql + @("-d", $ClinicalDb, "-f", "tests/sql/h0_create_test_dbs.sql")) "" | Out-Null
-    Run "3/7 Load it at $Scale (supplied schema.sql and load.sql, unchanged)" `
+    Invoke-Step "3/7 Load it at $Scale (supplied schema.sql and load.sql, unchanged)" `
         ($psql + @("-d", "clinical_test", "-f", "/lab/schema.sql")) "load_schema.txt" | Out-Null
-    Run "    load.sql from /lab/scaled/$Scale" @("compose", "exec", "-T", "-w", "/lab/scaled/$Scale", "db", "psql", "-X",
+    Invoke-Step "    load.sql from /lab/scaled/$Scale" @("compose", "exec", "-T", "-w", "/lab/scaled/$Scale", "db", "psql", "-X",
         "-U", $AdminUser, "-v", "ON_ERROR_STOP=1", "-d", "clinical_test", "-f", "/lab/load.sql") "load_data.txt" | Out-Null
-    Run "    fresh statistics (the same VACUUM the index step runs)" `
+    Invoke-Step "    fresh statistics (the same VACUUM the index step runs)" `
         ($psql + @("-d", "clinical_test", "-f", "sql/06_alternatives/prepare_copy.sql")) "" | Out-Null
 
     Write-Host "4/7 Time Q1-Q4 on the copy as it is, no extra indexes (same harness as the baseline)"
-    Time-Set "copy_no_indexes"
-    Run "5/7 Add the indexes (build time and size recorded)" `
+    Measure-QuerySet "copy_no_indexes"
+    Invoke-Step "5/7 Add the indexes (build time and size recorded)" `
         ($psql + @("-d", "clinical_test", "-f", "sql/06_alternatives/indexes_only.sql")) "indexes.txt" |
         Select-String "Time:|total_added|ix_alt" | ForEach-Object { Write-Host "   $_" }
     Write-Host "6/7 Time Q1-Q4 on the indexed copy"
-    Time-Set "indexes_only"
+    Measure-QuerySet "indexes_only"
     $ok = $true
 } catch {
     Write-Host $_
@@ -60,8 +60,8 @@ try {
     Write-Host "7/7 Delete the copy, fingerprint the REAL clinical data again"
     & docker @psql -d $ClinicalDb -f tests/sql/h9_drop_test_dbs.sql 2>&1 | Out-Null
 }
-Run "    fingerprint after" ($psql + @("-d", $ClinicalDb, "-f", "sql/00_setup/source_fingerprint.sql")) "fingerprint_after.txt" | Out-Null
-$same = -not (Compare-Object (Lines "$dir/fingerprint_before.txt") (Lines "$dir/fingerprint_after.txt"))
+Invoke-Step "    fingerprint after" ($psql + @("-d", $ClinicalDb, "-f", "sql/00_setup/source_fingerprint.sql")) "fingerprint_after.txt" | Out-Null
+$same = -not (Compare-Object (Get-NonEmptyLines "$dir/fingerprint_before.txt") (Get-NonEmptyLines "$dir/fingerprint_after.txt"))
 $verdict = if ($same) { "IDENTICAL" } else { "DIFFERENT" }
 "clinical fingerprint before vs after the indexes-only test: $verdict" | Out-File -Encoding utf8 "$dir/fingerprint_compare.txt"
 Write-Host "   clinical fingerprint before vs after: $verdict"

@@ -104,3 +104,7 @@ $csv = Join-Path $outDir "summary.csv"
 $rows | Export-Csv -NoTypeInformation -Encoding utf8 $csv
 Write-Host "`nSummary written to $csv"
 $rows | Format-Table question, scale, runs_completed, cold_ms, median_warm_ms, p95_warm_ms, worst_warm_ms, status -AutoSize
+# A query that errored or hit the 10-minute limit is in the summary, and the run as a whole fails, so a
+# calling script cannot report success on missing timings.
+$failed = @($rows | Where-Object { $_.status -ne "ok" })
+if ($failed.Count) { Write-Warning "$($failed.Count) question(s) did not finish cleanly: see summary.csv"; exit 1 }

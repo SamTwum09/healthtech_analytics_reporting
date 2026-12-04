@@ -3,7 +3,7 @@ SET
 SET
 UPDATE 0
 INSERT 0 1
-== Refresh run 63 started
+== Refresh run 66 started
 CREATE FUNCTION
 CREATE FUNCTION
 CREATE FUNCTION
@@ -32,7 +32,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 2.6 s]
+      [stage: 2.8 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -94,20 +94,20 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 0.9 s]
+      [people: 0.8 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 1.4 s]
+      [visits: keys and flags: 1.6 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 0.8 s]
+      [readmission: default: 1.0 s]
 SELECT 34589
       [readmission: literal: 0.3 s]
 INSERT 0 138688
@@ -118,13 +118,13 @@ INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 5.4 s]
+      [link tables + bills: 3.7 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 1.5 s]
+      [summaries: 1.4 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -159,7 +159,7 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-     63 | succeeded | 00:00:16.849093
+     66 | succeeded | 00:00:15.708663
 (1 row)
 
-== Refresh run 63 succeeded
+== Refresh run 66 succeeded

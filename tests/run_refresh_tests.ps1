@@ -11,19 +11,19 @@ $admin   = @("compose", "exec", "-T", "db", "psql", "-X", "-U", $AdminUser)     
 $etl     = @("compose", "exec", "-T", "db", "psql", "-X", "-U", "reporting_etl")     # the pipeline: refreshes
 $analyst = @("compose", "exec", "-T", "db", "psql", "-X", "-U", "reporting_analyst") # what analysts see
 
-function Save([string]$name, [string[]]$cmd) {
+function Save-Output([string]$name, [string[]]$cmd) {
     $out = & docker @cmd 2>&1 | ForEach-Object { "$_" }
     $out | Out-File -Encoding utf8 "$dir/$name"
     return $out
 }
 
 Write-Host "1/4 Re-run test: snapshot, refresh again, snapshot"
-Save "snapshot_before.txt" ($analyst + @("-d", "reporting", "-f", "tests/sql/t_answers_snapshot.sql")) | Out-Null
-$o = Save "rerun_refresh.txt" ($etl + @("-d", "reporting", "-v", "ON_ERROR_STOP=1", "-f", "sql/03_reporting/04_refresh.sql"))
-Expect (($o -join "`n") -match "succeeded") "the re-run refresh succeeds"
-Save "snapshot_after.txt"  ($analyst + @("-d", "reporting", "-f", "tests/sql/t_answers_snapshot.sql")) | Out-Null
-$d1 = Compare-Object (Lines "$dir/snapshot_before.txt") (Lines "$dir/snapshot_after.txt")
-Expect (-not $d1) "re-run gives identical tables (snapshot_before.txt = snapshot_after.txt)"
+Save-Output "snapshot_before.txt" ($analyst + @("-d", "reporting", "-f", "tests/sql/t_answers_snapshot.sql")) | Out-Null
+$o = Save-Output "rerun_refresh.txt" ($etl + @("-d", "reporting", "-v", "ON_ERROR_STOP=1", "-f", "sql/03_reporting/04_refresh.sql"))
+Assert-Check (($o -join "`n") -match "succeeded") "the re-run refresh succeeds"
+Save-Output "snapshot_after.txt"  ($analyst + @("-d", "reporting", "-f", "tests/sql/t_answers_snapshot.sql")) | Out-Null
+$d1 = Compare-Object (Get-NonEmptyLines "$dir/snapshot_before.txt") (Get-NonEmptyLines "$dir/snapshot_after.txt")
+Assert-Check (-not $d1) "re-run gives identical tables (snapshot_before.txt = snapshot_after.txt)"
 
 Write-Host "2/4 + 3/4 Two refreshes at once, and an analyst's report during the build (about 40 seconds)"
 # No double quotes or brackets: PowerShell 5 mangles them.
@@ -33,14 +33,14 @@ $script = 'psql -X -U reporting_etl -d reporting -q -f sql/03_reporting/04_refre
           'sleep 5; echo == REPORT DURING THE BUILD, as reporting_analyst:; ' +
           'psql -X -U reporting_analyst -d reporting -f tests/sql/t_reader_probe.sql; ' +
           'wait; echo == FIRST REFRESH, end of its output:; tail -3 /tmp/first_refresh.txt'
-$o = Save "concurrency_and_readers.txt" @("compose", "exec", "-T", "db", "sh", "-c", $script)
+$o = Save-Output "concurrency_and_readers.txt" @("compose", "exec", "-T", "db", "sh", "-c", $script)
 $o | ForEach-Object { Write-Host "    $_" }
 $t = $o -join "`n"
-Expect ($t -match "SKIPPED") "a second refresh started during the first is skipped"
-Expect ($t -match "q1_visits_in_live_table") "a report during the build gets an answer"
-Expect ($t -match "Refresh run \d+ succeeded") "the first refresh still succeeds"
-Save "refresh_log.txt" ($admin + @("-d", "reporting", "-f", "tests/sql/t_refresh_log.sql")) | Out-Null
+Assert-Check ($t -match "SKIPPED") "a second refresh started during the first is skipped"
+Assert-Check ($t -match "q1_visits_in_live_table") "a report during the build gets an answer"
+Assert-Check ($t -match "Refresh run \d+ succeeded") "the first refresh still succeeds"
+Save-Output "refresh_log.txt" ($admin + @("-d", "reporting", "-f", "tests/sql/t_refresh_log.sql")) | Out-Null
 
 Write-Host "4/4 Clinical database fingerprint"
 Test-ClinicalUnchanged "Fingerprint the REAL clinical database" "$dir/fingerprint_after_refresh_tests.txt"
-Finish
+Complete-Checks

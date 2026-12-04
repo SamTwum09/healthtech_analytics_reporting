@@ -39,7 +39,7 @@ So the **transactions** protect the figures, and the **lock** removes the race a
 
 ## Consequences
 
-- **Buys:** anyone can start a refresh without checking first (worst case, a logged skip); reports never freeze (tested: 1.2 ms during a build, on the previous data); a failed build leaves last night's data in place.
+- **Buys:** anyone can start a refresh without checking first (worst case, a logged skip); reports never freeze (tested: 1.4 ms during a build, on the previous data); a failed build leaves last night's data in place.
 - **Costs:** a second run started by mistake is skipped, not queued; indexes and constraints are built on every new copy; disk briefly holds two copies of the rebuilt tables.
 - **If I am wrong:** a very long ad-hoc query at swap time makes the swap retry 3 times (5 s timeout each) and fail, so that night's data is one day old, and the log and trust check say so.
 - **Survives:** the 02:00 job and a manual run together (one skips: `evidence/refresh_tests/concurrency_and_readers.txt`); a crash mid-build (lock released, half-built copies dropped next run, readers on last night's data); a report during the swap (it waits a moment: the swap took 0.0–0.2 s in every measured run); growth to 12× and beyond (the build lengthens; readers never wait for it).

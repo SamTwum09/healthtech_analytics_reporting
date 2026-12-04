@@ -6,14 +6,14 @@
 New-Item -ItemType Directory -Force $dir | Out-Null
 $failures = New-Object System.Collections.ArrayList
 
-function Expect([bool]$ok, [string]$what) {   # record one check; the run fails at the end if any check failed
+function Assert-Check([bool]$ok, [string]$what) {   # record one check; the run fails at the end if any check failed
     $word = if ($ok) { "pass" } else { "FAIL" }
     Write-Host "   ${word}: $what"
     "   ${word}: $what" | Out-File -Append -Encoding utf8 $log
     if (-not $ok) { [void]$failures.Add($what) }
 }
 
-function Finish {   # exit 0 only if every check passed
+function Complete-Checks {   # exit 0 only if every check passed
     $result = if ($failures.Count -eq 0) { "RESULT: PASS" } else { "RESULT: FAIL ($($failures -join '; '))" }
     Write-Host $result
     $result | Out-File -Append -Encoding utf8 $log
@@ -22,7 +22,7 @@ function Finish {   # exit 0 only if every check passed
 
 # Run one SQL file; stop the whole test if it fails. Reporting databases run as the pipeline login
 # reporting_etl; the clinical databases as the admin login.
-function Step([string]$label, [string]$db, [string]$file, [string[]]$extra = @()) {
+function Invoke-SqlStep([string]$label, [string]$db, [string]$file, [string[]]$extra = @()) {
     Write-Host $label
     "`n######## $label" | Out-File -Append -Encoding utf8 $log
     $user = if ($db -like "reporting*") { "reporting_etl" } else { $AdminUser }
@@ -33,7 +33,7 @@ function Step([string]$label, [string]$db, [string]$file, [string[]]$extra = @()
     return $out
 }
 
-function Lines([string]$path) {   # non-empty lines, trailing spaces removed
+function Get-NonEmptyLines([string]$path) {   # non-empty lines, trailing spaces removed
     Get-Content $path | ForEach-Object { $_.TrimEnd() } | Where-Object { $_ -ne "" }
 }
 
@@ -41,20 +41,20 @@ function Lines([string]$path) {   # non-empty lines, trailing spaces removed
 # and reporting_test linked to it with empty reporting tables. The real databases are not touched.
 function New-TestCopies {
     $toTestDb = @("-v", "reporting_db=reporting_test")
-    Step "1. Create empty throwaway clinical_test"         $ClinicalDb      "tests/sql/h0_create_test_dbs.sql" | Out-Null
-    Step "2. Supplied schema.sql into clinical_test"       "clinical_test"  "schema.sql" | Out-Null
-    Step "3. Supplied load.sql into clinical_test"         "clinical_test"  "load.sql" | Out-Null
-    Step "4. Setup reporting_test linked to clinical_test" "clinical_test"  "sql/03_reporting/01_setup.sql" $toTestDb | Out-Null
-    Step "5. Persistent tables in reporting_test"          "reporting_test" "sql/03_reporting/02_ddl_persistent.sql" | Out-Null
-    Step "6. Rebuilt tables in reporting_test"             "reporting_test" "sql/03_reporting/03_ddl_rebuilt.sql" | Out-Null
+    Invoke-SqlStep "1. Create empty throwaway clinical_test"         $ClinicalDb      "tests/sql/h0_create_test_dbs.sql" | Out-Null
+    Invoke-SqlStep "2. Supplied schema.sql into clinical_test"       "clinical_test"  "schema.sql" | Out-Null
+    Invoke-SqlStep "3. Supplied load.sql into clinical_test"         "clinical_test"  "load.sql" | Out-Null
+    Invoke-SqlStep "4. Setup reporting_test linked to clinical_test" "clinical_test"  "sql/03_reporting/01_setup.sql" $toTestDb | Out-Null
+    Invoke-SqlStep "5. Persistent tables in reporting_test"          "reporting_test" "sql/03_reporting/02_ddl_persistent.sql" | Out-Null
+    Invoke-SqlStep "6. Rebuilt tables in reporting_test"             "reporting_test" "sql/03_reporting/03_ddl_rebuilt.sql" | Out-Null
 }
 
 function Remove-TestCopies([string]$label) {
-    Step $label $ClinicalDb "tests/sql/h9_drop_test_dbs.sql" | Out-Null
+    Invoke-SqlStep $label $ClinicalDb "tests/sql/h9_drop_test_dbs.sql" | Out-Null
 }
 
 # Fingerprint the REAL clinical database into $path and check it matches evidence/fingerprint_before.txt.
 function Test-ClinicalUnchanged([string]$label, [string]$path) {
-    Step $label $ClinicalDb "sql/00_setup/source_fingerprint.sql" | Out-File -Encoding utf8 $path
-    Expect (-not (Compare-Object (Lines "evidence/fingerprint_before.txt") (Lines $path))) "real clinical fingerprint unchanged"
+    Invoke-SqlStep $label $ClinicalDb "sql/00_setup/source_fingerprint.sql" | Out-File -Encoding utf8 $path
+    Assert-Check (-not (Compare-Object (Get-NonEmptyLines "evidence/fingerprint_before.txt") (Get-NonEmptyLines $path))) "real clinical fingerprint unchanged"
 }

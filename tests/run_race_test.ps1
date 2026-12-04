@@ -9,7 +9,7 @@ $log = "$dir/$OutName"
 . (Join-Path $PSScriptRoot "_test_common.ps1")
 "Race test, $(Get-Date -Format 'yyyy-MM-dd HH:mm')" | Out-File -Encoding utf8 $log
 
-function Race([string]$label, [string]$extraVar) {
+function Start-Race([string]$label, [string]$extraVar) {
     Write-Host $label
     "`n######## $label" | Out-File -Append -Encoding utf8 $log
     # No double quotes or brackets: PowerShell 5 mangles them.
@@ -24,18 +24,18 @@ function Race([string]$label, [string]$extraVar) {
 }
 
 New-TestCopies
-Step "7. Refresh once (normal)"                        "reporting_test" "sql/03_reporting/04_refresh.sql" | Out-Null
+Invoke-SqlStep "7. Refresh once (normal)"                        "reporting_test" "sql/03_reporting/04_refresh.sql" | Out-Null
 # Without the lock the outcome depends on timing (a deadlock once, both succeeding once): recorded, not asserted.
-Race "8. TWO REFRESHES AT ONCE, WITHOUT THE LOCK"      "-v test_skip_lock=1" | Out-Null
-Step "9. Check data and log after the unguarded race"  "reporting_test" "tests/sql/h7_race_check.sql" |
+Start-Race "8. TWO REFRESHES AT ONCE, WITHOUT THE LOCK"      "-v test_skip_lock=1" | Out-Null
+Invoke-SqlStep "9. Check data and log after the unguarded race"  "reporting_test" "tests/sql/h7_race_check.sql" |
     ForEach-Object { Write-Host "   $_" }
-$o = Race "10. TWO REFRESHES AT ONCE, WITH THE LOCK"   ""
+$o = Start-Race "10. TWO REFRESHES AT ONCE, WITH THE LOCK"   ""
 $t = $o -join "`n"
-Expect (($t -match "SKIPPED") -and ($t -match "succeeded")) "with the lock: one run succeeds, the other is skipped"
-$o = Step "11. Check data and log after the guarded race" "reporting_test" "tests/sql/h7_race_check.sql"
+Assert-Check (($t -match "SKIPPED") -and ($t -match "succeeded")) "with the lock: one run succeeds, the other is skipped"
+$o = Invoke-SqlStep "11. Check data and log after the guarded race" "reporting_test" "tests/sql/h7_race_check.sql"
 $o | ForEach-Object { Write-Host "   $_" }
-Expect (($o -join "`n") -match "R1 RESULT: PASS") "after the guarded race the data matches the source"
+Assert-Check (($o -join "`n") -match "R1 RESULT: PASS") "after the guarded race the data matches the source"
 Remove-TestCopies "12. Delete both test databases"
 Test-ClinicalUnchanged "13. Fingerprint the REAL clinical database" "$dir/fingerprint_after_race_test.txt"
 Write-Host "Full output: $log"
-Finish
+Complete-Checks

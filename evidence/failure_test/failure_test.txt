@@ -1,16 +1,16 @@
-﻿Failure test, 2026-12-04 10:23
+﻿Failure test, 2026-12-04 10:38
 
 ######## 1. Create empty throwaway clinical_test
-DROP DATABASE
-DROP DATABASE
 psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
+DROP DATABASE
 psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
+DROP DATABASE
 CREATE DATABASE
 == Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
 
 ######## 2. Supplied schema.sql into clinical_test
-psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
 DROP SCHEMA
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
 CREATE SCHEMA
 SET
 CREATE TABLE
@@ -25,25 +25,25 @@ CREATE TABLE
 ######## 3. Supplied load.sql into clinical_test
 Timing is on.
 SET
-Time: 0.343 ms
+Time: 0.394 ms
 COPY 12
-Time: 4.012 ms
+Time: 3.837 ms
 COPY 33
-Time: 2.773 ms
+Time: 2.505 ms
 COPY 318
-Time: 4.659 ms
+Time: 5.778 ms
 COPY 40520
-Time: 240.679 ms
+Time: 209.576 ms
 COPY 138688
-Time: 1346.085 ms (00:01.346)
+Time: 962.121 ms
 COPY 255612
-Time: 2438.710 ms (00:02.439)
+Time: 2812.560 ms (00:02.813)
 COPY 126377
-Time: 890.326 ms
+Time: 844.941 ms
 COPY 136612
-Time: 715.471 ms
+Time: 780.138 ms
 ANALYZE
-Time: 767.571 ms
+Time: 1125.442 ms (00:01.125)
  table_name  | count  
 -------------+--------
  billing     | 136612
@@ -56,7 +56,7 @@ Time: 767.571 ms
  specialties |     12
 (8 rows)
 
-Time: 35.744 ms
+Time: 62.173 ms
 
 ######## 4. Setup reporting_test linked to clinical_test
 == Clinical database: clinical_test  port: 5432
@@ -72,8 +72,8 @@ REVOKE
 You are now connected to database "reporting_test" as user "healthtech".
 == 4. Link to the clinical database through postgres_fdw, as reporting_reader
 CREATE EXTENSION
-psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
 DROP SERVER
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
 CREATE SERVER
 CREATE USER MAPPING
 == 5. Schema src: the clinical tables, visible here as read-only foreign tables
@@ -182,7 +182,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 5.2 s]
+      [stage: 4.4 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -192,7 +192,7 @@ INSERT 0 20
 INSERT 0 15
 ANALYZE
    reference dimensions up to date
-      [reference dims: 1.0 s]
+      [reference dims: 0.9 s]
 SELECT 318
 UPDATE 0
 SELECT 0
@@ -244,37 +244,37 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 1.1 s]
+      [people: 0.8 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 2.0 s]
+      [visits: keys and flags: 2.1 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 0.9 s]
+      [readmission: default: 1.3 s]
 SELECT 34589
-      [readmission: literal: 0.3 s]
+      [readmission: literal: 0.4 s]
 INSERT 0 138688
-      [visits: insert: 1.7 s]
+      [visits: insert: 2.2 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 4.2 s]
+      [link tables + bills: 6.2 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 2.2 s]
+      [summaries: 2.5 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -291,13 +291,13 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 0.8 s]
+      [foreign keys added + checked: 1.9 s]
 ANALYZE
-      [analyze: 0.7 s]
+      [analyze: 1.2 s]
 -- 3/4 checking
 DO
    all 7 pre-swap checks passed
-      [checks: 0.2 s]
+      [checks: 0.3 s]
 INSERT 0 26
    trust-check measurements saved: 26
       [trust-check measurements: 0.5 s]
@@ -309,7 +309,7 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-      1 | succeeded | 00:00:21.271062
+      1 | succeeded | 00:00:24.943036
 (1 row)
 
 == Refresh run 1 succeeded
@@ -330,7 +330,7 @@ COMMIT
    TRUNCATE TABLE
    == Failed run recorded in etl.refresh_log; copied patient names removed.
    TRUST CHECK: USE WITH CARE - open evidence/failure_test/windows\trust_check.html before quoting these figures.
-     - Last refresh run: run 2: failed, started 2026-12-04 10:24 (was -)
+     - Last refresh run: run 2: failed, started 2026-12-04 10:39 (was -)
    pass: run_refresh.ps1: exit code is not 0 (got 3)
 
 ########    read the run log
@@ -397,7 +397,7 @@ patient_copy_rows=0
    pass: run_refresh.sh: reporting tables unchanged (still the last good refresh)
    
    == Refresh run 4 succeeded
-   Refresh ended 2026-12-04 10:25:27, exit code 0
+   Refresh ended 2026-12-04 10:40:02, exit code 0
    TRUST CHECK: OK - evidence/failure_test/linux/trust_check.html
    pass: run_refresh.sh: a normal run exits 0 (got 0)
 
