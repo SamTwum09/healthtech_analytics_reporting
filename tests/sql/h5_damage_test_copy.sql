@@ -10,7 +10,14 @@ SELECT current_database() = 'clinical_test' AS is_test_copy \gset
 BEGIN;
 -- 1. A billing feed sends 500 lines twice.
 INSERT INTO clinical.billing
-SELECT b.billing_id + 90000000, b.encounter_id, b.charge_amount, b.payer_type, b.billed_at, b.paid_amount, b.payment_status
+    (billing_id, encounter_id, charge_amount, payer_type, billed_at, paid_amount, payment_status)
+SELECT b.billing_id + 90000000,
+       b.encounter_id,
+       b.charge_amount,
+       b.payer_type,
+       b.billed_at,
+       b.paid_amount,
+       b.payment_status
 FROM clinical.billing b ORDER BY b.billing_id LIMIT 500;
 -- 2. A hospital's August visits fail to arrive (their bills, diagnoses and procedures still do).
 DELETE FROM clinical.encounters e USING clinical.departments d

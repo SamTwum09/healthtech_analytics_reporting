@@ -1,4 +1,4 @@
-﻿History test, 2026-12-04 10:41
+﻿History test, 2026-12-04 11:09
 
 ######## 1. Create empty throwaway clinical_test
 DROP DATABASE
@@ -9,8 +9,8 @@ CREATE DATABASE
 == Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
 
 ######## 2. Supplied schema.sql into clinical_test
-DROP SCHEMA
 psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
 SET
 CREATE TABLE
@@ -25,25 +25,25 @@ CREATE TABLE
 ######## 3. Supplied load.sql into clinical_test
 Timing is on.
 SET
-Time: 0.417 ms
+Time: 0.381 ms
 COPY 12
-Time: 3.931 ms
+Time: 3.479 ms
 COPY 33
-Time: 4.532 ms
+Time: 3.323 ms
 COPY 318
-Time: 6.391 ms
+Time: 4.919 ms
 COPY 40520
-Time: 252.846 ms
+Time: 206.552 ms
 COPY 138688
-Time: 921.904 ms
+Time: 909.576 ms
 COPY 255612
-Time: 3096.667 ms (00:03.097)
+Time: 2752.514 ms (00:02.753)
 COPY 126377
-Time: 1190.825 ms (00:01.191)
+Time: 783.304 ms
 COPY 136612
-Time: 1123.490 ms (00:01.123)
+Time: 698.915 ms
 ANALYZE
-Time: 1268.604 ms (00:01.269)
+Time: 671.407 ms
  table_name  | count  
 -------------+--------
  billing     | 136612
@@ -56,7 +56,7 @@ Time: 1268.604 ms (00:01.269)
  specialties |     12
 (8 rows)
 
-Time: 103.111 ms
+Time: 36.291 ms
 
 ######## 4. Setup reporting_test linked to clinical_test
 == Clinical database: clinical_test  port: 5432
@@ -72,13 +72,13 @@ REVOKE
 You are now connected to database "reporting_test" as user "healthtech".
 == 4. Link to the clinical database through postgres_fdw, as reporting_reader
 CREATE EXTENSION
-DROP SERVER
 psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
+DROP SERVER
 CREATE SERVER
 CREATE USER MAPPING
 == 5. Schema src: the clinical tables, visible here as read-only foreign tables
-DROP SCHEMA
 psql:sql/03_reporting/01_setup.sql:72: NOTICE:  schema "src" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
 IMPORT FOREIGN SCHEMA
 CREATE FOREIGN TABLE
@@ -146,6 +146,7 @@ CREATE TABLE
 CREATE TABLE
 CREATE TABLE
 == Rebuilt tables ready (suffix: '' )
+Provider moved by this test: 3001
 
 ######## 7. Refresh A (initial load)
 SET
@@ -182,7 +183,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 3.7 s]
+      [stage: 4.1 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -192,7 +193,7 @@ INSERT 0 20
 INSERT 0 15
 ANALYZE
    reference dimensions up to date
-      [reference dims: 1.2 s]
+      [reference dims: 1.3 s]
 SELECT 318
 UPDATE 0
 SELECT 0
@@ -244,7 +245,7 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 0.9 s]
+      [people: 0.8 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
@@ -268,7 +269,7 @@ INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 4.0 s]
+      [link tables + bills: 3.8 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
@@ -300,7 +301,7 @@ DO
       [checks: 0.2 s]
 INSERT 0 26
    trust-check measurements saved: 26
-      [trust-check measurements: 0.6 s]
+      [trust-check measurements: 0.5 s]
 -- 4/4 swapping in
 CALL
       [swap: 0.0 s]
@@ -309,7 +310,7 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-      1 | succeeded | 00:00:17.774031
+      1 | succeeded | 00:00:17.865763
 (1 row)
 
 == Refresh run 1 succeeded
@@ -321,7 +322,7 @@ COMMIT
 --------+-----------+-----------------------------
       1 | succeeded | 319
 
-== H2. Versions of the moved provider (lowest provider ID)
+== H2. Versions of the moved provider
  provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
 --------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
             1 |        3001 |           208 | Oncology        | 2019-08-25 | 9999-12-31 | t          | inferred      |              1 |              
@@ -385,7 +386,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 4.0 s]
+      [stage: 4.4 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -395,7 +396,7 @@ INSERT 0 0
 INSERT 0 0
 ANALYZE
    reference dimensions up to date
-      [reference dims: 0.8 s]
+      [reference dims: 0.9 s]
 SELECT 318
 UPDATE 0
 SELECT 1
@@ -453,31 +454,31 @@ SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 1.9 s]
+      [visits: keys and flags: 1.8 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 1.2 s]
+      [readmission: default: 1.0 s]
 SELECT 34589
-      [readmission: literal: 0.3 s]
+      [readmission: literal: 0.4 s]
 INSERT 0 138688
-      [visits: insert: 1.6 s]
+      [visits: insert: 1.3 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 4.7 s]
+      [link tables + bills: 3.8 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 1.6 s]
+      [summaries: 1.5 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -494,25 +495,25 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 0.7 s]
+      [foreign keys added + checked: 0.5 s]
 ANALYZE
-      [analyze: 0.7 s]
+      [analyze: 0.6 s]
 -- 3/4 checking
 DO
    all 7 pre-swap checks passed
-      [checks: 0.3 s]
+      [checks: 0.2 s]
 INSERT 0 26
    trust-check measurements saved: 26
-      [trust-check measurements: 0.6 s]
+      [trust-check measurements: 0.5 s]
 -- 4/4 swapping in
 CALL
       [swap: 0.0 s]
 TRUNCATE TABLE
 UPDATE 1
 COMMIT
- run_id |  status   |    duration    
---------+-----------+----------------
-      2 | succeeded | 00:00:19.58606
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      2 | succeeded | 00:00:17.851913
 (1 row)
 
 == Refresh run 2 succeeded
@@ -525,7 +526,7 @@ COMMIT
       1 | succeeded | 319
       2 | succeeded | 320
 
-== H2. Versions of the moved provider (lowest provider ID)
+== H2. Versions of the moved provider
  provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
 --------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
             1 |        3001 |           208 | Oncology        | 2019-08-25 | 2026-12-04 | f          | inferred      |              1 |             2
@@ -590,7 +591,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 4.5 s]
+      [stage: 3.9 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -652,37 +653,37 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 0.8 s]
+      [people: 1.0 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 1.7 s]
+      [visits: keys and flags: 2.1 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 1.0 s]
+      [readmission: default: 0.9 s]
 SELECT 34589
       [readmission: literal: 0.3 s]
 INSERT 0 138688
-      [visits: insert: 1.4 s]
+      [visits: insert: 1.3 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 4.0 s]
+      [link tables + bills: 3.8 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 1.5 s]
+      [summaries: 1.6 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -699,7 +700,7 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 0.5 s]
+      [foreign keys added + checked: 0.6 s]
 ANALYZE
       [analyze: 0.6 s]
 -- 3/4 checking
@@ -717,7 +718,7 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-      3 | succeeded | 00:00:17.901863
+      3 | succeeded | 00:00:17.915254
 (1 row)
 
 == Refresh run 3 succeeded
@@ -758,7 +759,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 5.3 s]
+      [stage: 4.1 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -820,37 +821,37 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 1.2 s]
+      [people: 0.8 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 1.6 s]
+      [visits: keys and flags: 2.9 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 0.9 s]
+      [readmission: default: 1.0 s]
 SELECT 34589
-      [readmission: literal: 0.3 s]
+      [readmission: literal: 0.4 s]
 INSERT 0 138688
-      [visits: insert: 1.3 s]
+      [visits: insert: 1.4 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 3.7 s]
+      [link tables + bills: 5.2 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 1.6 s]
+      [summaries: 5.1 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -867,16 +868,16 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 0.5 s]
+      [foreign keys added + checked: 0.9 s]
 ANALYZE
-      [analyze: 0.6 s]
+      [analyze: 0.8 s]
 -- 3/4 checking
 DO
    all 7 pre-swap checks passed
       [checks: 0.2 s]
 INSERT 0 26
    trust-check measurements saved: 26
-      [trust-check measurements: 0.5 s]
+      [trust-check measurements: 1.2 s]
 -- 4/4 swapping in
 CALL
       [swap: 0.0 s]
@@ -885,7 +886,7 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-      4 | succeeded | 00:00:18.724055
+      4 | succeeded | 00:00:25.032673
 (1 row)
 
 == Refresh run 4 succeeded
@@ -900,7 +901,7 @@ COMMIT
       3 | succeeded | 320
       4 | succeeded | 320
 
-== H2. Versions of the moved provider (lowest provider ID)
+== H2. Versions of the moved provider
  provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
 --------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
             1 |        3001 |           208 | Oncology        | 2019-08-25 | 2026-12-04 | f          | inferred      |              1 |             2

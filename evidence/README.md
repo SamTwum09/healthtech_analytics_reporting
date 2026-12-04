@@ -73,5 +73,5 @@ All fingerprint files are UTF-8 with CRLF line endings. To compare two of them, 
 |---|---|
 | `refresh_tests/` | Refresh re-run identical, concurrent run skipped, readers during a build, provider history test |
 | `race/` | Two refreshes without the lock and with it. `race_test.txt`: the run quoted in ADR-006 (unguarded: deadlock; guarded: skipped). `race_test_final.txt`: the same test on the final code, with its pass/fail checks |
-| `improvement/` | Trust check: clean, damaged and real-data pages; refresh logs showing its cost |
+| `improvement/` | Trust check: clean, damaged and real-data pages (`.html`, and the test's two pages rendered as `.png` for reading without a browser); `trust_check_test.txt` also checks each page names the latest run and is freshly stamped, and that the planted code spellings were handled as designed (`tests/sql/t_code_cleaning_check.sql`); refresh logs showing its cost |
 | `failure_test/` | A refresh forced to fail, through `run_refresh.ps1` and the Linux `run_refresh.sh`: recorded as failed at once, page says USE WITH CARE (`windows/`, `linux/`), tables unchanged (snapshots), no patient names left; then a normal Linux run |

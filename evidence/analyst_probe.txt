@@ -12,10 +12,10 @@ RESULT A3 read src.patients: 42501
 RESULT A4 delete from dw.agg_specialty_month: 42501
 == A5. Create a table in the reporting schema (expect 42501)
 RESULT A5 create table in dw: 42501
-== A6. Patient names or full birth dates in the reporting tables (expect 0 columns)
- name_or_birth_date_columns 
-----------------------------
-                          0
+== A6. Columns that identify a patient in the reporting tables (expect 0 columns)
+ patient_identifying_columns | which 
+-----------------------------+-------
+                           0 | none
 
 == A7. Read the clinical database directly (expect 42501)
 You are now connected to database "healthtech" as user "reporting_analyst".

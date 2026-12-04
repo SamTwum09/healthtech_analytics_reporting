@@ -20,6 +20,13 @@
 | Proof the clinical database was never touched | `sql/00_setup/source_fingerprint.sql`; every fingerprint taken on the supplied (1×) data matches `evidence/fingerprint_before.txt`; at 4× and 12× the source holds more rows, so there each `layer/<scale>/fingerprint_compare.txt` shows the clinical data identical before and after the refresh (list in `evidence/README.md`) |
 | Tests | `tests/` (PowerShell runners) and `tests/sql/`; results in `evidence/refresh_tests/`, `evidence/race/`, `evidence/improvement/` |
 
+**Check "never touched" yourself** (with the supplied 1× data loaded; `differences: 0` means identical to the fingerprint taken before anything was built):
+
+```powershell
+docker compose exec -T db psql -X -U $env:POSTGRES_USER -d $env:POSTGRES_DB -f sql/00_setup/source_fingerprint.sql | Out-File -Encoding utf8 "$env:TEMP\fingerprint_now.txt"
+"differences: " + @(Compare-Object (Get-Content evidence\fingerprint_before.txt) (Get-Content "$env:TEMP\fingerprint_now.txt")).Count
+```
+
 ## What is in this folder
 
 ```
@@ -34,7 +41,7 @@ sql/                 the pipeline, numbered in the order it runs
   03_reporting/      the reporting layer: setup, tables, refresh (refresh/ = one file per step), reconciliation
   04_reports/        the four questions on the reporting layer (plus q5, a new question used as a test)
   05_trust_check/    the morning trust-check page
-  06_alternatives/    the "just add indexes" alternative, measured on a throwaway copy only
+  06_alternatives/   the "just add indexes" alternative, measured on a throwaway copy only
 scripts/             what you run: nightly refresh, trust check, timing harness, answer export
 tests/               test runners; tests/sql/ holds their SQL (anything that changes data runs only on *_test copies)
 evidence/            every saved output behind a figure in docs/; evidence/README.md explains each file
@@ -48,26 +55,32 @@ The supplied files are kept **exactly as received** and are never edited.
 
 ## Prerequisites (Windows)
 
-- Docker Desktop with the WSL 2 backend, running.
-- PowerShell.
+- Docker Desktop with the WSL 2 backend, running (tested with Docker 29.9.2 and Compose v5.6.1).
+- Windows PowerShell 5.1, built into Windows: every script was written for and tested with it (5.1.26100). PowerShell 7 was not tested.
 - No local PostgreSQL install is needed: `psql` runs inside the container.
 
 ## Setup
 
 Run every command from this folder in PowerShell.
 
-**The patient data is not in the repository.** `data/` (the eight supplied CSVs) holds patient names and birth dates, so it is excluded by `.gitignore`. Copy the `data/` folder from the supplied bundle (`M04_Resources.zip`) into this folder before step 4.
+**The patient data is not in the repository.** `data/` (the eight supplied CSVs) holds patient names and birth dates, so it is excluded by `.gitignore`. Copy the `data/` folder from the supplied bundle (`M04_Resources.zip`) into this folder before step 4. It must hold these eight files: `billing.csv`, `departments.csv`, `diagnoses.csv`, `encounters.csv`, `patients.csv`, `procedures.csv`, `providers.csv`, `specialties.csv`. To catch a partial copy (prints any missing file; no output means all eight are there):
+
+```powershell
+"billing","departments","diagnoses","encounters","patients","procedures","providers","specialties" | Where-Object { -not (Test-Path "data\$_.csv") }
+```
 
 ```powershell
 # 1. Your private settings: six values (listed in .env.example), stored as Windows user environment
 #    variables so they stay on this computer (a .env file in this OneDrive folder would be uploaded).
-#    Run once per value, with your own password, then OPEN A NEW PowerShell window so it sees them:
+#    Run once, then OPEN A NEW PowerShell window so it sees them.
+#    CAUTION: never type a real password inside a command. PowerShell saves every command you type to a
+#    history file on disk. The loop below asks for each password at a prompt instead (input hidden, not saved).
 [Environment]::SetEnvironmentVariable("POSTGRES_USER", "healthtech", "User")
 [Environment]::SetEnvironmentVariable("POSTGRES_DB", "healthtech", "User")
-[Environment]::SetEnvironmentVariable("POSTGRES_PASSWORD", "<your password>", "User")
-[Environment]::SetEnvironmentVariable("REPORTING_READER_PASSWORD", "<another password>", "User")
-[Environment]::SetEnvironmentVariable("REPORTING_ETL_PASSWORD", "<another password>", "User")
-[Environment]::SetEnvironmentVariable("REPORTING_ANALYST_PASSWORD", "<another password>", "User")
+foreach ($name in "POSTGRES_PASSWORD", "REPORTING_READER_PASSWORD", "REPORTING_ETL_PASSWORD", "REPORTING_ANALYST_PASSWORD") {
+    $secure = Read-Host "$name (a different password for each)" -AsSecureString
+    [Environment]::SetEnvironmentVariable($name, [Net.NetworkCredential]::new("", $secure).Password, "User")
+}
 #    (PG_PORT is optional: set it only if port 5432 is already taken.)
 
 # 2. Start the server and wait until it reports "healthy"
@@ -97,6 +110,8 @@ Data-quality findings are counted on the supplied 1x extract (see the limitation
 
 ```powershell
 # 1. Generate (no local Python needed: runs in a throwaway container). ~10-30 s each.
+#    Deterministic: scale_up.py uses no randomness (it copies rows with shifted IDs), so there is no seed;
+#    regenerating gives byte-identical CSVs (checked 2026-12-04: all eight files identical at 4x).
 docker run --rm -v "${PWD}:/lab" -w /lab python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python scale_up.py --factor 4
 docker run --rm -v "${PWD}:/lab" -w /lab python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python scale_up.py --factor 12
 
@@ -203,7 +218,7 @@ Results: `evidence/copy_no_indexes/<scale>/` (before the indexes) and `evidence/
 
 ## Trust check: can I quote these numbers today? (improvement beyond the brief)
 
-Every successful refresh saves 26 measurements; `etl.trust_check()` compares the latest refresh with the previous one and a one-page HTML file gives the verdict (OK / USE WITH CARE). The nightly job (`scripts/run_refresh.ps1`) rebuilds it after every run. See `docs/improvement.md`.
+Every successful refresh saves 26 measurements; `etl.trust_check()` compares the latest refresh with the previous one and a one-page HTML file gives the verdict (OK / USE WITH CARE). The nightly job (`scripts/run_refresh.ps1`) rebuilds it after every run. See `docs/improvement.md`. To see the page without running anything: `evidence/improvement/trust_check_clean.png` (OK) and `trust_check_damaged.png` (USE WITH CARE, five problems named), rendered from the test's own pages.
 
 ```powershell
 # Build the page now (also run automatically after every refresh); then open reports\trust_check.html
@@ -240,4 +255,4 @@ docker compose down -v                                                       # D
 
 ## Status
 
-Complete (2026-12-02). Every phase was run and verified on my container at 1×, 4× and 12×; the evidence for each deliverable is listed in "Deliverables: where to find each one" above.
+Complete (last verified 2026-12-04). Every phase was run and verified on my container at 1×, 4× and 12×; the evidence for each deliverable is listed in "Deliverables: where to find each one" above.

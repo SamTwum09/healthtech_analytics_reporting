@@ -1,4 +1,4 @@
-﻿Race test, 2026-12-04 10:43
+﻿Race test, 2026-12-04 11:10
 
 ######## 1. Create empty throwaway clinical_test
 DROP DATABASE
@@ -25,25 +25,25 @@ CREATE TABLE
 ######## 3. Supplied load.sql into clinical_test
 Timing is on.
 SET
-Time: 0.341 ms
+Time: 0.279 ms
 COPY 12
-Time: 3.262 ms
+Time: 9.103 ms
 COPY 33
-Time: 2.859 ms
+Time: 2.950 ms
 COPY 318
-Time: 4.867 ms
+Time: 5.339 ms
 COPY 40520
-Time: 238.750 ms
+Time: 215.894 ms
 COPY 138688
-Time: 1004.257 ms (00:01.004)
+Time: 826.664 ms
 COPY 255612
-Time: 2174.596 ms (00:02.175)
+Time: 1975.502 ms (00:01.976)
 COPY 126377
-Time: 701.578 ms
+Time: 2617.021 ms (00:02.617)
 COPY 136612
-Time: 701.604 ms
+Time: 1693.793 ms (00:01.694)
 ANALYZE
-Time: 688.339 ms
+Time: 916.864 ms
  table_name  | count  
 -------------+--------
  billing     | 136612
@@ -56,7 +56,7 @@ Time: 688.339 ms
  specialties |     12
 (8 rows)
 
-Time: 37.175 ms
+Time: 36.698 ms
 
 ######## 4. Setup reporting_test linked to clinical_test
 == Clinical database: clinical_test  port: 5432
@@ -72,8 +72,8 @@ REVOKE
 You are now connected to database "reporting_test" as user "healthtech".
 == 4. Link to the clinical database through postgres_fdw, as reporting_reader
 CREATE EXTENSION
-psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
 DROP SERVER
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
 CREATE SERVER
 CREATE USER MAPPING
 == 5. Schema src: the clinical tables, visible here as read-only foreign tables
@@ -182,7 +182,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 4.0 s]
+      [stage: 5.2 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -192,7 +192,7 @@ INSERT 0 20
 INSERT 0 15
 ANALYZE
    reference dimensions up to date
-      [reference dims: 1.0 s]
+      [reference dims: 1.2 s]
 SELECT 318
 UPDATE 0
 SELECT 0
@@ -250,7 +250,7 @@ SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 1.8 s]
+      [visits: keys and flags: 1.7 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
@@ -261,20 +261,20 @@ SELECT 1448
 SELECT 34589
       [readmission: literal: 0.3 s]
 INSERT 0 138688
-      [visits: insert: 1.7 s]
+      [visits: insert: 4.4 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 5.6 s]
+      [link tables + bills: 4.9 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 3.0 s]
+      [summaries: 2.1 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -291,7 +291,7 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 1.4 s]
+      [foreign keys added + checked: 0.8 s]
 ANALYZE
       [analyze: 0.8 s]
 -- 3/4 checking
@@ -307,20 +307,20 @@ CALL
 TRUNCATE TABLE
 UPDATE 1
 COMMIT
- run_id |  status   |    duration    
---------+-----------+----------------
-      1 | succeeded | 00:00:22.93248
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      1 | succeeded | 00:00:24.742886
 (1 row)
 
 == Refresh run 1 succeeded
 
 ######## 8. TWO REFRESHES AT ONCE, WITHOUT THE LOCK
 == FIRST REFRESH:
-
-== Refresh run 2 succeeded
-== SECOND REFRESH, started 2 s later:
+Process 6313 waits for ShareLock on transaction 14541; blocked by process 6310.
 HINT:  See server log for query details.
-CONTEXT:  while locking tuple (0,2) in relation "dim_specialty"
+== SECOND REFRESH, started 2 s later:
+
+== Refresh run 3 succeeded
 
 ######## 9. Check data and log after the unguarded race
 == R1. Data: does the layer still match the clinical copy? (visits equal; money and rate unchanged)
@@ -335,24 +335,31 @@ CONTEXT:  while locking tuple (0,2) in relation "dim_specialty"
 == R2. The run log: one row per run, as written
  run_id |  status   | duration |                              message                               
 --------+-----------+----------+--------------------------------------------------------------------
-      1 | succeeded | 00:22    | 
-      2 | succeeded | 00:24    | interrupted: the run ended before finishing (found by a later run)
-      3 | running   |          | 
+      1 | succeeded | 00:24    | 
+      2 | failed    |          | interrupted: the run ended before finishing (found by a later run)
+      3 | succeeded | 00:26    | 
 
 == R3. Runs whose log contradicts itself (status succeeded, message says interrupted)
  contradictory_log_rows 
 ------------------------
-                      1
+                      0
 
 == R4. When each run copied the data and swapped it in (did the second wait for the first?)
  run_id | step  | finished 
 --------+-------+----------
-      1 | stage | 10:43:29
-      1 | swap  | 10:43:47
-      2 | stage | 10:43:56
-      3 | stage | 10:43:57
-      2 | swap  | 10:44:12
+      1 | stage | 11:11:03
+      1 | swap  | 11:11:22
+      2 | stage | 11:11:33
+      3 | stage | 11:11:34
+      3 | swap  | 11:11:52
 
+
+== HOW TO READ THE UNGUARDED RACE (steps 8-9): recorded, not asserted, because the outcome depends on timing.
+   - Both runs succeeded: the whole rebuild was done twice, and the log may show a run as both
+     "succeeded" and "interrupted" (R3). The figures can still be right (R1) by luck of timing.
+   - One run was killed (deadlock or error): its work was undone and it is marked "failed" or "interrupted".
+   Either way the conclusion is the same: without the lock, the result of a night depends on a race.
+   Steps 10-11 must show the lock removes it: one run succeeds, the other is skipped, the data is right.
 
 ######## 10. TWO REFRESHES AT ONCE, WITH THE LOCK
 == FIRST REFRESH:
@@ -375,27 +382,27 @@ CONTEXT:  while locking tuple (0,2) in relation "dim_specialty"
 == R2. The run log: one row per run, as written
  run_id |  status   | duration |                              message                               
 --------+-----------+----------+--------------------------------------------------------------------
-      1 | succeeded | 00:22    | 
-      2 | succeeded | 00:24    | interrupted: the run ended before finishing (found by a later run)
-      3 | failed    |          | interrupted: the run ended before finishing (found by a later run)
-      4 | succeeded | 00:19    | 
+      1 | succeeded | 00:24    | 
+      2 | failed    |          | interrupted: the run ended before finishing (found by a later run)
+      3 | succeeded | 00:26    | 
+      4 | succeeded | 00:26    | 
       5 | skipped   | 00:00    | another refresh was already running
 
 == R3. Runs whose log contradicts itself (status succeeded, message says interrupted)
  contradictory_log_rows 
 ------------------------
-                      1
+                      0
 
 == R4. When each run copied the data and swapped it in (did the second wait for the first?)
  run_id | step  | finished 
 --------+-------+----------
-      1 | stage | 10:43:29
-      1 | swap  | 10:43:47
-      2 | stage | 10:43:56
-      3 | stage | 10:43:57
-      2 | swap  | 10:44:12
-      4 | stage | 10:44:18
-      4 | swap  | 10:44:33
+      1 | stage | 11:11:03
+      1 | swap  | 11:11:22
+      2 | stage | 11:11:33
+      3 | stage | 11:11:34
+      3 | swap  | 11:11:52
+      4 | stage | 11:11:58
+      4 | swap  | 11:12:20
 
    pass: after the guarded race the data matches the source
 

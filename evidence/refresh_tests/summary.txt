@@ -1,4 +1,4 @@
-﻿Refresh tests, 2026-12-04 10:37
+﻿Refresh tests, 2026-12-04 11:05
    pass: the re-run refresh succeeds
    pass: re-run gives identical tables (snapshot_before.txt = snapshot_after.txt)
    pass: a second refresh started during the first is skipped

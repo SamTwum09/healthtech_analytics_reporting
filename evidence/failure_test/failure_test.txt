@@ -1,16 +1,16 @@
-﻿Failure test, 2026-12-04 10:38
+﻿Failure test, 2026-12-04 11:06
 
 ######## 1. Create empty throwaway clinical_test
 psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
 DROP DATABASE
-psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
 DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
 CREATE DATABASE
 == Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
 
 ######## 2. Supplied schema.sql into clinical_test
-DROP SCHEMA
 psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
 SET
 CREATE TABLE
@@ -25,25 +25,25 @@ CREATE TABLE
 ######## 3. Supplied load.sql into clinical_test
 Timing is on.
 SET
-Time: 0.394 ms
+Time: 0.301 ms
 COPY 12
-Time: 3.837 ms
+Time: 3.423 ms
 COPY 33
-Time: 2.505 ms
+Time: 3.430 ms
 COPY 318
-Time: 5.778 ms
+Time: 5.006 ms
 COPY 40520
-Time: 209.576 ms
+Time: 239.067 ms
 COPY 138688
-Time: 962.121 ms
+Time: 1252.953 ms (00:01.253)
 COPY 255612
-Time: 2812.560 ms (00:02.813)
+Time: 2132.741 ms (00:02.133)
 COPY 126377
-Time: 844.941 ms
+Time: 745.060 ms
 COPY 136612
-Time: 780.138 ms
+Time: 859.016 ms
 ANALYZE
-Time: 1125.442 ms (00:01.125)
+Time: 934.251 ms
  table_name  | count  
 -------------+--------
  billing     | 136612
@@ -56,7 +56,7 @@ Time: 1125.442 ms (00:01.125)
  specialties |     12
 (8 rows)
 
-Time: 62.173 ms
+Time: 50.986 ms
 
 ######## 4. Setup reporting_test linked to clinical_test
 == Clinical database: clinical_test  port: 5432
@@ -77,8 +77,8 @@ psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not e
 CREATE SERVER
 CREATE USER MAPPING
 == 5. Schema src: the clinical tables, visible here as read-only foreign tables
-DROP SCHEMA
 psql:sql/03_reporting/01_setup.sql:72: NOTICE:  schema "src" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
 IMPORT FOREIGN SCHEMA
 CREATE FOREIGN TABLE
@@ -182,7 +182,7 @@ SELECT 136612
 COMMIT
 ANALYZE
    staged 8 tables
-      [stage: 4.4 s]
+      [stage: 5.7 s]
 -- 2/4 building (one transaction)
 BEGIN
 SET
@@ -192,7 +192,7 @@ INSERT 0 20
 INSERT 0 15
 ANALYZE
    reference dimensions up to date
-      [reference dims: 0.9 s]
+      [reference dims: 1.4 s]
 SELECT 318
 UPDATE 0
 SELECT 0
@@ -244,37 +244,37 @@ INSERT 0 40096
 INSERT 0 1
 INSERT 0 40520
    people built
-      [people: 0.8 s]
+      [people: 1.3 s]
 SELECT 458
 SELECT 136191
 CREATE INDEX
 ANALYZE
 SELECT 138688
-      [visits: keys and flags: 2.1 s]
+      [visits: keys and flags: 2.5 s]
 ALTER TABLE
 UPDATE 138688
 CREATE INDEX
 CREATE INDEX
 ANALYZE
 SELECT 1448
-      [readmission: default: 1.3 s]
+      [readmission: default: 1.1 s]
 SELECT 34589
-      [readmission: literal: 0.4 s]
+      [readmission: literal: 0.3 s]
 INSERT 0 138688
-      [visits: insert: 2.2 s]
+      [visits: insert: 1.5 s]
    fact_encounter built (data ends 2026-08-31 )
 INSERT 0 253512
 INSERT 0 126377
 SELECT 136612
 INSERT 0 136192
    link tables and bill lines built
-      [link tables + bills: 6.2 s]
+      [link tables + bills: 4.5 s]
 INSERT 0 864
 INSERT 0 300
 INSERT 0 289
 INSERT 0 312
    summaries built
-      [summaries: 2.5 s]
+      [summaries: 1.8 s]
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -291,16 +291,16 @@ ALTER TABLE
 ALTER TABLE
 ALTER TABLE
    foreign keys restored and checked: 15
-      [foreign keys added + checked: 1.9 s]
+      [foreign keys added + checked: 0.6 s]
 ANALYZE
-      [analyze: 1.2 s]
+      [analyze: 0.7 s]
 -- 3/4 checking
 DO
    all 7 pre-swap checks passed
-      [checks: 0.3 s]
+      [checks: 0.2 s]
 INSERT 0 26
    trust-check measurements saved: 26
-      [trust-check measurements: 0.5 s]
+      [trust-check measurements: 0.6 s]
 -- 4/4 swapping in
 CALL
       [swap: 0.0 s]
@@ -309,28 +309,29 @@ UPDATE 1
 COMMIT
  run_id |  status   |    duration     
 --------+-----------+-----------------
-      1 | succeeded | 00:00:24.943036
+      1 | succeeded | 00:00:22.447711
 (1 row)
 
 == Refresh run 1 succeeded
 
 ########    snapshot the reporting tables
- agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
- agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
- agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
- agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
- bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
- bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
- dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
- dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
- fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
- fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
- map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+CREATE FUNCTION
+ agg_diagnosis_procedure_pair |       300 | 46ea0592bff22466c2ddd06b87c65a70
+ agg_readmission_month        |       289 | 59e0789757b297f841984e6abf3ff4da
+ agg_revenue_month            |       312 | 27c6b52db8ec1a7379998dbf574a3975
+ agg_specialty_month          |       864 | a46a6fc04c637a9dbe45b17a57e64301
+ bridge_encounter_diagnosis   |    253512 | cbfa0e0db74c325be53e14a4c613b25f
+ bridge_encounter_procedure   |    126377 | 78f35c897458cd2a1f2b7c9962c8a9a3
+ dim_person                   |     40097 | 522e7d547c086369411fe8bb33d79a9b
+ dim_provider                 |       319 | 4389878c15b3c103bef7aa2d36b91d65
+ fact_billing                 |    136192 | ba05e5df5a5c6652546ce02fdb06ee55
+ fact_encounter               |    138688 | 7be1530201be99533c46c36b9ba86afb
+ map_patient_person           |     40520 | 5f79dd9692af765a0ff92b56d354fe5c
 
    TRUNCATE TABLE
    == Failed run recorded in etl.refresh_log; copied patient names removed.
    TRUST CHECK: USE WITH CARE - open evidence/failure_test/windows\trust_check.html before quoting these figures.
-     - Last refresh run: run 2: failed, started 2026-12-04 10:39 (was -)
+     - Last refresh run: run 2: failed, started 2026-12-04 11:06 (was -)
    pass: run_refresh.ps1: exit code is not 0 (got 3)
 
 ########    read the run log
@@ -348,17 +349,18 @@ patient_copy_rows=0
    pass: run_refresh.ps1: the page names the failed refresh
 
 ########    snapshot the reporting tables
- agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
- agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
- agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
- agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
- bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
- bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
- dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
- dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
- fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
- fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
- map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+CREATE FUNCTION
+ agg_diagnosis_procedure_pair |       300 | 46ea0592bff22466c2ddd06b87c65a70
+ agg_readmission_month        |       289 | 59e0789757b297f841984e6abf3ff4da
+ agg_revenue_month            |       312 | 27c6b52db8ec1a7379998dbf574a3975
+ agg_specialty_month          |       864 | a46a6fc04c637a9dbe45b17a57e64301
+ bridge_encounter_diagnosis   |    253512 | cbfa0e0db74c325be53e14a4c613b25f
+ bridge_encounter_procedure   |    126377 | 78f35c897458cd2a1f2b7c9962c8a9a3
+ dim_person                   |     40097 | 522e7d547c086369411fe8bb33d79a9b
+ dim_provider                 |       319 | 4389878c15b3c103bef7aa2d36b91d65
+ fact_billing                 |    136192 | ba05e5df5a5c6652546ce02fdb06ee55
+ fact_encounter               |    138688 | 7be1530201be99533c46c36b9ba86afb
+ map_patient_person           |     40520 | 5f79dd9692af765a0ff92b56d354fe5c
 
    pass: run_refresh.ps1: reporting tables unchanged (still the last good refresh)
    UPDATE 1
@@ -382,22 +384,23 @@ patient_copy_rows=0
    pass: run_refresh.sh: the page names the failed refresh
 
 ########    snapshot the reporting tables
- agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
- agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
- agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
- agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
- bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
- bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
- dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
- dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
- fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
- fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
- map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+CREATE FUNCTION
+ agg_diagnosis_procedure_pair |       300 | 46ea0592bff22466c2ddd06b87c65a70
+ agg_readmission_month        |       289 | 59e0789757b297f841984e6abf3ff4da
+ agg_revenue_month            |       312 | 27c6b52db8ec1a7379998dbf574a3975
+ agg_specialty_month          |       864 | a46a6fc04c637a9dbe45b17a57e64301
+ bridge_encounter_diagnosis   |    253512 | cbfa0e0db74c325be53e14a4c613b25f
+ bridge_encounter_procedure   |    126377 | 78f35c897458cd2a1f2b7c9962c8a9a3
+ dim_person                   |     40097 | 522e7d547c086369411fe8bb33d79a9b
+ dim_provider                 |       319 | 4389878c15b3c103bef7aa2d36b91d65
+ fact_billing                 |    136192 | ba05e5df5a5c6652546ce02fdb06ee55
+ fact_encounter               |    138688 | 7be1530201be99533c46c36b9ba86afb
+ map_patient_person           |     40520 | 5f79dd9692af765a0ff92b56d354fe5c
 
    pass: run_refresh.sh: reporting tables unchanged (still the last good refresh)
    
    == Refresh run 4 succeeded
-   Refresh ended 2026-12-04 10:40:02, exit code 0
+   Refresh ended 2026-12-04 11:07:37, exit code 0
    TRUST CHECK: OK - evidence/failure_test/linux/trust_check.html
    pass: run_refresh.sh: a normal run exits 0 (got 0)
 
@@ -411,17 +414,18 @@ patient_copy_rows=0
    pass: run_refresh.sh: a normal run is recorded as succeeded
 
 ########    snapshot the reporting tables
- agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
- agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
- agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
- agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
- bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
- bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
- dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
- dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
- fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
- fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
- map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+CREATE FUNCTION
+ agg_diagnosis_procedure_pair |       300 | 46ea0592bff22466c2ddd06b87c65a70
+ agg_readmission_month        |       289 | 59e0789757b297f841984e6abf3ff4da
+ agg_revenue_month            |       312 | 27c6b52db8ec1a7379998dbf574a3975
+ agg_specialty_month          |       864 | a46a6fc04c637a9dbe45b17a57e64301
+ bridge_encounter_diagnosis   |    253512 | cbfa0e0db74c325be53e14a4c613b25f
+ bridge_encounter_procedure   |    126377 | 78f35c897458cd2a1f2b7c9962c8a9a3
+ dim_person                   |     40097 | 522e7d547c086369411fe8bb33d79a9b
+ dim_provider                 |       319 | 4389878c15b3c103bef7aa2d36b91d65
+ fact_billing                 |    136192 | ba05e5df5a5c6652546ce02fdb06ee55
+ fact_encounter               |    138688 | 7be1530201be99533c46c36b9ba86afb
+ map_patient_person           |     40520 | 5f79dd9692af765a0ff92b56d354fe5c
 
    pass: run_refresh.sh: same data, same tables as the good refresh
 

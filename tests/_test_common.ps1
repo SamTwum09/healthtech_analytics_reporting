@@ -20,17 +20,37 @@ function Complete-Checks {   # exit 0 only if every check passed
     if ($failures.Count -eq 0) { exit 0 } else { exit 1 }
 }
 
-# Run one SQL file; stop the whole test if it fails. Reporting databases run as the pipeline login
-# reporting_etl; the clinical databases as the admin login.
+# The psql command that runs one SQL file: the single place it is built, used by Invoke-SqlStep and by the
+# race test. Reporting databases run as the pipeline login reporting_etl; the clinical databases as the admin login.
+function Get-PsqlArgs([string]$db, [string]$file, [string[]]$extra = @()) {
+    $user = if ($db -like "reporting*") { "reporting_etl" } else { $AdminUser }
+    return @("psql", "-X", "-U", $user, "-d", $db, "-v", "ON_ERROR_STOP=1") + $extra + @("-f", $file)
+}
+
+# Run one SQL file; stop the whole test if it fails.
 function Invoke-SqlStep([string]$label, [string]$db, [string]$file, [string[]]$extra = @()) {
     Write-Host $label
     "`n######## $label" | Out-File -Append -Encoding utf8 $log
-    $user = if ($db -like "reporting*") { "reporting_etl" } else { $AdminUser }
-    $cmd = @("compose", "exec", "-T", "db", "psql", "-X", "-U", $user, "-d", $db, "-v", "ON_ERROR_STOP=1") + $extra + @("-f", $file)
+    $cmd = @("compose", "exec", "-T", "db") + (Get-PsqlArgs $db $file $extra)
     $out = & docker @cmd 2>&1 | ForEach-Object { "$_" }
     $out | Out-File -Append -Encoding utf8 $log
     if ($LASTEXITCODE -ne 0) { Write-Host "STOPPED: step failed (exit $LASTEXITCODE). See $log"; exit 1 }
     return $out
+}
+
+# One value from a query (first column of the first row), e.g. the latest run ID. SQL goes in on stdin:
+# PowerShell 5 strips double quotes from program arguments.
+function Get-SqlValue([string]$db, [string]$sql) {
+    $user = if ($db -like "reporting*") { "reporting_etl" } else { $AdminUser }
+    $value = $sql | docker compose exec -T db psql -X -At -U $user -d $db
+    if ($LASTEXITCODE -ne 0) { Write-Host "STOPPED: query on $db failed (exit $LASTEXITCODE)"; exit 1 }
+    return "$value".Trim()
+}
+
+# The trust-check page's verdict: "USE WITH CARE" if the page says so, otherwise "OK".
+function Get-Verdict([string]$path) {
+    $t = (Get-Content $path) -join "`n"
+    if ($t -match "USE WITH CARE") { "USE WITH CARE" } else { "OK" }
 }
 
 function Get-NonEmptyLines([string]$path) {   # non-empty lines, trailing spaces removed
