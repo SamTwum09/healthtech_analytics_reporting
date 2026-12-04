@@ -1,7 +1,7 @@
 ﻿DROP SCHEMA
-psql:/lab/schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
 CREATE SCHEMA
 SET
+psql:/lab/schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE

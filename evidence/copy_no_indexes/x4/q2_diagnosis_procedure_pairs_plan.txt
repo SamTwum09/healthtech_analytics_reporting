@@ -1,0 +1,33 @@
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=223297.96..223299.35 rows=555 width=20) (actual time=5357.093..5357.146 rows=555 loops=1)
+   Sort Key: (count(DISTINCT d.encounter_id)) DESC, d.icd10_code, p.cpt_code
+   Sort Method: quicksort  Memory: 51kB
+   Buffers: shared hit=395 read=16798, temp read=10712 written=10727
+   ->  GroupAggregate  (cost=211351.83..223272.67 rows=555 width=20) (actual time=4440.660..5355.634 rows=555 loops=1)
+         Group Key: d.icd10_code, p.cpt_code
+         Buffers: shared hit=389 read=16798, temp read=10712 written=10727
+         ->  Sort  (cost=211351.83..214330.65 rows=1191529 width=16) (actual time=4438.170..4944.705 rows=948072 loops=1)
+               Sort Key: d.icd10_code, p.cpt_code, d.encounter_id
+               Sort Method: external merge  Disk: 25128kB
+               Buffers: shared hit=389 read=16798, temp read=10712 written=10727
+               ->  Hash Join  (cost=19746.93..70733.94 rows=1191529 width=16) (actual time=199.906..998.235 rows=948072 loops=1)
+                     Hash Cond: (d.encounter_id = p.encounter_id)
+                     Buffers: shared hit=386 read=16798, temp read=4442 written=4442
+                     ->  Seq Scan on diagnoses d  (cost=0.00..21504.48 rows=1022448 width=10) (actual time=16.091..169.389 rows=1022448 loops=1)
+                           Buffers: shared hit=193 read=11087
+                     ->  Hash  (cost=10959.08..10959.08 rows=505508 width=10) (actual time=181.828..181.830 rows=505508 loops=1)
+                           Buckets: 262144  Batches: 4  Memory Usage: 7469kB
+                           Buffers: shared hit=193 read=5711, temp written=1481
+                           ->  Seq Scan on procedures p  (cost=0.00..10959.08 rows=505508 width=10) (actual time=0.069..74.056 rows=505508 loops=1)
+                                 Buffers: shared hit=193 read=5711
+ Planning:
+   Buffers: shared hit=124
+ Planning Time: 0.604 ms
+ JIT:
+   Functions: 15
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.886 ms, Inlining 0.000 ms, Optimization 0.397 ms, Emission 15.756 ms, Total 17.039 ms
+ Execution Time: 5396.242 ms
+(29 rows)
+

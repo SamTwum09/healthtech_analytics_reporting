@@ -1,16 +1,16 @@
 ﻿Timing is on.
 CREATE INDEX
-Time: 2461.041 ms (00:02.461)
+Time: 1807.837 ms (00:01.808)
 CREATE INDEX
-Time: 1335.863 ms (00:01.336)
+Time: 1018.154 ms (00:01.018)
 CREATE INDEX
-Time: 566.766 ms
+Time: 451.963 ms
 CREATE INDEX
-Time: 1040.036 ms (00:01.040)
+Time: 344.513 ms
 CREATE INDEX
-Time: 732.053 ms
+Time: 386.415 ms
 VACUUM
-Time: 882.651 ms
+Time: 796.823 ms
 Timing is off.
 == Space the indexes take (the first cost: disk; the second, extra work on every write, is not measured here)
    index_name    |  on_table  | size  

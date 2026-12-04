@@ -9,9 +9,9 @@
 Your four reports now answer within about a twentieth of a second, against up to 18 seconds from the clinical system. Nothing I built changes its records, and the reports no longer read it. The extract is not fine. Four of thirteen problems would have misled leadership:
 
 1. **Readmissions are overstated four times.** Counting every clinic follow-up gives **25 %**; unplanned returns to a hospital bed within 30 days give **6.05 %**, and the worst specialty changes from Oncology to General Surgery.
-2. **Patients are registered twice.** 463 duplicate records; joining the 424 confirmed pairs exposed **19 hidden readmissions**.
-3. **"Revenue" has no agreed meaning.** GH₵0.64m is billed to visits that do not exist, GH₵0.87m twice, and only 69 % of what is billed is collected. Write-offs are GH₵16.4m (6 %), not the fifth the bills' status suggests: half the bills carry a status that contradicts what was paid.
-4. **"What goes together" is mostly chance.** Every diagnosis appears with every procedure; only breast cancer with chemotherapy is a real pairing (1.7 times chance).
+2. **Patients are registered twice.** 463 duplicate records; merging the 424 confirmed pairs revealed **19 readmissions that were hidden**.
+3. **"Revenue" has no agreed meaning.** GH₵0.64m is billed to visits that do not exist, GH₵0.87m twice, and only 69 % of what is billed is collected. Write-offs are GH₵16.4m (6 %), not the fifth the bills' labels suggest, because on half the bills the label disagrees with the amount paid.
+4. **"What goes together" is mostly chance.** Every diagnosis appears with every procedure; only breast cancer with chemotherapy occurs together clearly more often than chance would explain.
 
 ## What I built
 
@@ -30,7 +30,7 @@ Your four reports now answer within about a twentieth of a second, against up to
 2. **Lead with billed revenue and show collected beside it.** Ask the billing team which to trust, a bill's status or its amount paid, before reporting what is outstanding.
 3. **Have the clinical team fix the sources:** duplicate patients, bills with no visit, stays left open.
 4. **Reopen daytime access to the four reports**, which cost the server almost nothing; keep heavy new analysis out of hours.
-5. **Reject both team proposals.** Tuning the clinical system or changing database fixes none of these numbers. I tested the indexes on a copy: still 4 to 12 seconds per question at three times the data.
+5. **Reject both team proposals.** Tuning the clinical system or changing database fixes none of these numbers. I tested the indexes on a copy: still 3 to 18 seconds per question at three times the data.
 6. **Name one owner** for the morning page, and confirm the 2 a.m. update with the database team. Running cost: about 2 minutes of computer time a night, no new software.
 
 ## What I could not stand behind

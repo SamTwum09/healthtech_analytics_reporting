@@ -4,8 +4,9 @@ Per query: restart the database and empty the caches, run it 6 times (1 cold + 5
 Writes summary.csv: cold, and median / p95 / worst of the warm runs.
   powershell -ExecutionPolicy Bypass -File scripts\run_timings.ps1 -Scale x4 -Set baseline
 -Scale: label for the results (the real visit count is recorded too). -Set: baseline (sql\01_baseline,
-clinical database), layer (sql\04_reports, reporting database) or indexes_only (sql\01_baseline on the
-throwaway clinical_test copy with extra indexes; run through scripts\run_indexes_only.ps1).
+clinical database), layer (sql\04_reports, reporting database), or, on the throwaway clinical_test copy
+and run through scripts\run_indexes_only.ps1: copy_no_indexes (sql\01_baseline before the extra indexes)
+and indexes_only (sql\01_baseline after them).
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Scale,
@@ -13,10 +14,11 @@ param(
   [int]$Runs = 6
 )
 . (Join-Path $PSScriptRoot "_common.ps1")
-$queryDir = @{ "baseline" = "sql/01_baseline"; "layer" = "sql/04_reports"; "indexes_only" = "sql/01_baseline" }[$Set]
+$queryDir = @{ "baseline" = "sql/01_baseline"; "layer" = "sql/04_reports"
+                "copy_no_indexes" = "sql/01_baseline"; "indexes_only" = "sql/01_baseline" }[$Set]
 # Database per set; "" = the clinical database.
-$dbName   = @{ "baseline" = "";                "layer" = "reporting";      "indexes_only" = "clinical_test" }[$Set]
-$countDb  = if ($Set -eq "indexes_only") { "clinical_test" } else { $ClinicalDb }   # where the visits are counted
+$dbName   = @{ "baseline" = ""; "layer" = "reporting"; "copy_no_indexes" = "clinical_test"; "indexes_only" = "clinical_test" }[$Set]
+$countDb  = if ($dbName -eq "clinical_test") { "clinical_test" } else { $ClinicalDb }   # where the visits are counted
 if (-not $queryDir) { throw "Unknown -Set '$Set'" }
 $CacheDropImage = "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
 $outDir = "evidence/$Set/$Scale"        # forward slashes: also used inside the Linux container

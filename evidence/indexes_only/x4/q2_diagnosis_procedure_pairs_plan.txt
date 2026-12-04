@@ -1,34 +1,34 @@
                                                                                    QUERY PLAN                                                                                    
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=212914.28..212915.66 rows=555 width=20) (actual time=3568.630..3568.658 rows=555 loops=1)
+ Sort  (cost=217548.13..217549.52 rows=555 width=20) (actual time=3568.397..3568.419 rows=555 loops=1)
    Sort Key: (count(DISTINCT d.encounter_id)) DESC, d.icd10_code, p.cpt_code
    Sort Method: quicksort  Memory: 51kB
    Buffers: shared hit=5698, temp read=6269 written=6284
-   ->  GroupAggregate  (cost=201280.25..212888.98 rows=555 width=20) (actual time=3199.216..3568.029 rows=555 loops=1)
+   ->  GroupAggregate  (cost=205597.10..217522.83 rows=555 width=20) (actual time=3274.360..3567.950 rows=555 loops=1)
          Group Key: d.icd10_code, p.cpt_code
          Buffers: shared hit=5692, temp read=6269 written=6284
-         ->  Sort  (cost=201280.25..204181.04 rows=1160318 width=16) (actual time=3197.972..3402.937 rows=948072 loops=1)
+         ->  Sort  (cost=205597.10..208577.15 rows=1192018 width=16) (actual time=3273.404..3433.862 rows=948072 loops=1)
                Sort Key: d.icd10_code, p.cpt_code, d.encounter_id
                Sort Method: external merge  Disk: 25120kB
                Buffers: shared hit=5692, temp read=6269 written=6284
-               ->  Merge Join  (cost=1.64..64569.90 rows=1160318 width=16) (actual time=9.805..709.201 rows=948072 loops=1)
+               ->  Merge Join  (cost=0.98..64919.34 rows=1192018 width=16) (actual time=5.991..751.116 rows=948072 loops=1)
                      Merge Cond: (p.encounter_id = d.encounter_id)
                      Buffers: shared hit=5692
-                     ->  Index Only Scan using ix_alt_px_enc on procedures p  (cost=0.42..15430.98 rows=505508 width=10) (actual time=0.018..64.633 rows=505508 loops=1)
+                     ->  Index Only Scan using ix_alt_px_enc on procedures p  (cost=0.42..15371.04 rows=505508 width=10) (actual time=0.021..71.731 rows=505508 loops=1)
                            Heap Fetches: 0
                            Buffers: shared hit=1940
-                     ->  Materialize  (cost=0.42..33030.61 rows=1022448 width=10) (actual time=0.030..369.194 rows=1336636 loops=1)
+                     ->  Materialize  (cost=0.42..32961.26 rows=1022448 width=10) (actual time=0.028..392.399 rows=1336636 loops=1)
                            Buffers: shared hit=3752
-                           ->  Index Only Scan using ix_alt_dx_enc on diagnoses d  (cost=0.42..30474.49 rows=1022448 width=10) (actual time=0.023..130.135 rows=1022448 loops=1)
+                           ->  Index Only Scan using ix_alt_dx_enc on diagnoses d  (cost=0.42..30405.14 rows=1022448 width=10) (actual time=0.021..130.941 rows=1022448 loops=1)
                                  Heap Fetches: 0
                                  Buffers: shared hit=3752
  Planning:
-   Buffers: shared hit=167
- Planning Time: 0.569 ms
+   Buffers: shared hit=172
+ Planning Time: 0.541 ms
  JIT:
    Functions: 10
    Options: Inlining false, Optimization false, Expressions true, Deforming true
-   Timing: Generation 0.601 ms, Inlining 0.000 ms, Optimization 0.717 ms, Emission 9.060 ms, Total 10.377 ms
- Execution Time: 3600.355 ms
+   Timing: Generation 0.438 ms, Inlining 0.000 ms, Optimization 0.289 ms, Emission 5.673 ms, Total 6.400 ms
+ Execution Time: 3587.915 ms
 (30 rows)
 

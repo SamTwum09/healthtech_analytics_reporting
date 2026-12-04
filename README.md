@@ -192,7 +192,7 @@ Results: `evidence/layer/<scale>/` (summary.csv, raw timings, plans, refresh out
 
 ## Timing the simpler alternative: indexes alone
 
-The team's proposal to add indexes to the clinical database is measured without touching it: a throwaway copy (`clinical_test`) is loaded at the given scale, the indexes in `sql/06_alternatives/indexes_only.sql` are added, the four baseline queries are timed with the same harness (`scripts/run_timings.ps1 -Set indexes_only`), the copy is deleted, and the real clinical data is fingerprinted before and after (must be IDENTICAL):
+The team's proposal to add indexes to the clinical database is measured without touching it: a throwaway copy (`clinical_test`) is loaded at the given scale, the four baseline queries are timed on it as loaded (`scripts/run_timings.ps1 -Set copy_no_indexes`), the indexes in `sql/06_alternatives/indexes_only.sql` are added and the queries are timed again (`-Set indexes_only`), back to back, the copy is deleted, and the real clinical data is fingerprinted before and after (must be IDENTICAL):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run_indexes_only.ps1 -Scale x4

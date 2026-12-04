@@ -2,6 +2,14 @@
 
 > Every figure below was produced on my machine by the scripts named in **Method**. The raw output of each run is in `evidence/`. No figure is estimated, rounded up or taken from a test copy.
 
+## In one minute
+
+- **The four questions, on the reporting layer:** 1 to 2 milliseconds each (median), at most 50 ms on a first run after a restart. That holds at 4× (about today's size) and at 12× (next year's growth and well beyond), about 40 times inside the 2-second target I assumed.
+- **The same questions on the clinical system as it is:** 1.2 to 3.7 seconds at 4× and 5 to 15 seconds at 12× (up to 18 s on a first run). Every one reads whole tables, and three of the four spill their sorts to disk.
+- **The team's "just add indexes" idea, tested on a copy:** still 3.4 to 17.5 seconds at 12×. The database used the indexes for at most one question, and at that size not reliably.
+- **What the speed costs:** the work moves into a nightly refresh of 1 to 1½ minutes at 4× and about 4½ minutes at 12×, inside an assumed 4-hour night window, plus space for the pre-computed tables.
+- **What it does not cover:** a question with no pre-computed table reads the detailed tables (Q5: 0.6 s at 4×, 6.4 s at 12×, over target at 12×). And every figure is from one laptop with one user; busy-hour contention was not measured.
+
 ## Target
 
 - **Reports:** each of the four leadership questions must answer **"fast enough to pull up mid-meeting"** (brief). The brief and rubric give no number. I use **under 2 seconds per question, first run included**, the example the programme material gives. This is an assumption, to be confirmed. Each of the four questions is about 40 times inside it on its slowest first run (49.7 ms) and over 850 times inside it on warm runs, so the conclusion does not depend on the exact figure. (Q5, a test of a new question, is not: see Results.)
@@ -108,24 +116,30 @@ The multipliers are rounded on purpose. The "after" times are a millisecond or t
 
 ## The simpler alternative, measured: indexes alone
 
-Half of Efua's team proposed adding indexes to the clinical database instead of building a reporting layer. The brief forbids touching that database, so the proposal was tested on a **throwaway copy** (`clinical_test`), loaded with the same data at 4× and 12× by the supplied `schema.sql` and `load.sql`. Five indexes were added, each shaped for one of the four questions and carrying the columns it reads, so the alternative had its best chance (`sql/06_alternatives/indexes_only.sql`). The four baseline queries were then timed with the same harness as before: restart, empty caches, one cold run plus five warm, plan kept (`scripts/run_indexes_only.ps1`; results in `evidence/indexes_only/<scale>/`). The real clinical data was fingerprinted before and after each run: identical both times.
+Half of Efua's team proposed adding indexes to the clinical database instead of building a reporting layer. The brief forbids touching that database, so the proposal was tested on a **throwaway copy** (`clinical_test`), loaded with the same data at 4× and 12× by the supplied `schema.sql` and `load.sql`. Five indexes were added, each shaped for one of the four questions and carrying the columns it reads, so the alternative had its best chance (`sql/06_alternatives/indexes_only.sql`).
 
-| Question | Scale | Clinical as it is: median warm / cold | Clinical + indexes: median warm / cold | Index used? | Reporting layer: median warm / cold |
+To isolate the indexes, the four baseline queries were timed on the copy **twice, back to back on the same day (4 December)**: first as loaded, then with the indexes. Both runs had the same fresh statistics, the same harness as every other timing (restart, empty caches, one cold run plus five warm, plan kept) and the same data, so the indexes are the only difference (`scripts/run_indexes_only.ps1`; results in `evidence/copy_no_indexes/<scale>/` and `evidence/indexes_only/<scale>/`). The real clinical data was fingerprinted before and after each run: identical both times.
+
+| Question | Scale | Copy, no extra indexes: median warm / cold | Copy + indexes: median warm / cold | Index used? | Reporting layer: median warm / cold |
 |---|---|---|---|---|---|
-| Q1 | 4× | 1,302.6 / 1,370.9 ms | 1,492.4 / 1,766.6 ms | No | 2.3 / 24.2 ms |
-| Q2 | 4× | 3,738.9 / 4,769.3 ms | 3,065.9 / 3,853.1 ms | Yes | 1.0 / 33.7 ms |
-| Q3 | 4× | 1,370.8 / 1,782.4 ms | 1,499.6 / 2,092.2 ms | No | 0.7 / 25.1 ms |
-| Q4 | 4× | 1,223.2 / 1,535.6 ms | 4,492.5 / 2,056.4 ms | No | 1.0 / 16.3 ms |
-| Q1 | 12× | 6,387.0 / 10,959.1 ms | 4,711.0 / 6,388.0 ms | No | 1.9 / 17.7 ms |
-| Q2 | 12× | 15,199.0 / 18,154.1 ms | 8,264.6 / 9,842.7 ms | Yes | 1.0 / 17.2 ms |
-| Q3 | 12× | 4,955.6 / 4,840.7 ms | 3,836.8 / 4,342.5 ms | No | 1.4 / 49.7 ms |
-| Q4 | 12× | 4,985.6 / 6,777.8 ms | 11,946.7 / 10,883.9 ms | No | 0.9 / 15.0 ms |
+| Q1 | 4× | 1,690.2 / 2,034.5 ms | 1,479.7 / 1,509.1 ms | No | 2.3 / 24.2 ms |
+| Q2 | 4× | 4,601.9 / 4,303.7 ms | 2,719.0 / 2,737.7 ms | Yes | 1.0 / 33.7 ms |
+| Q3 | 4× | 2,044.3 / 1,917.3 ms | 1,254.2 / 1,552.2 ms | No | 0.7 / 25.1 ms |
+| Q4 | 4× | 1,677.0 / 2,388.1 ms | 2,598.1 / 1,344.2 ms | No | 1.0 / 16.3 ms |
+| Q1 | 12× | 4,619.2 / 5,357.9 ms | 6,438.5 / 8,577.4 ms | No | 1.9 / 17.7 ms |
+| Q2 | 12× | 23,432.3 / 26,806.8 ms | 17,523.2 / 26,401.0 ms | **No** (see below) | 1.0 / 17.2 ms |
+| Q3 | 12× | 3,316.3 / 5,256.0 ms | 3,443.9 / 4,142.1 ms | No | 1.4 / 49.7 ms |
+| Q4 | 12× | 2,997.9 / 6,442.7 ms | 6,005.4 / 4,523.2 ms | No | 0.9 / 15.0 ms |
 
-**What the plans show.** Only Q2 used its indexes (an index-only scan of both sides of the join), and it became 1.2× faster at 4× and 1.8× at 12×: still 3 to 8 seconds. For Q1, Q3 and Q4 the database **ignored the indexes** and chose the same plan as the baseline (reading every row, then joining), because each question needs every row and a straight read is the cheapest way to get them all. Their timings moved up or down only because the laptop's background load differed between days (Q4 at 4× is slower with the plan unchanged); the indexes neither helped nor caused that. The sorts that spill to disk, which is where most of the time goes, are still there (15 to 75 MB for each of Q1 to Q3).
+**What the plans show.**
+- **Q1, Q3 and Q4: the database ignored the indexes** at both scales and ran exactly the same plan as without them (reading every row, then joining). Each of these questions needs every row, and a straight read is the cheapest way to get them all.
+- **Q2 is the only question the indexes can help.** At 4× the database used them (an index-only scan of both sides of the join) and Q2 ran 1.7 times faster: still 2.7 seconds. At 12× it chose **not** to use them in this run, reading both tables in parallel instead; in an earlier run that morning it did use them and took 8.3 seconds. So at next year's size, even the one question that can benefit does not reliably get the benefit.
+- **The sorts that spill to disk**, where most of the time goes, are unchanged by the indexes (15 to 72 MB for each of Q1 to Q3).
+- **How much timings move on their own.** With the plan identical, back-to-back runs still differed by up to about 2 times (Q4 at 4×: 1.7 s, then 2.6 s; Q1 at 12×: 4.6 s, then 6.4 s), because this laptop's background load changes from minute to minute. So for Q1, Q3 and Q4 the differences between the two columns are noise: neither faster nor slower because of the indexes. The plans, not the timings, show whether an index was used.
 
-**What the indexes cost.** 104 MB of disk at 4× and 312 MB at 12×, built in about 7 and 27 seconds. The second cost was not measured here but is certain: every visit, diagnosis, procedure and bill saved at the bedside would also have to update these indexes, on the database the DBA is protecting.
+**What the indexes cost.** 104 MB of disk at 4× and 312 MB at 12×, built in about 4 and 18 seconds. The second cost was not measured here but is certain: every visit, diagnosis, procedure and bill saved at the bedside would also have to update these indexes, on the database the DBA is protecting.
 
-**Verdict.** Indexes alone do not bring any of the four questions near the 2-second target at next year's size (3.8 to 11.9 seconds median), they slow every bedside write, and they fix none of the wrong numbers (the readmission rate would still read 25 % instead of 6 %). The reporting layer answers the same questions in 1 to 2 milliseconds. Measured, not assumed: this is the evidence behind the recommendation to reject the proposal.
+**Verdict.** Indexes alone do not bring any of the four questions near the 2-second target at next year's size (3.4 to 17.5 seconds median with the indexes), they slow every bedside write, and they fix none of the wrong numbers (the readmission rate would still read 25 % instead of 6 %). The reporting layer answers the same questions in 1 to 2 milliseconds. Measured, not assumed: this is the evidence behind the recommendation to reject the proposal.
 
 ## What the speed cost: indexes and space
 
@@ -155,7 +169,7 @@ What the 28 indexes are:
 - **Cold runs** include the first connection after a container restart reading PostgreSQL's own catalogue from disk. The saved plans show the query itself executing in 0.4–1.6 ms. Even so, the cold figure is the honest "first time after a restart" number, so it is the one compared with the target.
 - **Scaled data is cloned**: whole patient histories copied with new IDs (`scale_up.py`). Volumes and proportions are realistic; the variety of codes, specialties and months is not larger. The summary tables therefore stay the same size at 12×. With real growth, new months add about 36 rows a month to the Q1 summary, which changes nothing. The exception is Q2: this extract has only 20 diagnosis and 15 procedure codes, so the pair summary has 300 rows. A real hospital uses thousands of codes, and its pair table could reach tens of thousands of rows. That is still small for a table read by one query, but Q2 is the report whose speed this test proves least, and it should be re-timed on real data.
 - **The baseline was not tuned**, by rule: the clinical database may not be changed, so no indexes could be added there. The comparison is "what an analyst can do today" against "what the reporting layer gives". The tuned alternative was measured separately, on a throwaway copy ("The simpler alternative, measured" above).
-- **Baseline and indexes-only runs were on different days** (2 and 4 December). Where the plan did not change, the difference between them is the laptop's background load, not the indexes; the plans, not the timings, show whether an index was used.
+- **Timings of multi-second queries are noisy on this laptop.** Back-to-back runs with an identical plan differed by up to about 2 times ("The simpler alternative, measured"). That is why every comparison here rests on the plans as well as the times, and why the reporting layer's margin (milliseconds against seconds) matters more than any single figure.
 - **Timed inside the container.** The figures exclude network time and the time a reporting tool takes to draw a chart.
 - **The project folder is in OneDrive.** The database files live in a Docker volume, not in OneDrive, so syncing does not touch the timed reads.
 - **Fast disk.** The laptop has an NVMe SSD. Cold runs read from disk, so on a server with slower disks the cold figures would be higher; warm figures would not change. The container limits (1 CPU, 1 GB) are what bind.

@@ -6,8 +6,8 @@ Timing is on.
 -------------------------
                   138688
 
-Time: 1.226 ms
+Time: 1.246 ms
 == FIRST REFRESH, end of its output:
 (1 row)
 
-== Refresh run 58 succeeded
+== Refresh run 64 succeeded
