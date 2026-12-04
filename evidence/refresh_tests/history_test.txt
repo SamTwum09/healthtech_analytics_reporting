@@ -1,0 +1,969 @@
+﻿History test, 2026-12-04 05:04
+
+######## 1. Create empty throwaway clinical_test
+DROP DATABASE
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
+psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
+CREATE DATABASE
+== Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
+
+######## 2. Supplied schema.sql into clinical_test
+DROP SCHEMA
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+######## 3. Supplied load.sql into clinical_test
+Timing is on.
+SET
+Time: 0.254 ms
+COPY 12
+Time: 8.934 ms
+COPY 33
+Time: 2.517 ms
+COPY 318
+Time: 4.509 ms
+COPY 40520
+Time: 170.083 ms
+COPY 138688
+Time: 891.655 ms
+COPY 255612
+Time: 1837.889 ms (00:01.838)
+COPY 126377
+Time: 706.937 ms
+COPY 136612
+Time: 811.777 ms
+ANALYZE
+Time: 793.670 ms
+ table_name  | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 79.328 ms
+
+######## 4. Setup reporting_test linked to clinical_test
+== Clinical database: clinical_test  port: 5432
+== 1. Read-only login reporting_reader (created once, password refreshed every run)
+ALTER ROLE
+== 2. Permissions on the clinical side: connect + read only
+GRANT
+GRANT
+GRANT
+== 3. Reporting database (created once): reporting_test
+CREATE DATABASE
+REVOKE
+You are now connected to database "reporting_test" as user "healthtech".
+== 4. Link to the clinical database through postgres_fdw, as reporting_reader
+CREATE EXTENSION
+DROP SERVER
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
+CREATE SERVER
+CREATE USER MAPPING
+== 5. Schema src: the clinical tables, visible here as read-only foreign tables
+psql:sql/03_reporting/01_setup.sql:71: NOTICE:  schema "src" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE FOREIGN TABLE
+COMMENT
+== 6. Schemas for the reporting layer itself
+CREATE SCHEMA
+CREATE SCHEMA
+== 7. Pipeline login reporting_etl: owns the reporting tables and runs the nightly refresh
+ALTER ROLE
+GRANT
+ALTER SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+GRANT
+CREATE USER MAPPING
+DO
+== 8. Read-only login for analysts: reporting_analyst (created once, password refreshed every run)
+ALTER ROLE
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+== Setup finished. Run sql/03_reporting/01_setup_check.sql next.
+
+######## 5. Persistent tables in reporting_test
+CREATE EXTENSION
+CREATE TABLE
+COMMENT
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+INSERT 0 13149
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE INDEX
+COMMENT
+INSERT 0 1
+== Persistent tables ready.
+
+######## 6. Rebuilt tables in reporting_test
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '' )
+
+######## 7. Refresh A (initial load)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 1 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.7 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 12
+INSERT 0 33
+INSERT 0 20
+INSERT 0 15
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 1.1 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 318
+   provider history: initial load = t , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 1.0 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.7 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.0 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 1.4 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.2 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 2.0 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.6 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.3 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      1 | succeeded | 00:00:18.651159
+(1 row)
+
+== Refresh run 1 succeeded
+   pass: refresh A is the initial load
+
+######## 8. Check after A
+== H1. Last refresh runs
+ run_id |  status   | provider_versions_after_run 
+--------+-----------+-----------------------------
+      1 | succeeded | 319
+
+== H2. Versions of the moved provider (lowest provider ID)
+ provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
+--------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
+            1 |        3001 |           208 | Oncology        | 2019-08-25 | 9999-12-31 | t          | inferred      |              1 |              
+
+== H3. Integrity for ALL providers (expect 0, 0, 0)
+SELECT 1
+ providers_without_exactly_one_current | gaps_or_overlaps_between_versions | visits_joined_to_wrong_version 
+---------------------------------------+-----------------------------------+--------------------------------
+                                     0 |                                 0 |                              0
+
+    h3_result    
+-----------------
+ H3 RESULT: PASS
+
+DROP TABLE
+== H4. The moved provider's past visits: which version and department do they show? (expect unchanged)
+ provider_key | department_basis | department_id | department_name |      hospital_name      | visits | first_visit | last_visit 
+--------------+------------------+---------------+-----------------+-------------------------+--------+-------------+------------
+            1 | recorded         |           208 | Oncology        | Ridge Memorial Hospital |     83 | 2025-07-02  | 2026-08-31
+            1 | recorded         |           220 | Oncology        | Korle Teaching Hospital |    178 | 2025-07-03  | 2026-05-24
+            1 | unknown          |               | Unknown         | Unknown                 |    173 | 2024-09-02  | 2025-06-30
+
+   pass: integrity after A: one current version, no gaps, visits on the right version
+
+######## 9. TEST COPY: move provider (1st time)
+UPDATE 1
+== TEST COPY ONLY: provider 3001 moved from department 208 to 201
+
+######## 10. Refresh B (expect 1 version closed)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 2 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 4.3 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 0.9 s]
+SELECT 318
+UPDATE 0
+SELECT 1
+UPDATE 0
+UPDATE 1
+INSERT 0 1
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 1 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.9 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.8 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.0 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 1.4 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.1 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.8 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.6 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      2 | succeeded | 00:00:18.771304
+(1 row)
+
+== Refresh run 2 succeeded
+   pass: refresh B closes 1 version
+
+######## 11. Check after B
+== H1. Last refresh runs
+ run_id |  status   | provider_versions_after_run 
+--------+-----------+-----------------------------
+      1 | succeeded | 319
+      2 | succeeded | 320
+
+== H2. Versions of the moved provider (lowest provider ID)
+ provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
+--------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
+            1 |        3001 |           208 | Oncology        | 2019-08-25 | 2026-12-04 | f          | inferred      |              1 |             2
+          319 |        3001 |           201 | Cardiology      | 2026-12-04 | 9999-12-31 | t          | observed      |              2 |              
+
+== H3. Integrity for ALL providers (expect 0, 0, 0)
+SELECT 1
+ providers_without_exactly_one_current | gaps_or_overlaps_between_versions | visits_joined_to_wrong_version 
+---------------------------------------+-----------------------------------+--------------------------------
+                                     0 |                                 0 |                              0
+
+    h3_result    
+-----------------
+ H3 RESULT: PASS
+
+DROP TABLE
+== H4. The moved provider's past visits: which version and department do they show? (expect unchanged)
+ provider_key | department_basis | department_id | department_name |      hospital_name      | visits | first_visit | last_visit 
+--------------+------------------+---------------+-----------------+-------------------------+--------+-------------+------------
+            1 | recorded         |           208 | Oncology        | Ridge Memorial Hospital |     83 | 2025-07-02  | 2026-08-31
+            1 | recorded         |           220 | Oncology        | Korle Teaching Hospital |    178 | 2025-07-03  | 2026-05-24
+            1 | unknown          |               | Unknown         | Unknown                 |    173 | 2024-09-02  | 2025-06-30
+
+   pass: integrity after B
+
+######## 12. TEST COPY: move same provider again, same day
+UPDATE 1
+== TEST COPY ONLY: provider 3001 moved from department 201 to 202
+
+######## 13. Refresh C (expect 1 same-day overwrite)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 3 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.6 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 0.9 s]
+SELECT 318
+UPDATE 0
+SELECT 1
+UPDATE 1
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 1
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.8 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.9 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.1 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 1.4 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.1 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.7 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.8 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      3 | succeeded | 00:00:18.278571
+(1 row)
+
+== Refresh run 3 succeeded
+   pass: refresh C overwrites the same-day version
+
+######## 14. Refresh D (no change: expect nothing new)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 4 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 4.0 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 0.9 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.8 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.7 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.0 s]
+SELECT 34589
+      [readmission: literal: 0.5 s]
+INSERT 0 138688
+      [visits: insert: 1.4 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.1 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 3.9 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 1.9 s]
+ANALYZE
+      [analyze: 2.1 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      4 | succeeded | 00:00:23.360647
+(1 row)
+
+== Refresh run 4 succeeded
+   pass: refresh D changes nothing
+
+######## 15. Check after C and D
+== H1. Last refresh runs
+ run_id |  status   | provider_versions_after_run 
+--------+-----------+-----------------------------
+      1 | succeeded | 319
+      2 | succeeded | 320
+      3 | succeeded | 320
+      4 | succeeded | 320
+
+== H2. Versions of the moved provider (lowest provider ID)
+ provider_key | provider_id | department_id | department_name | valid_from |  valid_to  | is_current | history_basis | created_run_id | closed_run_id 
+--------------+-------------+---------------+-----------------+------------+------------+------------+---------------+----------------+---------------
+            1 |        3001 |           208 | Oncology        | 2019-08-25 | 2026-12-04 | f          | inferred      |              1 |             2
+          319 |        3001 |           202 | Orthopaedics    | 2026-12-04 | 9999-12-31 | t          | observed      |              2 |              
+
+== H3. Integrity for ALL providers (expect 0, 0, 0)
+SELECT 1
+ providers_without_exactly_one_current | gaps_or_overlaps_between_versions | visits_joined_to_wrong_version 
+---------------------------------------+-----------------------------------+--------------------------------
+                                     0 |                                 0 |                              0
+
+    h3_result    
+-----------------
+ H3 RESULT: PASS
+
+DROP TABLE
+== H4. The moved provider's past visits: which version and department do they show? (expect unchanged)
+ provider_key | department_basis | department_id | department_name |      hospital_name      | visits | first_visit | last_visit 
+--------------+------------------+---------------+-----------------+-------------------------+--------+-------------+------------
+            1 | recorded         |           208 | Oncology        | Ridge Memorial Hospital |     83 | 2025-07-02  | 2026-08-31
+            1 | recorded         |           220 | Oncology        | Korle Teaching Hospital |    178 | 2025-07-03  | 2026-05-24
+            1 | unknown          |               | Unknown         | Unknown                 |    173 | 2024-09-02  | 2025-06-30
+
+   pass: integrity after C and D
+
+######## 16. Delete both test databases
+DROP DATABASE
+DROP DATABASE
+== Test databases removed.
+
+######## 17. Fingerprint the REAL clinical database
+== 1. Server version
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+== 2. Objects in the clinical schema, by kind (r=table, i=index, v=view, m=materialised view, S=sequence)
+ relkind | objects 
+---------+---------
+ i       |       8
+ r       |       8
+
+== 3. Structure: one hash over every column name, type and nullability
+ columns |          structure_hash          
+---------+----------------------------------
+      50 | 670ab39aa266309171bc7c459b9a8233
+
+== 4. Constraints and indexes: one hash over their definitions
+ constraints | indexes | triggers |            index_hash            
+-------------+---------+----------+----------------------------------
+           8 |       8 |        0 | b154e09d932e9ed4a9c780d7bca64c95
+
+== 5. Contents: row count and an order-independent hash of every row, per table
+ table_name  | row_count |      content_hash       
+-------------+-----------+-------------------------
+ billing     |    136612 | -2005009342718682881069
+ departments |        33 |     4465366277339398569
+ diagnoses   |    255612 |  2285089883748799953890
+ encounters  |    138688 |   159711309545178663725
+ patients    |     40520 |   327032238305578149009
+ procedures  |    126377 |  1614142142609535411311
+ providers   |       318 |   -57615688113223213099
+ specialties |        12 |    -1629912163208918737
+
+   pass: real clinical fingerprint unchanged
+RESULT: PASS

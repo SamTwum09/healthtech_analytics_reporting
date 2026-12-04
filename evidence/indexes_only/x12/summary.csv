@@ -1,0 +1,5 @@
+﻿"question","scale","encounters","runs_completed","cold_ms","median_warm_ms","p95_warm_ms","worst_warm_ms","status","cache","started"
+"q1_specialty_volume","x12","1664256","6","6387.993","4710.984","4815.065","4815.065","ok","os cache dropped","2026-12-04T05:26:33"
+"q2_diagnosis_procedure_pairs","x12","1664256","6","9842.719","8264.614","9104.468","9104.468","ok","os cache dropped","2026-12-04T05:28:06"
+"q3_readmissions","x12","1664256","6","4342.473","3836.793","3909.346","3909.346","ok","os cache dropped","2026-12-04T05:29:16"
+"q4_revenue","x12","1664256","6","10883.962","11946.739","13206.578","13206.578","ok","os cache dropped","2026-12-04T05:29:52"

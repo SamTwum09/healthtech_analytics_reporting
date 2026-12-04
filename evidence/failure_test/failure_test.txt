@@ -1,0 +1,468 @@
+﻿Failure test, 2026-12-04 05:00
+
+######## 1. Create empty throwaway clinical_test
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
+CREATE DATABASE
+== Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
+
+######## 2. Supplied schema.sql into clinical_test
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+######## 3. Supplied load.sql into clinical_test
+Timing is on.
+SET
+Time: 0.343 ms
+COPY 12
+Time: 8.415 ms
+COPY 33
+Time: 6.312 ms
+COPY 318
+Time: 13.069 ms
+COPY 40520
+Time: 424.528 ms
+COPY 138688
+Time: 2041.493 ms (00:02.041)
+COPY 255612
+Time: 2844.590 ms (00:02.845)
+COPY 126377
+Time: 1987.953 ms (00:01.988)
+COPY 136612
+Time: 2034.713 ms (00:02.035)
+ANALYZE
+Time: 1003.938 ms (00:01.004)
+ table_name  | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 1194.515 ms (00:01.195)
+
+######## 4. Setup reporting_test linked to clinical_test
+== Clinical database: clinical_test  port: 5432
+== 1. Read-only login reporting_reader (created once, password refreshed every run)
+ALTER ROLE
+== 2. Permissions on the clinical side: connect + read only
+GRANT
+GRANT
+GRANT
+== 3. Reporting database (created once): reporting_test
+CREATE DATABASE
+REVOKE
+You are now connected to database "reporting_test" as user "healthtech".
+== 4. Link to the clinical database through postgres_fdw, as reporting_reader
+CREATE EXTENSION
+DROP SERVER
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
+CREATE SERVER
+CREATE USER MAPPING
+== 5. Schema src: the clinical tables, visible here as read-only foreign tables
+DROP SCHEMA
+psql:sql/03_reporting/01_setup.sql:71: NOTICE:  schema "src" does not exist, skipping
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE FOREIGN TABLE
+COMMENT
+== 6. Schemas for the reporting layer itself
+CREATE SCHEMA
+CREATE SCHEMA
+== 7. Pipeline login reporting_etl: owns the reporting tables and runs the nightly refresh
+ALTER ROLE
+GRANT
+ALTER SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+GRANT
+CREATE USER MAPPING
+DO
+== 8. Read-only login for analysts: reporting_analyst (created once, password refreshed every run)
+ALTER ROLE
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+== Setup finished. Run sql/03_reporting/01_setup_check.sql next.
+
+######## 5. Persistent tables in reporting_test
+CREATE EXTENSION
+CREATE TABLE
+COMMENT
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+INSERT 0 13149
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE INDEX
+COMMENT
+INSERT 0 1
+== Persistent tables ready.
+
+######## 6. Rebuilt tables in reporting_test
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '' )
+
+######## 7. A good refresh first
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 1 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 4.5 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 12
+INSERT 0 33
+INSERT 0 20
+INSERT 0 15
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 1.2 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 318
+   provider history: initial load = t , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 2.2 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 2.5 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.1 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 2.0 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 5.5 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.5 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.5 s]
+ANALYZE
+      [analyze: 0.6 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      1 | succeeded | 00:00:22.991502
+(1 row)
+
+== Refresh run 1 succeeded
+
+########    snapshot the reporting tables
+ agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
+ agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
+ agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
+ agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
+ bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
+ bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
+ dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
+ dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
+ fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
+ fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
+ map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+
+   TRUNCATE TABLE
+   == Failed run recorded in etl.refresh_log; copied patient names removed.
+   TRUST CHECK: USE WITH CARE - open evidence/failure_test/windows\trust_check.html before quoting these figures.
+     - Last refresh run: run 2: failed, started 2026-12-04 05:01 (was -)
+   pass: run_refresh.ps1: exit code is not 0 (got 3)
+
+########    read the run log
+Output format is unaligned.
+last_status=failed
+last_finished_recorded=true
+last_message=stopped by an error (psql exit code 3); see the log in logs/
+runs_left_running=0
+patient_copy_rows=0
+   pass: run_refresh.ps1: the run is recorded as failed at once (got 'failed')
+   pass: run_refresh.ps1: the failed run has an end time
+   pass: run_refresh.ps1: no run left marked running
+   pass: run_refresh.ps1: no copied patient names left behind
+   pass: run_refresh.ps1: the trust-check page says USE WITH CARE
+   pass: run_refresh.ps1: the page names the failed refresh
+
+########    snapshot the reporting tables
+ agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
+ agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
+ agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
+ agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
+ bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
+ bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
+ dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
+ dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
+ fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
+ fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
+ map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+
+   pass: run_refresh.ps1: reporting tables unchanged (still the last good refresh)
+   UPDATE 1
+   TRUNCATE TABLE
+   == Failed run recorded in etl.refresh_log; copied patient names removed.
+   TRUST CHECK: USE WITH CARE - open evidence/failure_test/linux/trust_check.html before quoting these figures.
+   pass: run_refresh.sh: exit code is not 0 (got 3)
+
+########    read the run log
+Output format is unaligned.
+last_status=failed
+last_finished_recorded=true
+last_message=stopped by an error (psql exit code 3); see the log in logs/
+runs_left_running=0
+patient_copy_rows=0
+   pass: run_refresh.sh: the run is recorded as failed at once (got 'failed')
+   pass: run_refresh.sh: the failed run has an end time
+   pass: run_refresh.sh: no run left marked running
+   pass: run_refresh.sh: no copied patient names left behind
+   pass: run_refresh.sh: the trust-check page says USE WITH CARE
+   pass: run_refresh.sh: the page names the failed refresh
+
+########    snapshot the reporting tables
+ agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
+ agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
+ agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
+ agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
+ bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
+ bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
+ dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
+ dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
+ fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
+ fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
+ map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+
+   pass: run_refresh.sh: reporting tables unchanged (still the last good refresh)
+   
+   == Refresh run 4 succeeded
+   Refresh ended 2026-12-04 05:02:09, exit code 0
+   TRUST CHECK: OK - evidence/failure_test/linux/trust_check.html
+   pass: run_refresh.sh: a normal run exits 0 (got 0)
+
+########    read the run log
+Output format is unaligned.
+last_status=succeeded
+last_finished_recorded=true
+last_message=
+runs_left_running=0
+patient_copy_rows=0
+   pass: run_refresh.sh: a normal run is recorded as succeeded
+
+########    snapshot the reporting tables
+ agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
+ agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
+ agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
+ agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
+ bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
+ bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
+ dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
+ dim_provider                 |    319 | acb25bb516b7992c1efbd4903e5a3d84
+ fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
+ fact_encounter               | 138688 | 7ac41bde610fb3f0ee2566a69ac47a50
+ map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+
+   pass: run_refresh.sh: same data, same tables as the good refresh
+
+######## 11. Delete both test databases
+DROP DATABASE
+DROP DATABASE
+== Test databases removed.
+
+######## 12. Fingerprint the REAL clinical database
+== 1. Server version
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+== 2. Objects in the clinical schema, by kind (r=table, i=index, v=view, m=materialised view, S=sequence)
+ relkind | objects 
+---------+---------
+ i       |       8
+ r       |       8
+
+== 3. Structure: one hash over every column name, type and nullability
+ columns |          structure_hash          
+---------+----------------------------------
+      50 | 670ab39aa266309171bc7c459b9a8233
+
+== 4. Constraints and indexes: one hash over their definitions
+ constraints | indexes | triggers |            index_hash            
+-------------+---------+----------+----------------------------------
+           8 |       8 |        0 | b154e09d932e9ed4a9c780d7bca64c95
+
+== 5. Contents: row count and an order-independent hash of every row, per table
+ table_name  | row_count |      content_hash       
+-------------+-----------+-------------------------
+ billing     |    136612 | -2005009342718682881069
+ departments |        33 |     4465366277339398569
+ diagnoses   |    255612 |  2285089883748799953890
+ encounters  |    138688 |   159711309545178663725
+ patients    |     40520 |   327032238305578149009
+ procedures  |    126377 |  1614142142609535411311
+ providers   |       318 |   -57615688113223213099
+ specialties |        12 |    -1629912163208918737
+
+   pass: real clinical fingerprint unchanged
+RESULT: PASS

@@ -1,0 +1,13 @@
+﻿== SECOND REFRESH, started 2 s after the first:
+== SKIPPED: another refresh is already running. Recorded in etl.refresh_log.
+== REPORT DURING THE BUILD, as reporting_analyst:
+Timing is on.
+ q1_visits_in_live_table 
+-------------------------
+                  138688
+
+Time: 1.226 ms
+== FIRST REFRESH, end of its output:
+(1 row)
+
+== Refresh run 58 succeeded

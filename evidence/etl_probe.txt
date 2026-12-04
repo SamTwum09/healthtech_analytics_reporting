@@ -1,0 +1,16 @@
+﻿== E1. Not a superuser, cannot create databases or logins (expect f, f, f)
+ rolsuper | rolcreatedb | rolcreaterole 
+----------+-------------+---------------
+ f        | f           | f
+
+== E2. Read clinical data through the read-only link (expect allowed, 00000)
+ clinical_visits 
+-----------------
+          138688
+
+RESULT E2 read src.encounters: 00000
+== E3. Change clinical data through the link (expect 42501)
+RESULT E3 update src.specialties: 42501
+== E4. Read the clinical database directly (expect 42501)
+You are now connected to database "healthtech" as user "reporting_etl".
+RESULT E4 read clinical.patients: 42501

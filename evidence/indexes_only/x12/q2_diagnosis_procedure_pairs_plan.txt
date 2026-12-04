@@ -1,0 +1,34 @@
+                                                                                   QUERY PLAN                                                                                    
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=801843.74..801845.12 rows=555 width=20) (actual time=10070.306..10070.332 rows=555 loops=1)
+   Sort Key: (count(DISTINCT d.encounter_id)) DESC, d.icd10_code, p.cpt_code
+   Sort Method: quicksort  Memory: 51kB
+   Buffers: shared hit=115705 read=17052, temp read=18781 written=18827
+   ->  GroupAggregate  (cost=762648.69..801818.44 rows=555 width=20) (actual time=8873.676..10069.657 rows=555 loops=1)
+         Group Key: d.icd10_code, p.cpt_code
+         Buffers: shared hit=115699 read=17052, temp read=18781 written=18827
+         ->  Sort  (cost=762648.69..772439.74 rows=3916420 width=16) (actual time=8869.807..9673.065 rows=2844216 loops=1)
+               Sort Key: d.icd10_code, p.cpt_code, d.encounter_id
+               Sort Method: external merge  Disk: 75160kB
+               Buffers: shared hit=115699 read=17052, temp read=18781 written=18827
+               ->  Merge Join  (cost=2.96..199911.08 rows=3916420 width=16) (actual time=145.011..2122.321 rows=2844216 loops=1)
+                     Merge Cond: (p.encounter_id = d.encounter_id)
+                     Buffers: shared hit=115699 read=17052
+                     ->  Index Only Scan using ix_alt_px_enc on procedures p  (cost=0.43..46131.55 rows=1516524 width=10) (actual time=0.020..216.219 rows=1516524 loops=1)
+                           Heap Fetches: 0
+                           Buffers: shared hit=5 read=5809
+                     ->  Materialize  (cost=0.43..98911.28 rows=3067308 width=10) (actual time=0.051..1090.592 rows=4009908 loops=1)
+                           Buffers: shared hit=115694 read=11243
+                           ->  Index Only Scan using ix_alt_dx_enc on diagnoses d  (cost=0.43..91243.01 rows=3067308 width=10) (actual time=0.037..401.784 rows=3067344 loops=1)
+                                 Heap Fetches: 0
+                                 Buffers: shared hit=115694 read=11243
+ Planning:
+   Buffers: shared hit=136 read=36
+ Planning Time: 0.835 ms
+ JIT:
+   Functions: 10
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.416 ms, Inlining 71.863 ms, Optimization 43.392 ms, Emission 29.706 ms, Total 145.377 ms
+ Execution Time: 10095.178 ms
+(30 rows)
+

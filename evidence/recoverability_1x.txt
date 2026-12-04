@@ -1,0 +1,36 @@
+﻿== d11a Encounters by period: is the department recorded on the visit?
+       period        | encounters | department_recorded | pct_of_all 
+---------------------+------------+---------------------+------------
+ 1 before 2025-07-01 |      57434 |                   0 |       41.4
+ 2 from 2025-07-01   |      81254 |               81254 |       58.6
+
+== d11b Providers by what the data remembers about their department
+              provider_group              | providers 
+------------------------------------------+-----------
+ 3 one department after upgrade = current |       289
+ 5 two or more departments after upgrade  |        29
+
+== d11c Visits before 2025-07-01 under option C: recorded / inferred / unknown, and why
+                       outcome                       | encounters | pct_of_pre_upgrade 
+-----------------------------------------------------+------------+--------------------
+ 1 unknown: provider ID not in providers             |         92 |                0.2
+ 3 unknown: provider in 2+ departments after upgrade |       5307 |                9.2
+ 5 inferred: matches current department too          |      52035 |               90.6
+
+== d11d Back-test of the inference rule on data where the truth IS recorded
+              outcome              | encounters | pct  
+-----------------------------------+------------+------
+ 1 no inference (would be unknown) |       2033 |  5.8
+ 2 inferred correctly              |      32208 | 92.5
+ 3 inferred WRONGLY                |        570 |  1.6
+
+== d11e Back-test accuracy among visits where a department WAS inferred
+ inferred | correct | pct_correct 
+----------+---------+-------------
+    32783 |   32208 |       98.25
+
+== d11f For comparison: back-test of "use today's department" (option A) on the same visits
+ visits | correct | pct_correct 
+--------+---------+-------------
+  34811 |   32267 |       92.69
+

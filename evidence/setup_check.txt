@@ -1,0 +1,43 @@
+﻿== 1. Foreign tables in schema src (expect 9: the 8 clinical tables + clinical_columns, for the contract check)
+ foreign_table_name 
+--------------------
+ billing
+ clinical_columns
+ departments
+ diagnoses
+ encounters
+ patients
+ procedures
+ providers
+ specialties
+
+== 2. Row counts read THROUGH the link (expect the same 8 counts as load.sql)
+     tbl     | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+
+== 3. Write attempt THROUGH the link (expect ERROR: permission denied for table specialties)
+BEGIN
+ROLLBACK
+RESULT 3 (error code, message): 42501 permission denied for table specialties
+== 4. Insert attempt THROUGH the link (expect ERROR: permission denied for table specialties)
+BEGIN
+ROLLBACK
+RESULT 4 (error code, message): 42501 permission denied for table specialties
+== 5. Permissions held by reporting_reader on the clinical tables (expect SELECT only, 8 tables)
+You are now connected to database "healthtech" as user "healthtech".
+ privilege_type | tables 
+----------------+--------
+ SELECT         |      8
+
+ rolsuper | rolcreatedb | rolcreaterole 
+----------+-------------+---------------
+ f        | f           | f
+

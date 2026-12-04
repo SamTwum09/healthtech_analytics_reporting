@@ -1,0 +1,803 @@
+﻿hospital_name,department_name,month,department_basis,inpatient_stays,people,avg_length_of_stay_days
+Korle Teaching Hospital,Cardiology,2024-09-01,inferred,32,32,2.59
+Korle Teaching Hospital,Cardiology,2024-10-01,inferred,22,21,2.95
+Korle Teaching Hospital,Cardiology,2024-11-01,inferred,28,28,3.18
+Korle Teaching Hospital,Cardiology,2024-12-01,inferred,27,27,3.07
+Korle Teaching Hospital,Cardiology,2025-01-01,inferred,38,38,2.66
+Korle Teaching Hospital,Cardiology,2025-02-01,inferred,15,15,4.13
+Korle Teaching Hospital,Cardiology,2025-03-01,inferred,25,25,2.16
+Korle Teaching Hospital,Cardiology,2025-04-01,inferred,40,40,2.63
+Korle Teaching Hospital,Cardiology,2025-05-01,inferred,22,22,5.52
+Korle Teaching Hospital,Cardiology,2025-06-01,inferred,17,17,1.71
+Korle Teaching Hospital,Cardiology,2025-07-01,recorded,18,18,1.87
+Korle Teaching Hospital,Cardiology,2025-08-01,recorded,33,33,2.36
+Korle Teaching Hospital,Cardiology,2025-09-01,recorded,26,26,3.15
+Korle Teaching Hospital,Cardiology,2025-10-01,recorded,29,29,2.00
+Korle Teaching Hospital,Cardiology,2025-11-01,recorded,25,25,1.88
+Korle Teaching Hospital,Cardiology,2025-12-01,recorded,19,19,2.42
+Korle Teaching Hospital,Cardiology,2026-01-01,recorded,31,31,3.29
+Korle Teaching Hospital,Cardiology,2026-02-01,recorded,29,29,3.28
+Korle Teaching Hospital,Cardiology,2026-03-01,recorded,21,21,2.55
+Korle Teaching Hospital,Cardiology,2026-04-01,recorded,30,29,2.87
+Korle Teaching Hospital,Cardiology,2026-05-01,recorded,24,24,3.33
+Korle Teaching Hospital,Cardiology,2026-06-01,recorded,20,20,4.25
+Korle Teaching Hospital,Cardiology,2026-07-01,recorded,30,29,3.31
+Korle Teaching Hospital,Cardiology,2026-08-01,recorded,38,38,2.31
+Korle Teaching Hospital,Emergency Medicine,2024-09-01,inferred,15,15,3.40
+Korle Teaching Hospital,Emergency Medicine,2024-10-01,inferred,18,18,2.94
+Korle Teaching Hospital,Emergency Medicine,2024-11-01,inferred,19,19,2.79
+Korle Teaching Hospital,Emergency Medicine,2024-12-01,inferred,14,14,1.79
+Korle Teaching Hospital,Emergency Medicine,2025-01-01,inferred,22,22,2.77
+Korle Teaching Hospital,Emergency Medicine,2025-02-01,inferred,18,18,3.17
+Korle Teaching Hospital,Emergency Medicine,2025-03-01,inferred,26,26,3.16
+Korle Teaching Hospital,Emergency Medicine,2025-04-01,inferred,15,15,3.80
+Korle Teaching Hospital,Emergency Medicine,2025-05-01,inferred,11,11,2.00
+Korle Teaching Hospital,Emergency Medicine,2025-06-01,inferred,20,20,2.25
+Korle Teaching Hospital,Emergency Medicine,2025-07-01,recorded,11,11,4.82
+Korle Teaching Hospital,Emergency Medicine,2025-08-01,recorded,23,23,3.00
+Korle Teaching Hospital,Emergency Medicine,2025-09-01,recorded,18,18,4.28
+Korle Teaching Hospital,Emergency Medicine,2025-10-01,recorded,19,19,3.00
+Korle Teaching Hospital,Emergency Medicine,2025-11-01,recorded,19,19,4.16
+Korle Teaching Hospital,Emergency Medicine,2025-12-01,recorded,23,23,2.09
+Korle Teaching Hospital,Emergency Medicine,2026-01-01,recorded,19,19,1.95
+Korle Teaching Hospital,Emergency Medicine,2026-02-01,recorded,24,23,3.35
+Korle Teaching Hospital,Emergency Medicine,2026-03-01,recorded,15,15,1.87
+Korle Teaching Hospital,Emergency Medicine,2026-04-01,recorded,22,22,2.23
+Korle Teaching Hospital,Emergency Medicine,2026-05-01,recorded,31,31,2.80
+Korle Teaching Hospital,Emergency Medicine,2026-06-01,recorded,31,31,5.41
+Korle Teaching Hospital,Emergency Medicine,2026-07-01,recorded,30,30,2.03
+Korle Teaching Hospital,Emergency Medicine,2026-08-01,recorded,30,30,2.07
+Korle Teaching Hospital,General Medicine,2024-09-01,inferred,20,20,2.80
+Korle Teaching Hospital,General Medicine,2024-10-01,inferred,21,21,4.57
+Korle Teaching Hospital,General Medicine,2024-11-01,inferred,15,14,2.87
+Korle Teaching Hospital,General Medicine,2024-12-01,inferred,13,13,2.23
+Korle Teaching Hospital,General Medicine,2025-01-01,inferred,21,21,3.05
+Korle Teaching Hospital,General Medicine,2025-02-01,inferred,11,11,2.36
+Korle Teaching Hospital,General Medicine,2025-03-01,inferred,21,21,2.10
+Korle Teaching Hospital,General Medicine,2025-04-01,inferred,18,18,1.53
+Korle Teaching Hospital,General Medicine,2025-05-01,inferred,20,20,3.00
+Korle Teaching Hospital,General Medicine,2025-06-01,inferred,23,23,3.70
+Korle Teaching Hospital,General Medicine,2025-07-01,recorded,23,23,3.50
+Korle Teaching Hospital,General Medicine,2025-08-01,recorded,20,20,4.05
+Korle Teaching Hospital,General Medicine,2025-09-01,recorded,28,28,2.89
+Korle Teaching Hospital,General Medicine,2025-10-01,recorded,31,31,4.13
+Korle Teaching Hospital,General Medicine,2025-11-01,recorded,34,34,3.12
+Korle Teaching Hospital,General Medicine,2025-12-01,recorded,28,28,3.96
+Korle Teaching Hospital,General Medicine,2026-01-01,recorded,31,31,2.29
+Korle Teaching Hospital,General Medicine,2026-02-01,recorded,30,30,3.17
+Korle Teaching Hospital,General Medicine,2026-03-01,recorded,21,21,2.45
+Korle Teaching Hospital,General Medicine,2026-04-01,recorded,32,32,3.19
+Korle Teaching Hospital,General Medicine,2026-05-01,recorded,23,23,3.30
+Korle Teaching Hospital,General Medicine,2026-06-01,recorded,30,30,2.80
+Korle Teaching Hospital,General Medicine,2026-07-01,recorded,24,24,3.57
+Korle Teaching Hospital,General Medicine,2026-08-01,recorded,26,26,1.96
+Korle Teaching Hospital,General Surgery,2024-09-01,inferred,9,9,1.33
+Korle Teaching Hospital,General Surgery,2024-10-01,inferred,13,13,2.46
+Korle Teaching Hospital,General Surgery,2024-11-01,inferred,9,9,7.78
+Korle Teaching Hospital,General Surgery,2024-12-01,inferred,12,12,2.25
+Korle Teaching Hospital,General Surgery,2025-01-01,inferred,10,10,3.60
+Korle Teaching Hospital,General Surgery,2025-02-01,inferred,9,9,2.50
+Korle Teaching Hospital,General Surgery,2025-03-01,inferred,13,13,3.83
+Korle Teaching Hospital,General Surgery,2025-04-01,inferred,8,8,2.50
+Korle Teaching Hospital,General Surgery,2025-05-01,inferred,4,4,1.25
+Korle Teaching Hospital,General Surgery,2025-06-01,inferred,18,18,3.72
+Korle Teaching Hospital,General Surgery,2025-07-01,recorded,12,12,2.83
+Korle Teaching Hospital,General Surgery,2025-08-01,recorded,21,21,3.70
+Korle Teaching Hospital,General Surgery,2025-09-01,recorded,20,20,2.95
+Korle Teaching Hospital,General Surgery,2025-10-01,recorded,22,22,1.32
+Korle Teaching Hospital,General Surgery,2025-11-01,recorded,20,20,2.30
+Korle Teaching Hospital,General Surgery,2025-12-01,recorded,25,25,3.00
+Korle Teaching Hospital,General Surgery,2026-01-01,recorded,24,24,2.39
+Korle Teaching Hospital,General Surgery,2026-02-01,recorded,24,24,3.42
+Korle Teaching Hospital,General Surgery,2026-03-01,recorded,24,23,3.29
+Korle Teaching Hospital,General Surgery,2026-04-01,recorded,21,21,2.40
+Korle Teaching Hospital,General Surgery,2026-05-01,recorded,19,19,3.89
+Korle Teaching Hospital,General Surgery,2026-06-01,recorded,23,23,2.36
+Korle Teaching Hospital,General Surgery,2026-07-01,recorded,21,21,3.43
+Korle Teaching Hospital,General Surgery,2026-08-01,recorded,21,21,2.06
+Korle Teaching Hospital,Nephrology,2024-09-01,inferred,33,33,2.94
+Korle Teaching Hospital,Nephrology,2024-10-01,inferred,38,38,2.42
+Korle Teaching Hospital,Nephrology,2024-11-01,inferred,23,23,3.57
+Korle Teaching Hospital,Nephrology,2024-12-01,inferred,30,30,2.93
+Korle Teaching Hospital,Nephrology,2025-01-01,inferred,35,35,2.17
+Korle Teaching Hospital,Nephrology,2025-02-01,inferred,30,30,3.60
+Korle Teaching Hospital,Nephrology,2025-03-01,inferred,27,27,3.48
+Korle Teaching Hospital,Nephrology,2025-04-01,inferred,28,28,2.21
+Korle Teaching Hospital,Nephrology,2025-05-01,inferred,27,27,2.58
+Korle Teaching Hospital,Nephrology,2025-06-01,inferred,31,31,3.73
+Korle Teaching Hospital,Nephrology,2025-07-01,recorded,32,31,3.06
+Korle Teaching Hospital,Nephrology,2025-08-01,recorded,37,37,2.44
+Korle Teaching Hospital,Nephrology,2025-09-01,recorded,28,28,2.96
+Korle Teaching Hospital,Nephrology,2025-10-01,recorded,39,39,2.18
+Korle Teaching Hospital,Nephrology,2025-11-01,recorded,36,36,2.33
+Korle Teaching Hospital,Nephrology,2025-12-01,recorded,37,37,2.89
+Korle Teaching Hospital,Nephrology,2026-01-01,recorded,31,31,1.55
+Korle Teaching Hospital,Nephrology,2026-02-01,recorded,29,29,3.38
+Korle Teaching Hospital,Nephrology,2026-03-01,recorded,38,38,3.05
+Korle Teaching Hospital,Nephrology,2026-04-01,recorded,41,41,3.05
+Korle Teaching Hospital,Nephrology,2026-05-01,recorded,28,28,2.43
+Korle Teaching Hospital,Nephrology,2026-06-01,recorded,28,28,2.11
+Korle Teaching Hospital,Nephrology,2026-07-01,recorded,24,24,2.17
+Korle Teaching Hospital,Nephrology,2026-08-01,recorded,30,30,3.11
+Korle Teaching Hospital,Neurology,2024-09-01,inferred,19,19,1.95
+Korle Teaching Hospital,Neurology,2024-10-01,inferred,28,28,3.96
+Korle Teaching Hospital,Neurology,2024-11-01,inferred,22,22,1.90
+Korle Teaching Hospital,Neurology,2024-12-01,inferred,28,28,2.46
+Korle Teaching Hospital,Neurology,2025-01-01,inferred,35,35,2.79
+Korle Teaching Hospital,Neurology,2025-02-01,inferred,41,41,2.68
+Korle Teaching Hospital,Neurology,2025-03-01,inferred,40,40,3.13
+Korle Teaching Hospital,Neurology,2025-04-01,inferred,33,33,1.78
+Korle Teaching Hospital,Neurology,2025-05-01,inferred,37,37,2.73
+Korle Teaching Hospital,Neurology,2025-06-01,inferred,27,27,2.81
+Korle Teaching Hospital,Neurology,2025-07-01,recorded,40,39,2.45
+Korle Teaching Hospital,Neurology,2025-08-01,recorded,40,38,2.97
+Korle Teaching Hospital,Neurology,2025-09-01,recorded,43,43,3.43
+Korle Teaching Hospital,Neurology,2025-10-01,recorded,29,29,3.55
+Korle Teaching Hospital,Neurology,2025-11-01,recorded,32,32,3.03
+Korle Teaching Hospital,Neurology,2025-12-01,recorded,32,32,3.31
+Korle Teaching Hospital,Neurology,2026-01-01,recorded,44,44,3.18
+Korle Teaching Hospital,Neurology,2026-02-01,recorded,34,34,3.85
+Korle Teaching Hospital,Neurology,2026-03-01,recorded,37,37,2.68
+Korle Teaching Hospital,Neurology,2026-04-01,recorded,31,31,3.48
+Korle Teaching Hospital,Neurology,2026-05-01,recorded,25,25,5.44
+Korle Teaching Hospital,Neurology,2026-06-01,recorded,22,22,2.68
+Korle Teaching Hospital,Neurology,2026-07-01,recorded,38,37,3.26
+Korle Teaching Hospital,Neurology,2026-08-01,recorded,29,29,2.78
+Korle Teaching Hospital,Obstetrics and Gynaecology,2024-09-01,inferred,32,32,2.75
+Korle Teaching Hospital,Obstetrics and Gynaecology,2024-10-01,inferred,26,26,4.12
+Korle Teaching Hospital,Obstetrics and Gynaecology,2024-11-01,inferred,21,21,3.86
+Korle Teaching Hospital,Obstetrics and Gynaecology,2024-12-01,inferred,37,37,2.46
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-01-01,inferred,28,28,2.14
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-02-01,inferred,27,27,3.26
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-03-01,inferred,25,25,2.48
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-04-01,inferred,29,29,3.55
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-05-01,inferred,34,33,2.50
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-06-01,inferred,30,29,2.03
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-07-01,recorded,38,38,3.58
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-08-01,recorded,48,48,3.15
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-09-01,recorded,34,34,2.44
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-10-01,recorded,39,39,3.26
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-11-01,recorded,31,31,4.29
+Korle Teaching Hospital,Obstetrics and Gynaecology,2025-12-01,recorded,37,37,3.16
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-01-01,recorded,39,39,3.67
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-02-01,recorded,36,36,3.61
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-03-01,recorded,43,43,2.58
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-04-01,recorded,43,43,2.88
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-05-01,recorded,34,34,3.85
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-06-01,recorded,25,25,2.80
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-07-01,recorded,30,30,3.03
+Korle Teaching Hospital,Obstetrics and Gynaecology,2026-08-01,recorded,35,35,2.91
+Korle Teaching Hospital,Oncology,2024-09-01,inferred,63,59,2.00
+Korle Teaching Hospital,Oncology,2024-10-01,inferred,57,55,2.37
+Korle Teaching Hospital,Oncology,2024-11-01,inferred,63,60,2.74
+Korle Teaching Hospital,Oncology,2024-12-01,inferred,55,54,2.51
+Korle Teaching Hospital,Oncology,2025-01-01,inferred,62,59,2.64
+Korle Teaching Hospital,Oncology,2025-02-01,inferred,51,50,1.96
+Korle Teaching Hospital,Oncology,2025-03-01,inferred,61,56,2.12
+Korle Teaching Hospital,Oncology,2025-04-01,inferred,51,49,2.14
+Korle Teaching Hospital,Oncology,2025-05-01,inferred,57,54,2.72
+Korle Teaching Hospital,Oncology,2025-06-01,inferred,59,54,2.22
+Korle Teaching Hospital,Oncology,2025-07-01,recorded,90,83,2.80
+Korle Teaching Hospital,Oncology,2025-08-01,recorded,57,55,2.16
+Korle Teaching Hospital,Oncology,2025-09-01,recorded,70,64,2.17
+Korle Teaching Hospital,Oncology,2025-10-01,recorded,75,68,2.56
+Korle Teaching Hospital,Oncology,2025-11-01,recorded,68,65,2.71
+Korle Teaching Hospital,Oncology,2025-12-01,recorded,70,67,2.84
+Korle Teaching Hospital,Oncology,2026-01-01,recorded,88,85,2.58
+Korle Teaching Hospital,Oncology,2026-02-01,recorded,64,63,2.08
+Korle Teaching Hospital,Oncology,2026-03-01,recorded,71,62,2.14
+Korle Teaching Hospital,Oncology,2026-04-01,recorded,58,55,1.95
+Korle Teaching Hospital,Oncology,2026-05-01,recorded,71,66,2.83
+Korle Teaching Hospital,Oncology,2026-06-01,recorded,68,66,2.96
+Korle Teaching Hospital,Oncology,2026-07-01,recorded,62,59,2.48
+Korle Teaching Hospital,Oncology,2026-08-01,recorded,73,73,1.76
+Korle Teaching Hospital,Orthopaedics,2024-09-01,inferred,29,29,2.90
+Korle Teaching Hospital,Orthopaedics,2024-10-01,inferred,31,31,2.68
+Korle Teaching Hospital,Orthopaedics,2024-11-01,inferred,27,27,2.41
+Korle Teaching Hospital,Orthopaedics,2024-12-01,inferred,32,32,4.65
+Korle Teaching Hospital,Orthopaedics,2025-01-01,inferred,34,34,3.24
+Korle Teaching Hospital,Orthopaedics,2025-02-01,inferred,20,20,2.70
+Korle Teaching Hospital,Orthopaedics,2025-03-01,inferred,27,27,3.30
+Korle Teaching Hospital,Orthopaedics,2025-04-01,inferred,26,26,1.63
+Korle Teaching Hospital,Orthopaedics,2025-05-01,inferred,30,30,3.67
+Korle Teaching Hospital,Orthopaedics,2025-06-01,inferred,27,27,1.73
+Korle Teaching Hospital,Orthopaedics,2025-07-01,recorded,36,36,2.74
+Korle Teaching Hospital,Orthopaedics,2025-08-01,recorded,19,19,2.63
+Korle Teaching Hospital,Orthopaedics,2025-09-01,recorded,26,26,2.58
+Korle Teaching Hospital,Orthopaedics,2025-10-01,recorded,24,24,4.67
+Korle Teaching Hospital,Orthopaedics,2025-11-01,recorded,28,28,2.82
+Korle Teaching Hospital,Orthopaedics,2025-12-01,recorded,29,29,2.33
+Korle Teaching Hospital,Orthopaedics,2026-01-01,recorded,26,26,3.58
+Korle Teaching Hospital,Orthopaedics,2026-02-01,recorded,26,26,3.77
+Korle Teaching Hospital,Orthopaedics,2026-03-01,recorded,33,33,2.79
+Korle Teaching Hospital,Orthopaedics,2026-04-01,recorded,25,25,3.26
+Korle Teaching Hospital,Orthopaedics,2026-05-01,recorded,32,32,2.84
+Korle Teaching Hospital,Orthopaedics,2026-06-01,recorded,33,33,2.03
+Korle Teaching Hospital,Orthopaedics,2026-07-01,recorded,22,22,5.95
+Korle Teaching Hospital,Orthopaedics,2026-08-01,recorded,29,29,1.74
+Korle Teaching Hospital,Paediatrics,2024-09-01,inferred,31,31,3.10
+Korle Teaching Hospital,Paediatrics,2024-10-01,inferred,26,26,2.64
+Korle Teaching Hospital,Paediatrics,2024-11-01,inferred,28,28,4.12
+Korle Teaching Hospital,Paediatrics,2024-12-01,inferred,40,40,3.88
+Korle Teaching Hospital,Paediatrics,2025-01-01,inferred,31,31,2.65
+Korle Teaching Hospital,Paediatrics,2025-02-01,inferred,28,28,3.50
+Korle Teaching Hospital,Paediatrics,2025-03-01,inferred,29,29,2.90
+Korle Teaching Hospital,Paediatrics,2025-04-01,inferred,31,29,4.81
+Korle Teaching Hospital,Paediatrics,2025-05-01,inferred,27,27,2.78
+Korle Teaching Hospital,Paediatrics,2025-06-01,inferred,21,21,2.33
+Korle Teaching Hospital,Paediatrics,2025-07-01,recorded,24,24,3.52
+Korle Teaching Hospital,Paediatrics,2025-08-01,recorded,24,24,3.65
+Korle Teaching Hospital,Paediatrics,2025-09-01,recorded,23,23,2.65
+Korle Teaching Hospital,Paediatrics,2025-10-01,recorded,37,37,3.00
+Korle Teaching Hospital,Paediatrics,2025-11-01,recorded,35,35,2.69
+Korle Teaching Hospital,Paediatrics,2025-12-01,recorded,40,40,3.00
+Korle Teaching Hospital,Paediatrics,2026-01-01,recorded,32,32,2.28
+Korle Teaching Hospital,Paediatrics,2026-02-01,recorded,23,23,2.52
+Korle Teaching Hospital,Paediatrics,2026-03-01,recorded,33,32,3.82
+Korle Teaching Hospital,Paediatrics,2026-04-01,recorded,26,26,2.56
+Korle Teaching Hospital,Paediatrics,2026-05-01,recorded,37,37,2.57
+Korle Teaching Hospital,Paediatrics,2026-06-01,recorded,33,33,2.79
+Korle Teaching Hospital,Paediatrics,2026-07-01,recorded,32,32,1.91
+Korle Teaching Hospital,Paediatrics,2026-08-01,recorded,36,35,1.50
+Korle Teaching Hospital,Psychiatry,2024-09-01,inferred,37,37,1.81
+Korle Teaching Hospital,Psychiatry,2024-10-01,inferred,42,41,2.50
+Korle Teaching Hospital,Psychiatry,2024-11-01,inferred,32,32,3.68
+Korle Teaching Hospital,Psychiatry,2024-12-01,inferred,45,45,3.34
+Korle Teaching Hospital,Psychiatry,2025-01-01,inferred,34,34,2.97
+Korle Teaching Hospital,Psychiatry,2025-02-01,inferred,39,39,4.22
+Korle Teaching Hospital,Psychiatry,2025-03-01,inferred,40,40,2.55
+Korle Teaching Hospital,Psychiatry,2025-04-01,inferred,45,45,3.09
+Korle Teaching Hospital,Psychiatry,2025-05-01,inferred,40,40,3.05
+Korle Teaching Hospital,Psychiatry,2025-06-01,inferred,44,43,2.33
+Korle Teaching Hospital,Psychiatry,2025-07-01,recorded,33,33,2.85
+Korle Teaching Hospital,Psychiatry,2025-08-01,recorded,45,45,3.57
+Korle Teaching Hospital,Psychiatry,2025-09-01,recorded,49,49,2.73
+Korle Teaching Hospital,Psychiatry,2025-10-01,recorded,40,40,3.20
+Korle Teaching Hospital,Psychiatry,2025-11-01,recorded,45,44,2.84
+Korle Teaching Hospital,Psychiatry,2025-12-01,recorded,53,53,3.44
+Korle Teaching Hospital,Psychiatry,2026-01-01,recorded,43,43,4.74
+Korle Teaching Hospital,Psychiatry,2026-02-01,recorded,41,41,3.75
+Korle Teaching Hospital,Psychiatry,2026-03-01,recorded,31,31,2.52
+Korle Teaching Hospital,Psychiatry,2026-04-01,recorded,47,47,3.47
+Korle Teaching Hospital,Psychiatry,2026-05-01,recorded,55,54,3.53
+Korle Teaching Hospital,Psychiatry,2026-06-01,recorded,44,44,4.05
+Korle Teaching Hospital,Psychiatry,2026-07-01,recorded,51,51,3.08
+Korle Teaching Hospital,Psychiatry,2026-08-01,recorded,31,29,2.04
+Korle Teaching Hospital,Pulmonology,2024-09-01,inferred,31,31,2.77
+Korle Teaching Hospital,Pulmonology,2024-10-01,inferred,33,33,3.25
+Korle Teaching Hospital,Pulmonology,2024-11-01,inferred,31,30,2.71
+Korle Teaching Hospital,Pulmonology,2024-12-01,inferred,43,43,2.58
+Korle Teaching Hospital,Pulmonology,2025-01-01,inferred,38,38,2.38
+Korle Teaching Hospital,Pulmonology,2025-02-01,inferred,35,35,2.77
+Korle Teaching Hospital,Pulmonology,2025-03-01,inferred,35,35,3.57
+Korle Teaching Hospital,Pulmonology,2025-04-01,inferred,31,31,3.40
+Korle Teaching Hospital,Pulmonology,2025-05-01,inferred,46,46,2.42
+Korle Teaching Hospital,Pulmonology,2025-06-01,inferred,26,26,3.38
+Korle Teaching Hospital,Pulmonology,2025-07-01,recorded,45,45,2.31
+Korle Teaching Hospital,Pulmonology,2025-08-01,recorded,39,39,3.21
+Korle Teaching Hospital,Pulmonology,2025-09-01,recorded,36,36,2.56
+Korle Teaching Hospital,Pulmonology,2025-10-01,recorded,40,39,2.92
+Korle Teaching Hospital,Pulmonology,2025-11-01,recorded,32,32,2.66
+Korle Teaching Hospital,Pulmonology,2025-12-01,recorded,46,46,2.04
+Korle Teaching Hospital,Pulmonology,2026-01-01,recorded,25,25,2.48
+Korle Teaching Hospital,Pulmonology,2026-02-01,recorded,29,29,2.14
+Korle Teaching Hospital,Pulmonology,2026-03-01,recorded,37,37,3.84
+Korle Teaching Hospital,Pulmonology,2026-04-01,recorded,38,38,2.57
+Korle Teaching Hospital,Pulmonology,2026-05-01,recorded,43,42,2.90
+Korle Teaching Hospital,Pulmonology,2026-06-01,recorded,32,32,2.91
+Korle Teaching Hospital,Pulmonology,2026-07-01,recorded,46,46,4.28
+Korle Teaching Hospital,Pulmonology,2026-08-01,recorded,29,29,2.59
+Ridge Memorial Hospital,Cardiology,2024-09-01,inferred,19,19,2.42
+Ridge Memorial Hospital,Cardiology,2024-10-01,inferred,24,24,3.46
+Ridge Memorial Hospital,Cardiology,2024-11-01,inferred,16,16,1.13
+Ridge Memorial Hospital,Cardiology,2024-12-01,inferred,22,22,1.82
+Ridge Memorial Hospital,Cardiology,2025-01-01,inferred,19,19,4.33
+Ridge Memorial Hospital,Cardiology,2025-02-01,inferred,19,19,3.42
+Ridge Memorial Hospital,Cardiology,2025-03-01,inferred,13,13,4.23
+Ridge Memorial Hospital,Cardiology,2025-04-01,inferred,15,15,2.53
+Ridge Memorial Hospital,Cardiology,2025-05-01,inferred,14,14,3.86
+Ridge Memorial Hospital,Cardiology,2025-06-01,inferred,13,13,2.92
+Ridge Memorial Hospital,Cardiology,2025-07-01,recorded,26,25,2.68
+Ridge Memorial Hospital,Cardiology,2025-08-01,recorded,24,24,3.79
+Ridge Memorial Hospital,Cardiology,2025-09-01,recorded,28,28,4.11
+Ridge Memorial Hospital,Cardiology,2025-10-01,recorded,19,19,2.84
+Ridge Memorial Hospital,Cardiology,2025-11-01,recorded,16,16,2.00
+Ridge Memorial Hospital,Cardiology,2025-12-01,recorded,17,17,4.41
+Ridge Memorial Hospital,Cardiology,2026-01-01,recorded,20,20,3.15
+Ridge Memorial Hospital,Cardiology,2026-02-01,recorded,14,14,2.85
+Ridge Memorial Hospital,Cardiology,2026-03-01,recorded,21,21,4.62
+Ridge Memorial Hospital,Cardiology,2026-04-01,recorded,23,23,3.35
+Ridge Memorial Hospital,Cardiology,2026-05-01,recorded,28,28,1.96
+Ridge Memorial Hospital,Cardiology,2026-06-01,recorded,21,21,2.00
+Ridge Memorial Hospital,Cardiology,2026-07-01,recorded,28,28,1.43
+Ridge Memorial Hospital,Cardiology,2026-08-01,recorded,15,15,1.57
+Ridge Memorial Hospital,Emergency Medicine,2024-09-01,inferred,47,47,3.83
+Ridge Memorial Hospital,Emergency Medicine,2024-10-01,inferred,39,39,4.24
+Ridge Memorial Hospital,Emergency Medicine,2024-11-01,inferred,42,42,3.55
+Ridge Memorial Hospital,Emergency Medicine,2024-12-01,inferred,39,39,3.33
+Ridge Memorial Hospital,Emergency Medicine,2025-01-01,inferred,37,37,2.59
+Ridge Memorial Hospital,Emergency Medicine,2025-02-01,inferred,27,27,2.54
+Ridge Memorial Hospital,Emergency Medicine,2025-03-01,inferred,28,28,2.71
+Ridge Memorial Hospital,Emergency Medicine,2025-04-01,inferred,49,49,3.47
+Ridge Memorial Hospital,Emergency Medicine,2025-05-01,inferred,39,39,3.19
+Ridge Memorial Hospital,Emergency Medicine,2025-06-01,inferred,57,57,2.80
+Ridge Memorial Hospital,Emergency Medicine,2025-07-01,recorded,62,62,2.85
+Ridge Memorial Hospital,Emergency Medicine,2025-08-01,recorded,40,40,4.23
+Ridge Memorial Hospital,Emergency Medicine,2025-09-01,recorded,39,39,3.79
+Ridge Memorial Hospital,Emergency Medicine,2025-10-01,recorded,48,48,4.44
+Ridge Memorial Hospital,Emergency Medicine,2025-11-01,recorded,44,44,3.80
+Ridge Memorial Hospital,Emergency Medicine,2025-12-01,recorded,47,47,2.41
+Ridge Memorial Hospital,Emergency Medicine,2026-01-01,recorded,49,48,2.78
+Ridge Memorial Hospital,Emergency Medicine,2026-02-01,recorded,36,36,3.91
+Ridge Memorial Hospital,Emergency Medicine,2026-03-01,recorded,51,51,2.75
+Ridge Memorial Hospital,Emergency Medicine,2026-04-01,recorded,55,55,3.55
+Ridge Memorial Hospital,Emergency Medicine,2026-05-01,recorded,52,52,3.40
+Ridge Memorial Hospital,Emergency Medicine,2026-06-01,recorded,50,50,3.00
+Ridge Memorial Hospital,Emergency Medicine,2026-07-01,recorded,41,40,2.15
+Ridge Memorial Hospital,Emergency Medicine,2026-08-01,recorded,45,44,2.27
+Ridge Memorial Hospital,General Medicine,2024-09-01,inferred,60,60,3.05
+Ridge Memorial Hospital,General Medicine,2024-10-01,inferred,66,65,2.91
+Ridge Memorial Hospital,General Medicine,2024-11-01,inferred,63,63,3.13
+Ridge Memorial Hospital,General Medicine,2024-12-01,inferred,55,55,2.67
+Ridge Memorial Hospital,General Medicine,2025-01-01,inferred,57,57,2.28
+Ridge Memorial Hospital,General Medicine,2025-02-01,inferred,41,41,2.05
+Ridge Memorial Hospital,General Medicine,2025-03-01,inferred,52,52,4.02
+Ridge Memorial Hospital,General Medicine,2025-04-01,inferred,67,66,3.36
+Ridge Memorial Hospital,General Medicine,2025-05-01,inferred,66,66,2.98
+Ridge Memorial Hospital,General Medicine,2025-06-01,inferred,66,65,3.06
+Ridge Memorial Hospital,General Medicine,2025-07-01,recorded,79,79,2.08
+Ridge Memorial Hospital,General Medicine,2025-08-01,recorded,61,61,2.90
+Ridge Memorial Hospital,General Medicine,2025-09-01,recorded,66,66,2.30
+Ridge Memorial Hospital,General Medicine,2025-10-01,recorded,60,60,2.36
+Ridge Memorial Hospital,General Medicine,2025-11-01,recorded,58,58,3.56
+Ridge Memorial Hospital,General Medicine,2025-12-01,recorded,54,54,3.04
+Ridge Memorial Hospital,General Medicine,2026-01-01,recorded,56,55,2.76
+Ridge Memorial Hospital,General Medicine,2026-02-01,recorded,51,51,3.08
+Ridge Memorial Hospital,General Medicine,2026-03-01,recorded,77,77,3.22
+Ridge Memorial Hospital,General Medicine,2026-04-01,recorded,63,63,4.27
+Ridge Memorial Hospital,General Medicine,2026-05-01,recorded,47,47,3.11
+Ridge Memorial Hospital,General Medicine,2026-06-01,recorded,64,64,2.91
+Ridge Memorial Hospital,General Medicine,2026-07-01,recorded,70,70,2.93
+Ridge Memorial Hospital,General Medicine,2026-08-01,recorded,74,72,2.17
+Ridge Memorial Hospital,General Surgery,2024-09-01,inferred,14,14,3.00
+Ridge Memorial Hospital,General Surgery,2024-10-01,inferred,5,5,0.80
+Ridge Memorial Hospital,General Surgery,2024-11-01,inferred,8,8,4.50
+Ridge Memorial Hospital,General Surgery,2024-12-01,inferred,16,16,2.63
+Ridge Memorial Hospital,General Surgery,2025-01-01,inferred,9,9,6.33
+Ridge Memorial Hospital,General Surgery,2025-02-01,inferred,7,7,2.57
+Ridge Memorial Hospital,General Surgery,2025-03-01,inferred,22,22,2.50
+Ridge Memorial Hospital,General Surgery,2025-04-01,inferred,10,10,1.70
+Ridge Memorial Hospital,General Surgery,2025-05-01,inferred,12,12,2.25
+Ridge Memorial Hospital,General Surgery,2025-06-01,inferred,7,7,2.57
+Ridge Memorial Hospital,General Surgery,2025-07-01,recorded,18,18,2.72
+Ridge Memorial Hospital,General Surgery,2025-08-01,recorded,23,23,2.48
+Ridge Memorial Hospital,General Surgery,2025-09-01,recorded,25,25,2.64
+Ridge Memorial Hospital,General Surgery,2025-10-01,recorded,28,28,2.56
+Ridge Memorial Hospital,General Surgery,2025-11-01,recorded,21,21,2.48
+Ridge Memorial Hospital,General Surgery,2025-12-01,recorded,18,18,4.22
+Ridge Memorial Hospital,General Surgery,2026-01-01,recorded,14,14,2.29
+Ridge Memorial Hospital,General Surgery,2026-02-01,recorded,15,15,2.07
+Ridge Memorial Hospital,General Surgery,2026-03-01,recorded,16,16,1.81
+Ridge Memorial Hospital,General Surgery,2026-04-01,recorded,11,11,5.00
+Ridge Memorial Hospital,General Surgery,2026-05-01,recorded,22,22,2.90
+Ridge Memorial Hospital,General Surgery,2026-06-01,recorded,13,13,2.92
+Ridge Memorial Hospital,General Surgery,2026-07-01,recorded,18,18,1.72
+Ridge Memorial Hospital,General Surgery,2026-08-01,recorded,14,14,2.15
+Ridge Memorial Hospital,Nephrology,2024-09-01,inferred,27,27,2.42
+Ridge Memorial Hospital,Nephrology,2024-10-01,inferred,33,33,3.81
+Ridge Memorial Hospital,Nephrology,2024-11-01,inferred,40,39,2.65
+Ridge Memorial Hospital,Nephrology,2024-12-01,inferred,31,31,3.83
+Ridge Memorial Hospital,Nephrology,2025-01-01,inferred,43,43,3.44
+Ridge Memorial Hospital,Nephrology,2025-02-01,inferred,36,36,3.08
+Ridge Memorial Hospital,Nephrology,2025-03-01,inferred,37,36,3.69
+Ridge Memorial Hospital,Nephrology,2025-04-01,inferred,35,35,2.54
+Ridge Memorial Hospital,Nephrology,2025-05-01,inferred,42,42,3.05
+Ridge Memorial Hospital,Nephrology,2025-06-01,inferred,33,33,1.88
+Ridge Memorial Hospital,Nephrology,2025-07-01,recorded,26,26,1.96
+Ridge Memorial Hospital,Nephrology,2025-08-01,recorded,45,45,2.71
+Ridge Memorial Hospital,Nephrology,2025-09-01,recorded,35,35,2.41
+Ridge Memorial Hospital,Nephrology,2025-10-01,recorded,45,45,4.24
+Ridge Memorial Hospital,Nephrology,2025-11-01,recorded,35,34,1.62
+Ridge Memorial Hospital,Nephrology,2025-12-01,recorded,23,23,2.26
+Ridge Memorial Hospital,Nephrology,2026-01-01,recorded,44,44,2.07
+Ridge Memorial Hospital,Nephrology,2026-02-01,recorded,34,34,2.79
+Ridge Memorial Hospital,Nephrology,2026-03-01,recorded,47,46,3.64
+Ridge Memorial Hospital,Nephrology,2026-04-01,recorded,43,43,2.07
+Ridge Memorial Hospital,Nephrology,2026-05-01,recorded,42,42,2.48
+Ridge Memorial Hospital,Nephrology,2026-06-01,recorded,37,37,3.33
+Ridge Memorial Hospital,Nephrology,2026-07-01,recorded,31,31,2.70
+Ridge Memorial Hospital,Nephrology,2026-08-01,recorded,35,35,2.04
+Ridge Memorial Hospital,Neurology,2024-09-01,inferred,35,35,2.97
+Ridge Memorial Hospital,Neurology,2024-10-01,inferred,42,42,2.26
+Ridge Memorial Hospital,Neurology,2024-11-01,inferred,48,48,2.74
+Ridge Memorial Hospital,Neurology,2024-12-01,inferred,57,56,3.53
+Ridge Memorial Hospital,Neurology,2025-01-01,inferred,45,45,2.48
+Ridge Memorial Hospital,Neurology,2025-02-01,inferred,43,43,2.12
+Ridge Memorial Hospital,Neurology,2025-03-01,inferred,35,35,2.53
+Ridge Memorial Hospital,Neurology,2025-04-01,inferred,46,46,2.27
+Ridge Memorial Hospital,Neurology,2025-05-01,inferred,55,54,2.48
+Ridge Memorial Hospital,Neurology,2025-06-01,inferred,52,52,3.22
+Ridge Memorial Hospital,Neurology,2025-07-01,recorded,63,63,2.23
+Ridge Memorial Hospital,Neurology,2025-08-01,recorded,50,50,2.52
+Ridge Memorial Hospital,Neurology,2025-09-01,recorded,34,34,3.62
+Ridge Memorial Hospital,Neurology,2025-10-01,recorded,60,60,2.63
+Ridge Memorial Hospital,Neurology,2025-11-01,recorded,55,55,2.78
+Ridge Memorial Hospital,Neurology,2025-12-01,recorded,45,45,2.78
+Ridge Memorial Hospital,Neurology,2026-01-01,recorded,48,48,2.45
+Ridge Memorial Hospital,Neurology,2026-02-01,recorded,35,35,2.20
+Ridge Memorial Hospital,Neurology,2026-03-01,recorded,46,46,3.02
+Ridge Memorial Hospital,Neurology,2026-04-01,recorded,53,53,2.66
+Ridge Memorial Hospital,Neurology,2026-05-01,recorded,49,49,2.52
+Ridge Memorial Hospital,Neurology,2026-06-01,recorded,46,45,2.88
+Ridge Memorial Hospital,Neurology,2026-07-01,recorded,47,47,2.82
+Ridge Memorial Hospital,Neurology,2026-08-01,recorded,45,45,2.60
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2024-09-01,inferred,11,11,2.64
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2024-10-01,inferred,12,12,3.08
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2024-11-01,inferred,14,14,4.00
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2024-12-01,inferred,12,12,1.42
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-01-01,inferred,13,13,2.54
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-02-01,inferred,7,7,2.86
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-03-01,inferred,10,10,3.00
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-04-01,inferred,14,14,1.93
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-05-01,inferred,14,14,2.29
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-06-01,inferred,15,15,5.13
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-07-01,recorded,13,13,2.62
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-08-01,recorded,12,12,4.67
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-09-01,recorded,14,14,3.29
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-10-01,recorded,17,17,2.94
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-11-01,recorded,17,17,3.71
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2025-12-01,recorded,21,21,2.05
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-01-01,recorded,14,14,2.71
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-02-01,recorded,14,14,2.54
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-03-01,recorded,15,15,3.07
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-04-01,recorded,13,13,2.54
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-05-01,recorded,19,19,2.68
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-06-01,recorded,21,21,4.19
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-07-01,recorded,18,18,1.89
+Ridge Memorial Hospital,Obstetrics and Gynaecology,2026-08-01,recorded,14,14,3.86
+Ridge Memorial Hospital,Oncology,2024-09-01,inferred,75,74,2.15
+Ridge Memorial Hospital,Oncology,2024-10-01,inferred,76,73,2.74
+Ridge Memorial Hospital,Oncology,2024-11-01,inferred,79,76,2.22
+Ridge Memorial Hospital,Oncology,2024-12-01,inferred,95,89,2.93
+Ridge Memorial Hospital,Oncology,2025-01-01,inferred,87,82,2.76
+Ridge Memorial Hospital,Oncology,2025-02-01,inferred,72,70,1.75
+Ridge Memorial Hospital,Oncology,2025-03-01,inferred,95,90,2.65
+Ridge Memorial Hospital,Oncology,2025-04-01,inferred,88,83,2.00
+Ridge Memorial Hospital,Oncology,2025-05-01,inferred,94,89,2.51
+Ridge Memorial Hospital,Oncology,2025-06-01,inferred,69,65,2.74
+Ridge Memorial Hospital,Oncology,2025-07-01,recorded,102,97,2.29
+Ridge Memorial Hospital,Oncology,2025-08-01,recorded,107,100,2.73
+Ridge Memorial Hospital,Oncology,2025-09-01,recorded,108,102,2.06
+Ridge Memorial Hospital,Oncology,2025-10-01,recorded,89,83,2.69
+Ridge Memorial Hospital,Oncology,2025-11-01,recorded,86,81,2.54
+Ridge Memorial Hospital,Oncology,2025-12-01,recorded,91,85,2.58
+Ridge Memorial Hospital,Oncology,2026-01-01,recorded,101,94,1.84
+Ridge Memorial Hospital,Oncology,2026-02-01,recorded,76,69,1.84
+Ridge Memorial Hospital,Oncology,2026-03-01,recorded,97,91,2.13
+Ridge Memorial Hospital,Oncology,2026-04-01,recorded,110,101,2.29
+Ridge Memorial Hospital,Oncology,2026-05-01,recorded,94,91,2.75
+Ridge Memorial Hospital,Oncology,2026-06-01,recorded,91,85,3.23
+Ridge Memorial Hospital,Oncology,2026-07-01,recorded,77,77,2.52
+Ridge Memorial Hospital,Oncology,2026-08-01,recorded,77,77,2.30
+Ridge Memorial Hospital,Orthopaedics,2024-09-01,inferred,29,29,3.14
+Ridge Memorial Hospital,Orthopaedics,2024-10-01,inferred,30,30,3.03
+Ridge Memorial Hospital,Orthopaedics,2024-11-01,inferred,31,31,2.47
+Ridge Memorial Hospital,Orthopaedics,2024-12-01,inferred,24,24,3.04
+Ridge Memorial Hospital,Orthopaedics,2025-01-01,inferred,34,34,2.88
+Ridge Memorial Hospital,Orthopaedics,2025-02-01,inferred,24,24,2.63
+Ridge Memorial Hospital,Orthopaedics,2025-03-01,inferred,30,30,3.10
+Ridge Memorial Hospital,Orthopaedics,2025-04-01,inferred,35,35,2.97
+Ridge Memorial Hospital,Orthopaedics,2025-05-01,inferred,40,40,3.38
+Ridge Memorial Hospital,Orthopaedics,2025-06-01,inferred,28,28,2.70
+Ridge Memorial Hospital,Orthopaedics,2025-07-01,recorded,19,19,3.42
+Ridge Memorial Hospital,Orthopaedics,2025-08-01,recorded,36,35,2.31
+Ridge Memorial Hospital,Orthopaedics,2025-09-01,recorded,34,34,2.41
+Ridge Memorial Hospital,Orthopaedics,2025-10-01,recorded,33,33,2.32
+Ridge Memorial Hospital,Orthopaedics,2025-11-01,recorded,40,40,1.95
+Ridge Memorial Hospital,Orthopaedics,2025-12-01,recorded,40,40,2.95
+Ridge Memorial Hospital,Orthopaedics,2026-01-01,recorded,44,44,2.16
+Ridge Memorial Hospital,Orthopaedics,2026-02-01,recorded,23,23,2.30
+Ridge Memorial Hospital,Orthopaedics,2026-03-01,recorded,55,55,2.31
+Ridge Memorial Hospital,Orthopaedics,2026-04-01,recorded,52,52,2.75
+Ridge Memorial Hospital,Orthopaedics,2026-05-01,recorded,37,37,3.78
+Ridge Memorial Hospital,Orthopaedics,2026-06-01,recorded,48,48,2.83
+Ridge Memorial Hospital,Orthopaedics,2026-07-01,recorded,37,37,2.23
+Ridge Memorial Hospital,Orthopaedics,2026-08-01,recorded,36,36,2.26
+Ridge Memorial Hospital,Paediatrics,2024-09-01,inferred,41,41,3.05
+Ridge Memorial Hospital,Paediatrics,2024-10-01,inferred,40,40,3.55
+Ridge Memorial Hospital,Paediatrics,2024-11-01,inferred,35,35,2.40
+Ridge Memorial Hospital,Paediatrics,2024-12-01,inferred,39,39,3.54
+Ridge Memorial Hospital,Paediatrics,2025-01-01,inferred,35,35,1.77
+Ridge Memorial Hospital,Paediatrics,2025-02-01,inferred,21,21,2.95
+Ridge Memorial Hospital,Paediatrics,2025-03-01,inferred,26,26,2.88
+Ridge Memorial Hospital,Paediatrics,2025-04-01,inferred,40,40,2.60
+Ridge Memorial Hospital,Paediatrics,2025-05-01,inferred,29,29,2.07
+Ridge Memorial Hospital,Paediatrics,2025-06-01,inferred,47,47,3.21
+Ridge Memorial Hospital,Paediatrics,2025-07-01,recorded,47,47,3.36
+Ridge Memorial Hospital,Paediatrics,2025-08-01,recorded,37,37,2.70
+Ridge Memorial Hospital,Paediatrics,2025-09-01,recorded,37,37,2.81
+Ridge Memorial Hospital,Paediatrics,2025-10-01,recorded,50,49,3.08
+Ridge Memorial Hospital,Paediatrics,2025-11-01,recorded,45,45,2.39
+Ridge Memorial Hospital,Paediatrics,2025-12-01,recorded,41,41,3.15
+Ridge Memorial Hospital,Paediatrics,2026-01-01,recorded,47,47,3.73
+Ridge Memorial Hospital,Paediatrics,2026-02-01,recorded,38,38,2.95
+Ridge Memorial Hospital,Paediatrics,2026-03-01,recorded,27,27,2.63
+Ridge Memorial Hospital,Paediatrics,2026-04-01,recorded,31,31,3.00
+Ridge Memorial Hospital,Paediatrics,2026-05-01,recorded,30,30,4.14
+Ridge Memorial Hospital,Paediatrics,2026-06-01,recorded,34,34,1.91
+Ridge Memorial Hospital,Paediatrics,2026-07-01,recorded,31,31,2.19
+Ridge Memorial Hospital,Paediatrics,2026-08-01,recorded,31,31,2.29
+Ridge Memorial Hospital,Psychiatry,2024-09-01,inferred,44,44,3.98
+Ridge Memorial Hospital,Psychiatry,2024-10-01,inferred,53,53,2.09
+Ridge Memorial Hospital,Psychiatry,2024-11-01,inferred,44,44,1.93
+Ridge Memorial Hospital,Psychiatry,2024-12-01,inferred,45,45,3.58
+Ridge Memorial Hospital,Psychiatry,2025-01-01,inferred,61,60,1.98
+Ridge Memorial Hospital,Psychiatry,2025-02-01,inferred,40,40,2.93
+Ridge Memorial Hospital,Psychiatry,2025-03-01,inferred,46,46,2.37
+Ridge Memorial Hospital,Psychiatry,2025-04-01,inferred,44,44,2.05
+Ridge Memorial Hospital,Psychiatry,2025-05-01,inferred,45,45,3.07
+Ridge Memorial Hospital,Psychiatry,2025-06-01,inferred,46,45,2.93
+Ridge Memorial Hospital,Psychiatry,2025-07-01,recorded,40,39,2.48
+Ridge Memorial Hospital,Psychiatry,2025-08-01,recorded,50,49,3.00
+Ridge Memorial Hospital,Psychiatry,2025-09-01,recorded,39,39,3.08
+Ridge Memorial Hospital,Psychiatry,2025-10-01,recorded,61,61,2.78
+Ridge Memorial Hospital,Psychiatry,2025-11-01,recorded,36,36,2.86
+Ridge Memorial Hospital,Psychiatry,2025-12-01,recorded,48,48,3.69
+Ridge Memorial Hospital,Psychiatry,2026-01-01,recorded,42,42,3.00
+Ridge Memorial Hospital,Psychiatry,2026-02-01,recorded,52,51,3.73
+Ridge Memorial Hospital,Psychiatry,2026-03-01,recorded,61,60,3.20
+Ridge Memorial Hospital,Psychiatry,2026-04-01,recorded,42,42,3.07
+Ridge Memorial Hospital,Psychiatry,2026-05-01,recorded,51,51,2.46
+Ridge Memorial Hospital,Psychiatry,2026-06-01,recorded,52,52,2.55
+Ridge Memorial Hospital,Psychiatry,2026-07-01,recorded,67,67,2.90
+Ridge Memorial Hospital,Psychiatry,2026-08-01,recorded,43,43,2.75
+Ridge Memorial Hospital,Pulmonology,2024-09-01,inferred,38,38,2.16
+Ridge Memorial Hospital,Pulmonology,2024-10-01,inferred,18,18,2.12
+Ridge Memorial Hospital,Pulmonology,2024-11-01,inferred,27,27,2.33
+Ridge Memorial Hospital,Pulmonology,2024-12-01,inferred,36,36,3.61
+Ridge Memorial Hospital,Pulmonology,2025-01-01,inferred,27,27,2.96
+Ridge Memorial Hospital,Pulmonology,2025-02-01,inferred,16,16,2.25
+Ridge Memorial Hospital,Pulmonology,2025-03-01,inferred,27,27,2.54
+Ridge Memorial Hospital,Pulmonology,2025-04-01,inferred,23,23,3.04
+Ridge Memorial Hospital,Pulmonology,2025-05-01,inferred,30,30,2.47
+Ridge Memorial Hospital,Pulmonology,2025-06-01,inferred,20,20,4.58
+Ridge Memorial Hospital,Pulmonology,2025-07-01,recorded,22,22,2.45
+Ridge Memorial Hospital,Pulmonology,2025-08-01,recorded,30,30,3.93
+Ridge Memorial Hospital,Pulmonology,2025-09-01,recorded,23,23,4.43
+Ridge Memorial Hospital,Pulmonology,2025-10-01,recorded,34,34,3.82
+Ridge Memorial Hospital,Pulmonology,2025-11-01,recorded,32,32,2.90
+Ridge Memorial Hospital,Pulmonology,2025-12-01,recorded,29,29,2.62
+Ridge Memorial Hospital,Pulmonology,2026-01-01,recorded,29,29,2.36
+Ridge Memorial Hospital,Pulmonology,2026-02-01,recorded,27,27,2.85
+Ridge Memorial Hospital,Pulmonology,2026-03-01,recorded,32,32,1.31
+Ridge Memorial Hospital,Pulmonology,2026-04-01,recorded,25,25,2.83
+Ridge Memorial Hospital,Pulmonology,2026-05-01,recorded,24,24,1.57
+Ridge Memorial Hospital,Pulmonology,2026-06-01,recorded,26,26,2.58
+Ridge Memorial Hospital,Pulmonology,2026-07-01,recorded,28,27,3.33
+Ridge Memorial Hospital,Pulmonology,2026-08-01,recorded,29,29,1.60
+Tema General Hospital,Cardiology,2024-09-01,inferred,23,23,3.52
+Tema General Hospital,Cardiology,2024-10-01,inferred,25,25,2.56
+Tema General Hospital,Cardiology,2024-11-01,inferred,30,30,2.40
+Tema General Hospital,Cardiology,2024-12-01,inferred,27,27,3.41
+Tema General Hospital,Cardiology,2025-01-01,inferred,36,36,2.34
+Tema General Hospital,Cardiology,2025-02-01,inferred,18,18,3.50
+Tema General Hospital,Cardiology,2025-03-01,inferred,31,31,3.29
+Tema General Hospital,Cardiology,2025-04-01,inferred,26,26,2.73
+Tema General Hospital,Cardiology,2025-05-01,inferred,26,26,3.12
+Tema General Hospital,Cardiology,2025-06-01,inferred,26,26,3.77
+Tema General Hospital,Cardiology,2025-07-01,recorded,25,25,2.40
+Tema General Hospital,Cardiology,2025-08-01,recorded,45,44,3.24
+Tema General Hospital,Cardiology,2025-09-01,recorded,37,37,3.00
+Tema General Hospital,Cardiology,2025-10-01,recorded,16,16,3.19
+Tema General Hospital,Cardiology,2025-11-01,recorded,38,37,2.34
+Tema General Hospital,Cardiology,2025-12-01,recorded,31,31,3.57
+Tema General Hospital,Cardiology,2026-01-01,recorded,33,33,3.76
+Tema General Hospital,Cardiology,2026-02-01,recorded,20,20,2.90
+Tema General Hospital,Cardiology,2026-03-01,recorded,25,25,1.96
+Tema General Hospital,Cardiology,2026-04-01,recorded,36,36,2.81
+Tema General Hospital,Cardiology,2026-05-01,recorded,28,28,2.57
+Tema General Hospital,Cardiology,2026-06-01,recorded,25,25,3.08
+Tema General Hospital,Cardiology,2026-07-01,recorded,30,30,3.03
+Tema General Hospital,Cardiology,2026-08-01,recorded,29,29,2.78
+Tema General Hospital,Emergency Medicine,2024-09-01,inferred,24,24,3.09
+Tema General Hospital,Emergency Medicine,2024-10-01,inferred,28,28,4.43
+Tema General Hospital,Emergency Medicine,2024-11-01,inferred,31,31,1.87
+Tema General Hospital,Emergency Medicine,2024-12-01,inferred,36,36,2.28
+Tema General Hospital,Emergency Medicine,2025-01-01,inferred,33,33,2.59
+Tema General Hospital,Emergency Medicine,2025-02-01,inferred,30,30,2.67
+Tema General Hospital,Emergency Medicine,2025-03-01,inferred,27,27,2.22
+Tema General Hospital,Emergency Medicine,2025-04-01,inferred,30,30,3.43
+Tema General Hospital,Emergency Medicine,2025-05-01,inferred,41,41,1.98
+Tema General Hospital,Emergency Medicine,2025-06-01,inferred,40,40,2.23
+Tema General Hospital,Emergency Medicine,2025-07-01,recorded,32,32,3.13
+Tema General Hospital,Emergency Medicine,2025-08-01,recorded,34,34,2.24
+Tema General Hospital,Emergency Medicine,2025-09-01,recorded,29,29,2.03
+Tema General Hospital,Emergency Medicine,2025-10-01,recorded,41,41,3.43
+Tema General Hospital,Emergency Medicine,2025-11-01,recorded,29,29,3.52
+Tema General Hospital,Emergency Medicine,2025-12-01,recorded,36,36,2.44
+Tema General Hospital,Emergency Medicine,2026-01-01,recorded,25,25,2.40
+Tema General Hospital,Emergency Medicine,2026-02-01,recorded,31,31,3.06
+Tema General Hospital,Emergency Medicine,2026-03-01,recorded,34,34,3.29
+Tema General Hospital,Emergency Medicine,2026-04-01,recorded,26,26,3.96
+Tema General Hospital,Emergency Medicine,2026-05-01,recorded,37,37,3.57
+Tema General Hospital,Emergency Medicine,2026-06-01,recorded,30,30,4.03
+Tema General Hospital,Emergency Medicine,2026-07-01,recorded,28,28,2.71
+Tema General Hospital,Emergency Medicine,2026-08-01,recorded,28,28,2.54
+Tema General Hospital,General Medicine,2024-09-01,inferred,30,30,2.73
+Tema General Hospital,General Medicine,2024-10-01,inferred,42,42,2.46
+Tema General Hospital,General Medicine,2024-11-01,inferred,46,46,3.02
+Tema General Hospital,General Medicine,2024-12-01,inferred,55,55,2.44
+Tema General Hospital,General Medicine,2025-01-01,inferred,53,53,2.37
+Tema General Hospital,General Medicine,2025-02-01,inferred,48,48,4.09
+Tema General Hospital,General Medicine,2025-03-01,inferred,42,42,3.55
+Tema General Hospital,General Medicine,2025-04-01,inferred,46,46,3.53
+Tema General Hospital,General Medicine,2025-05-01,inferred,40,40,2.51
+Tema General Hospital,General Medicine,2025-06-01,inferred,52,51,3.65
+Tema General Hospital,General Medicine,2025-07-01,recorded,58,58,2.66
+Tema General Hospital,General Medicine,2025-08-01,recorded,47,47,3.33
+Tema General Hospital,General Medicine,2025-09-01,recorded,50,50,4.16
+Tema General Hospital,General Medicine,2025-10-01,recorded,43,43,3.02
+Tema General Hospital,General Medicine,2025-11-01,recorded,41,41,3.41
+Tema General Hospital,General Medicine,2025-12-01,recorded,41,41,2.98
+Tema General Hospital,General Medicine,2026-01-01,recorded,46,46,2.91
+Tema General Hospital,General Medicine,2026-02-01,recorded,47,47,4.11
+Tema General Hospital,General Medicine,2026-03-01,recorded,42,42,2.73
+Tema General Hospital,General Medicine,2026-04-01,recorded,59,59,2.59
+Tema General Hospital,General Medicine,2026-05-01,recorded,46,44,4.36
+Tema General Hospital,General Medicine,2026-06-01,recorded,52,52,2.87
+Tema General Hospital,General Medicine,2026-07-01,recorded,41,41,2.80
+Tema General Hospital,General Medicine,2026-08-01,recorded,56,56,2.25
+Tema General Hospital,General Surgery,2024-09-01,inferred,35,35,3.60
+Tema General Hospital,General Surgery,2024-10-01,inferred,34,32,2.39
+Tema General Hospital,General Surgery,2024-11-01,inferred,35,35,4.53
+Tema General Hospital,General Surgery,2024-12-01,inferred,29,29,2.14
+Tema General Hospital,General Surgery,2025-01-01,inferred,26,26,3.27
+Tema General Hospital,General Surgery,2025-02-01,inferred,21,21,5.30
+Tema General Hospital,General Surgery,2025-03-01,inferred,38,38,3.11
+Tema General Hospital,General Surgery,2025-04-01,inferred,43,43,3.02
+Tema General Hospital,General Surgery,2025-05-01,inferred,33,33,2.78
+Tema General Hospital,General Surgery,2025-06-01,inferred,33,33,2.06
+Tema General Hospital,General Surgery,2025-07-01,recorded,35,35,2.34
+Tema General Hospital,General Surgery,2025-08-01,recorded,32,32,2.84
+Tema General Hospital,General Surgery,2025-09-01,recorded,24,24,3.08
+Tema General Hospital,General Surgery,2025-10-01,recorded,32,32,2.38
+Tema General Hospital,General Surgery,2025-11-01,recorded,35,35,3.09
+Tema General Hospital,General Surgery,2025-12-01,recorded,30,30,3.20
+Tema General Hospital,General Surgery,2026-01-01,recorded,25,25,3.00
+Tema General Hospital,General Surgery,2026-02-01,recorded,27,27,3.48
+Tema General Hospital,General Surgery,2026-03-01,recorded,29,29,3.32
+Tema General Hospital,General Surgery,2026-04-01,recorded,28,28,2.32
+Tema General Hospital,General Surgery,2026-05-01,recorded,40,40,2.68
+Tema General Hospital,General Surgery,2026-06-01,recorded,26,26,3.00
+Tema General Hospital,General Surgery,2026-07-01,recorded,33,33,2.55
+Tema General Hospital,General Surgery,2026-08-01,recorded,46,45,1.85
+Tema General Hospital,Nephrology,2024-09-01,inferred,29,29,2.62
+Tema General Hospital,Nephrology,2024-10-01,inferred,42,42,3.37
+Tema General Hospital,Nephrology,2024-11-01,inferred,33,33,4.12
+Tema General Hospital,Nephrology,2024-12-01,inferred,38,38,3.11
+Tema General Hospital,Nephrology,2025-01-01,inferred,38,38,4.37
+Tema General Hospital,Nephrology,2025-02-01,inferred,32,32,2.69
+Tema General Hospital,Nephrology,2025-03-01,inferred,38,37,3.24
+Tema General Hospital,Nephrology,2025-04-01,inferred,32,32,2.41
+Tema General Hospital,Nephrology,2025-05-01,inferred,33,33,2.50
+Tema General Hospital,Nephrology,2025-06-01,inferred,32,32,3.06
+Tema General Hospital,Nephrology,2025-07-01,recorded,44,44,2.00
+Tema General Hospital,Nephrology,2025-08-01,recorded,25,25,3.21
+Tema General Hospital,Nephrology,2025-09-01,recorded,35,35,3.03
+Tema General Hospital,Nephrology,2025-10-01,recorded,39,39,3.03
+Tema General Hospital,Nephrology,2025-11-01,recorded,40,40,2.10
+Tema General Hospital,Nephrology,2025-12-01,recorded,33,33,3.85
+Tema General Hospital,Nephrology,2026-01-01,recorded,43,43,2.35
+Tema General Hospital,Nephrology,2026-02-01,recorded,30,28,3.76
+Tema General Hospital,Nephrology,2026-03-01,recorded,48,48,2.90
+Tema General Hospital,Nephrology,2026-04-01,recorded,39,39,2.90
+Tema General Hospital,Nephrology,2026-05-01,recorded,43,42,2.78
+Tema General Hospital,Nephrology,2026-06-01,recorded,36,36,3.31
+Tema General Hospital,Nephrology,2026-07-01,recorded,41,41,2.54
+Tema General Hospital,Nephrology,2026-08-01,recorded,33,33,3.80
+Tema General Hospital,Obstetrics and Gynaecology,2024-09-01,inferred,25,25,2.63
+Tema General Hospital,Obstetrics and Gynaecology,2024-10-01,inferred,27,27,2.50
+Tema General Hospital,Obstetrics and Gynaecology,2024-11-01,inferred,21,20,2.21
+Tema General Hospital,Obstetrics and Gynaecology,2024-12-01,inferred,30,30,4.47
+Tema General Hospital,Obstetrics and Gynaecology,2025-01-01,inferred,36,35,2.33
+Tema General Hospital,Obstetrics and Gynaecology,2025-02-01,inferred,28,28,3.21
+Tema General Hospital,Obstetrics and Gynaecology,2025-03-01,inferred,25,25,3.00
+Tema General Hospital,Obstetrics and Gynaecology,2025-04-01,inferred,36,36,3.91
+Tema General Hospital,Obstetrics and Gynaecology,2025-05-01,inferred,32,32,4.59
+Tema General Hospital,Obstetrics and Gynaecology,2025-06-01,inferred,28,28,3.29
+Tema General Hospital,Obstetrics and Gynaecology,2025-07-01,recorded,47,46,2.68
+Tema General Hospital,Obstetrics and Gynaecology,2025-08-01,recorded,27,27,3.38
+Tema General Hospital,Obstetrics and Gynaecology,2025-09-01,recorded,38,38,2.29
+Tema General Hospital,Obstetrics and Gynaecology,2025-10-01,recorded,36,36,3.20
+Tema General Hospital,Obstetrics and Gynaecology,2025-11-01,recorded,47,45,2.78
+Tema General Hospital,Obstetrics and Gynaecology,2025-12-01,recorded,35,35,1.91
+Tema General Hospital,Obstetrics and Gynaecology,2026-01-01,recorded,36,36,4.36
+Tema General Hospital,Obstetrics and Gynaecology,2026-02-01,recorded,34,34,2.97
+Tema General Hospital,Obstetrics and Gynaecology,2026-03-01,recorded,29,28,3.69
+Tema General Hospital,Obstetrics and Gynaecology,2026-04-01,recorded,43,43,2.70
+Tema General Hospital,Obstetrics and Gynaecology,2026-05-01,recorded,41,41,2.92
+Tema General Hospital,Obstetrics and Gynaecology,2026-06-01,recorded,41,41,3.68
+Tema General Hospital,Obstetrics and Gynaecology,2026-07-01,recorded,38,38,2.24
+Tema General Hospital,Obstetrics and Gynaecology,2026-08-01,recorded,35,35,2.80
+Tema General Hospital,Orthopaedics,2024-09-01,inferred,24,24,3.00
+Tema General Hospital,Orthopaedics,2024-10-01,inferred,22,22,2.23
+Tema General Hospital,Orthopaedics,2024-11-01,inferred,21,21,2.19
+Tema General Hospital,Orthopaedics,2024-12-01,inferred,29,29,2.86
+Tema General Hospital,Orthopaedics,2025-01-01,inferred,35,35,3.91
+Tema General Hospital,Orthopaedics,2025-02-01,inferred,36,36,2.09
+Tema General Hospital,Orthopaedics,2025-03-01,inferred,30,30,4.55
+Tema General Hospital,Orthopaedics,2025-04-01,inferred,19,19,3.17
+Tema General Hospital,Orthopaedics,2025-05-01,inferred,23,23,2.48
+Tema General Hospital,Orthopaedics,2025-06-01,inferred,23,23,1.96
+Tema General Hospital,Orthopaedics,2025-07-01,recorded,23,23,4.61
+Tema General Hospital,Orthopaedics,2025-08-01,recorded,26,26,2.58
+Tema General Hospital,Orthopaedics,2025-09-01,recorded,29,29,2.25
+Tema General Hospital,Orthopaedics,2025-10-01,recorded,29,29,3.52
+Tema General Hospital,Orthopaedics,2025-11-01,recorded,24,23,3.04
+Tema General Hospital,Orthopaedics,2025-12-01,recorded,22,22,1.95
+Tema General Hospital,Orthopaedics,2026-01-01,recorded,16,16,2.25
+Tema General Hospital,Orthopaedics,2026-02-01,recorded,20,20,3.75
+Tema General Hospital,Orthopaedics,2026-03-01,recorded,40,40,3.33
+Tema General Hospital,Orthopaedics,2026-04-01,recorded,25,25,3.24
+Tema General Hospital,Orthopaedics,2026-05-01,recorded,24,24,2.17
+Tema General Hospital,Orthopaedics,2026-06-01,recorded,32,32,2.94
+Tema General Hospital,Orthopaedics,2026-07-01,recorded,24,24,5.32
+Tema General Hospital,Orthopaedics,2026-08-01,recorded,27,27,1.92
+Tema General Hospital,Paediatrics,2024-09-01,inferred,50,47,2.45
+Tema General Hospital,Paediatrics,2024-10-01,inferred,52,52,2.33
+Tema General Hospital,Paediatrics,2024-11-01,inferred,54,54,2.26
+Tema General Hospital,Paediatrics,2024-12-01,inferred,54,54,3.33
+Tema General Hospital,Paediatrics,2025-01-01,inferred,50,50,3.78
+Tema General Hospital,Paediatrics,2025-02-01,inferred,52,52,2.33
+Tema General Hospital,Paediatrics,2025-03-01,inferred,43,43,2.12
+Tema General Hospital,Paediatrics,2025-04-01,inferred,50,50,3.28
+Tema General Hospital,Paediatrics,2025-05-01,inferred,49,49,3.60
+Tema General Hospital,Paediatrics,2025-06-01,inferred,47,47,3.20
+Tema General Hospital,Paediatrics,2025-07-01,recorded,38,38,2.32
+Tema General Hospital,Paediatrics,2025-08-01,recorded,43,42,2.71
+Tema General Hospital,Paediatrics,2025-09-01,recorded,54,54,3.36
+Tema General Hospital,Paediatrics,2025-10-01,recorded,52,52,3.08
+Tema General Hospital,Paediatrics,2025-11-01,recorded,31,30,2.10
+Tema General Hospital,Paediatrics,2025-12-01,recorded,54,54,2.28
+Tema General Hospital,Paediatrics,2026-01-01,recorded,42,42,2.50
+Tema General Hospital,Paediatrics,2026-02-01,recorded,40,40,2.83
+Tema General Hospital,Paediatrics,2026-03-01,recorded,52,52,3.04
+Tema General Hospital,Paediatrics,2026-04-01,recorded,60,60,2.93
+Tema General Hospital,Paediatrics,2026-05-01,recorded,38,37,4.11
+Tema General Hospital,Paediatrics,2026-06-01,recorded,44,44,2.42
+Tema General Hospital,Paediatrics,2026-07-01,recorded,56,56,3.02
+Tema General Hospital,Paediatrics,2026-08-01,recorded,55,55,2.70
+Tema General Hospital,Pulmonology,2024-09-01,inferred,25,25,3.00
+Tema General Hospital,Pulmonology,2024-10-01,inferred,24,24,3.83
+Tema General Hospital,Pulmonology,2024-11-01,inferred,30,29,3.23
+Tema General Hospital,Pulmonology,2024-12-01,inferred,29,29,3.41
+Tema General Hospital,Pulmonology,2025-01-01,inferred,34,34,1.97
+Tema General Hospital,Pulmonology,2025-02-01,inferred,30,30,3.67
+Tema General Hospital,Pulmonology,2025-03-01,inferred,21,21,3.55
+Tema General Hospital,Pulmonology,2025-04-01,inferred,29,29,2.14
+Tema General Hospital,Pulmonology,2025-05-01,inferred,33,33,2.70
+Tema General Hospital,Pulmonology,2025-06-01,inferred,29,29,2.79
+Tema General Hospital,Pulmonology,2025-07-01,recorded,29,29,2.68
+Tema General Hospital,Pulmonology,2025-08-01,recorded,28,28,2.36
+Tema General Hospital,Pulmonology,2025-09-01,recorded,27,27,2.35
+Tema General Hospital,Pulmonology,2025-10-01,recorded,38,38,3.05
+Tema General Hospital,Pulmonology,2025-11-01,recorded,27,27,2.04
+Tema General Hospital,Pulmonology,2025-12-01,recorded,35,34,3.06
+Tema General Hospital,Pulmonology,2026-01-01,recorded,39,39,2.33
+Tema General Hospital,Pulmonology,2026-02-01,recorded,31,31,2.32
+Tema General Hospital,Pulmonology,2026-03-01,recorded,44,44,2.65
+Tema General Hospital,Pulmonology,2026-04-01,recorded,30,30,1.80
+Tema General Hospital,Pulmonology,2026-05-01,recorded,28,28,2.79
+Tema General Hospital,Pulmonology,2026-06-01,recorded,36,36,3.00
+Tema General Hospital,Pulmonology,2026-07-01,recorded,47,47,2.89
+Tema General Hospital,Pulmonology,2026-08-01,recorded,37,37,2.23
+Unknown,Unknown,2024-09-01,unknown,110,108,3.10
+Unknown,Unknown,2024-10-01,unknown,119,118,3.11
+Unknown,Unknown,2024-11-01,unknown,119,118,3.44
+Unknown,Unknown,2024-12-01,unknown,140,136,2.73
+Unknown,Unknown,2025-01-01,unknown,118,118,2.83
+Unknown,Unknown,2025-02-01,unknown,129,127,2.95
+Unknown,Unknown,2025-03-01,unknown,137,133,2.83
+Unknown,Unknown,2025-04-01,unknown,126,123,3.22
+Unknown,Unknown,2025-05-01,unknown,118,116,2.60
+Unknown,Unknown,2025-06-01,unknown,112,108,2.95

@@ -1,0 +1,74 @@
+﻿== 1. Tables in schemas dw and etl, with column and row counts (expect 27 after a refresh: 16 in dw, 11 in etl including the 8 stg_ copies)
+ schema |          table_name          | columns | rows_now 
+--------+------------------------------+---------+----------
+ dw     | agg_diagnosis_procedure_pair |       9 |      300
+ dw     | agg_readmission_month        |       6 |      289
+ dw     | agg_revenue_month            |       7 |      312
+ dw     | agg_specialty_month          |       6 |      864
+ dw     | bridge_encounter_diagnosis   |       3 |   253512
+ dw     | bridge_encounter_procedure   |       2 |   126377
+ dw     | dim_date                     |       7 |    13149
+ dw     | dim_department               |       5 |       34
+ dw     | dim_diagnosis                |       3 |       21
+ dw     | dim_person                   |       8 |    40097
+ dw     | dim_procedure                |       3 |       16
+ dw     | dim_provider                 |      14 |      319
+ dw     | dim_specialty                |       3 |       13
+ dw     | fact_billing                 |      14 |   136192
+ dw     | fact_encounter               |      27 |   138688
+ dw     | map_patient_person           |       4 |    40520
+ etl    | dq_metric                    |       6 |      460
+ etl    | refresh_log                  |       7 |       36
+ etl    | refresh_step                 |       5 |      380
+ etl    | stg_billing                  |       7 |   136612
+ etl    | stg_departments              |       4 |       33
+ etl    | stg_diagnoses                |       6 |   255612
+ etl    | stg_encounters               |      10 |   138688
+ etl    | stg_patients                 |       8 |        0
+ etl    | stg_procedures               |       6 |   126377
+ etl    | stg_providers                |       7 |      318
+ etl    | stg_specialties              |       2 |       12
+
+== 2. Foreign keys: which table points at which (expect 21, none pointing at a __new table)
+          from_table           |     to_table      |            conname             
+-------------------------------+-------------------+--------------------------------
+ dw.dim_provider               | etl.refresh_log   | dim_provider_closed_run_fkey
+ dw.dim_provider               | etl.refresh_log   | dim_provider_created_run_fkey
+ dw.dim_provider               | dw.dim_specialty  | dim_provider_specialty_fkey
+ dw.dim_provider               | dw.dim_department | dim_provider_department_fkey
+ etl.refresh_step              | etl.refresh_log   | refresh_step_run_fkey
+ etl.dq_metric                 | etl.refresh_log   | dq_metric_run_fkey
+ dw.map_patient_person         | dw.dim_person     | map_patient_person_person_fkey
+ dw.fact_encounter             | dw.dim_date       | fact_encounter_adm_date_fkey
+ dw.fact_encounter             | dw.dim_date       | fact_encounter_dis_date_fkey
+ dw.fact_encounter             | dw.dim_specialty  | fact_encounter_specialty_fkey
+ dw.fact_encounter             | dw.dim_department | fact_encounter_department_fkey
+ dw.fact_encounter             | dw.dim_provider   | fact_encounter_provider_fkey
+ dw.fact_encounter             | dw.dim_person     | fact_encounter_person_fkey
+ dw.bridge_encounter_diagnosis | dw.dim_diagnosis  | bridge_enc_dx_diagnosis_fkey
+ dw.bridge_encounter_diagnosis | dw.fact_encounter | bridge_enc_dx_encounter_fkey
+ dw.bridge_encounter_procedure | dw.dim_procedure  | bridge_enc_px_procedure_fkey
+ dw.bridge_encounter_procedure | dw.fact_encounter | bridge_enc_px_encounter_fkey
+ dw.fact_billing               | dw.dim_date       | fact_billing_billed_date_fkey
+ dw.fact_billing               | dw.dim_specialty  | fact_billing_specialty_fkey
+ dw.fact_billing               | dw.dim_person     | fact_billing_person_fkey
+ dw.fact_billing               | dw.fact_encounter | fact_billing_encounter_fkey
+
+== 3. Unknown (-1) rows in every dimension (expect 1 each)
+      dim       | count 
+----------------+-------
+ dim_specialty  |     1
+ dim_department |     1
+ dim_diagnosis  |     1
+ dim_procedure  |     1
+ dim_provider   |     1
+
+== 4. Calendar (expect 13,149 days, 2000-01-01 to 2035-12-31)
+ days  |    min     |    max     
+-------+------------+------------
+ 13149 | 2000-01-01 | 2035-12-31
+
+== 5. The database refuses overlapping provider versions (expect ERROR ... conflicting key value violates exclusion constraint)
+BEGIN
+ROLLBACK
+RESULT 5 (error code, message): 23P01 conflicting key value violates exclusion constraint "dim_provider_no_overlap"

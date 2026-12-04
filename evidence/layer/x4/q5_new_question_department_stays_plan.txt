@@ -1,0 +1,32 @@
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=31472.52..36164.63 rows=28470 width=105) (actual time=541.756..663.189 rows=802 loops=1)
+   Sort Key: d.hospital_name, d.department_name, (((date_trunc('month'::text, (f.admission_date)::timestamp with time zone)))::date), f.department_basis
+   Presorted Key: d.hospital_name, d.department_name
+   Full-sort Groups: 17  Sort Method: quicksort  Average Memory: 30kB  Peak Memory: 30kB
+   Buffers: shared hit=205 read=8438, temp read=1178 written=1181
+   ->  GroupAggregate  (cost=31111.19..34228.87 rows=28470 width=105) (actual time=536.631..662.664 rows=802 loops=1)
+         Group Key: d.hospital_name, d.department_name, (date_trunc('month'::text, (f.admission_date)::timestamp with time zone)), f.department_basis
+         Buffers: shared hit=199 read=8438, temp read=1178 written=1181
+         ->  Sort  (cost=31111.19..31403.03 rows=116738 width=67) (actual time=536.465..624.879 rows=117880 loops=1)
+               Sort Key: d.hospital_name, d.department_name, (date_trunc('month'::text, (f.admission_date)::timestamp with time zone)), f.department_basis, f.person_key
+               Sort Method: external merge  Disk: 9424kB
+               Buffers: shared hit=199 read=8438, temp read=1178 written=1181
+               ->  Hash Join  (cost=1.77..16494.48 rows=116738 width=67) (actual time=0.065..181.659 rows=117880 loops=1)
+                     Hash Cond: (f.department_key = d.department_key)
+                     Buffers: shared hit=193 read=8438
+                     ->  Seq Scan on fact_encounter f  (cost=0.00..15564.40 rows=116738 width=26) (actual time=0.034..120.809 rows=117880 loops=1)
+                           Filter: (visit_type = 'inpatient'::text)
+                           Rows Removed by Filter: 436872
+                           Buffers: shared hit=192 read=8438
+                     ->  Hash  (cost=1.34..1.34 rows=34 width=41) (actual time=0.017..0.018 rows=34 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on dim_department d  (cost=0.00..1.34 rows=34 width=41) (actual time=0.003..0.007 rows=34 loops=1)
+                                 Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=238
+ Planning Time: 0.840 ms
+ Execution Time: 664.639 ms
+(28 rows)
+

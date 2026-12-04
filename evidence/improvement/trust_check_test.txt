@@ -1,0 +1,795 @@
+﻿Trust check test, 2026-12-04 05:03
+
+######## 1. Create empty throwaway clinical_test
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
+CREATE DATABASE
+== Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
+
+######## 2. Supplied schema.sql into clinical_test
+DROP SCHEMA
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+######## 3. Supplied load.sql into clinical_test
+Timing is on.
+SET
+Time: 0.242 ms
+COPY 12
+Time: 4.305 ms
+COPY 33
+Time: 2.716 ms
+COPY 318
+Time: 3.900 ms
+COPY 40520
+Time: 189.929 ms
+COPY 138688
+Time: 847.027 ms
+COPY 255612
+Time: 1303.173 ms (00:01.303)
+COPY 126377
+Time: 1191.183 ms (00:01.191)
+COPY 136612
+Time: 1173.389 ms (00:01.173)
+ANALYZE
+Time: 881.213 ms
+ table_name  | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 67.064 ms
+
+######## 4. Setup reporting_test linked to clinical_test
+== Clinical database: clinical_test  port: 5432
+== 1. Read-only login reporting_reader (created once, password refreshed every run)
+ALTER ROLE
+== 2. Permissions on the clinical side: connect + read only
+GRANT
+GRANT
+GRANT
+== 3. Reporting database (created once): reporting_test
+CREATE DATABASE
+REVOKE
+You are now connected to database "reporting_test" as user "healthtech".
+== 4. Link to the clinical database through postgres_fdw, as reporting_reader
+CREATE EXTENSION
+DROP SERVER
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
+CREATE SERVER
+CREATE USER MAPPING
+== 5. Schema src: the clinical tables, visible here as read-only foreign tables
+psql:sql/03_reporting/01_setup.sql:71: NOTICE:  schema "src" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE FOREIGN TABLE
+COMMENT
+== 6. Schemas for the reporting layer itself
+CREATE SCHEMA
+CREATE SCHEMA
+== 7. Pipeline login reporting_etl: owns the reporting tables and runs the nightly refresh
+ALTER ROLE
+GRANT
+ALTER SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+GRANT
+CREATE USER MAPPING
+DO
+== 8. Read-only login for analysts: reporting_analyst (created once, password refreshed every run)
+ALTER ROLE
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+== Setup finished. Run sql/03_reporting/01_setup_check.sql next.
+
+######## 5. Persistent tables in reporting_test
+CREATE EXTENSION
+CREATE TABLE
+COMMENT
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+INSERT 0 13149
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE INDEX
+COMMENT
+INSERT 0 1
+== Persistent tables ready.
+
+######## 6. Rebuilt tables in reporting_test
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '' )
+
+######## 7. Refresh A
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 1 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.8 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 12
+INSERT 0 33
+INSERT 0 20
+INSERT 0 15
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 0.9 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 318
+   provider history: initial load = t , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.8 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.9 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.0 s]
+SELECT 34589
+      [readmission: literal: 0.4 s]
+INSERT 0 138688
+      [visits: insert: 1.6 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.1 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.5 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.7 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.5 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      1 | succeeded | 00:00:18.108389
+(1 row)
+
+== Refresh run 1 succeeded
+
+######## 8. Refresh B (nothing changed)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 2 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.7 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 0.9 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.8 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.7 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.1 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 1.4 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 4.1 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.6 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.6 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.5 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration    
+--------+-----------+----------------
+      2 | succeeded | 00:00:17.78258
+(1 row)
+
+== Refresh run 2 succeeded
+
+######## 9. Trust check page after A and B
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Reporting trust check</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:2em;max-width:1100px;color:#222}
+h1{font-size:1.5em} .v{font-size:1.4em;padding:.6em 1em;border-radius:6px;display:inline-block;font-weight:600}
+.OK{background:#e3f4e6;color:#14532d} .CHECK,.USE{background:#fde8e8;color:#7f1d1d} .FIRST{background:#eef2f7;color:#334155}
+table{border-collapse:collapse;width:100%;margin-top:1em}
+th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;font-size:.92em;vertical-align:top}
+th{background:#f5f5f5} td.n{text-align:right;white-space:nowrap}</style></head><body>
+<h1>Reporting trust check: can I quote these numbers today?</h1>
+<p class="v OK">OK: last night's refresh worked and nothing moved unexpectedly.</p><p>Page made 2026-12-04 05:04. Compares the latest successful refresh with the one before it.</p>
+
+<table><tr><th>Area</th><th>What is checked</th><th>Latest</th><th>Previous</th><th>Status</th><th>What it means</th></tr>
+<tr><td>Refresh</td><td>Last refresh run</td><td class="n">run 2: succeeded, started 2026-12-04 05:04</td><td class="n"></td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A failed or stuck refresh means the figures below are from an older run.</td></tr>
+<tr><td>Refresh</td><td>Figures are as of</td><td class="n">2026-12-04 05:04</td><td class="n"></td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Older than 26 hours means last night's refresh did not complete.</td></tr>
+<tr><td>Refresh</td><td>Time the refresh took</td><td class="n">00:00:17</td><td class="n">00:00:18</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Twice as long as last time is an early warning that the nightly window may be outgrown.</td></tr>
+<tr><td>How much data</td><td>Visits</td><td class="n">138,688</td><td class="n">138,688</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>People (duplicate registrations merged)</td><td class="n">40,096</td><td class="n">40,096</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>Bill lines</td><td class="n">136,192</td><td class="n">136,192</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>Total billed (GH₵)</td><td class="n">264,401,386.41</td><td class="n">264,401,386.41</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>Known data problems</td><td>Bills for visits that do not exist</td><td class="n">310</td><td class="n">310</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Duplicate bill copies dropped</td><td class="n">420</td><td class="n">420</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines with a negative charge</td><td class="n">140</td><td class="n">140</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits by a patient not on the patient list</td><td class="n">95</td><td class="n">95</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits by a provider not on the provider list</td><td class="n">240</td><td class="n">240</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Inpatient stays never closed</td><td class="n">312</td><td class="n">312</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Stays discharged before admitted</td><td class="n">180</td><td class="n">180</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits with no diagnosis, procedure or bill</td><td class="n">2,806</td><td class="n">2,806</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits whose specialty disagrees with the doctor's</td><td class="n">1,397</td><td class="n">1,397</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits with no known department</td><td class="n">5,399</td><td class="n">5,399</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Patient IDs sharing a name and birth date, not merged</td><td class="n">79</td><td class="n">79</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Headline answers</td><td>Readmission rate, agreed definition (%)</td><td class="n">6.05</td><td class="n">6.05</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Readmission rate, brief as written (%)</td><td class="n">25.04</td><td class="n">25.04</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Share of charges written off, unpaid part (%)</td><td class="n">6.22</td><td class="n">6.22</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Diagnosis-procedure pairs</td><td class="n">300</td><td class="n">300</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Code lists</td><td>Diagnosis codes in use</td><td class="n">20</td><td class="n">20</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Procedure codes in use</td><td class="n">15</td><td class="n">15</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Specialties with visits</td><td class="n">12</td><td class="n">12</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Departments with visits</td><td class="n">33</td><td class="n">33</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Known data problems</td><td>Visits left out of Q1 (no admission date)</td><td class="n">0</td><td class="n">0</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines left out of Q4 (no usable billing date)</td><td class="n">0</td><td class="n">0</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines whose payment status contradicts the amount paid</td><td class="n">72,491</td><td class="n">72,491</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+</table><p style="color:#666;font-size:.85em">Rules: volumes should not shrink or move more than 10 %;
+known problems should not rise more than 5 %; headline rates should not move more than 1 point;
+any new code, specialty or department is flagged for review; figures older than 26 hours mean the refresh
+did not complete. Source: etl.trust_check() in the reporting database.</p></body></html>
+   pass: clean data: page says OK (no false alarm)
+
+######## 10. TEST COPY: break the data on purpose
+BEGIN
+INSERT 0 500
+DELETE 2293
+UPDATE 200
+UPDATE 200
+COMMIT
+== TEST COPY ONLY: 500 bill lines duplicated; one hospital's August visits removed; 200 codes written "I-10", 200 written "i10 "
+
+######## 11. Refresh C
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 3 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 136395
+SELECT 255612
+SELECT 126377
+SELECT 137112
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.8 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 1
+INSERT 0 0
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 1.0 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.9 s]
+SELECT 455
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 136395
+      [visits: keys and flags: 1.7 s]
+ALTER TABLE
+UPDATE 136395
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1439
+      [readmission: default: 0.9 s]
+SELECT 33871
+      [readmission: literal: 0.3 s]
+INSERT 0 136395
+      [visits: insert: 1.5 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 249257
+INSERT 0 124213
+SELECT 137112
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 8.4 s]
+INSERT 0 864
+INSERT 0 315
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 2.0 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 1.8 s]
+ANALYZE
+      [analyze: 3.3 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.8 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 1.2 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      3 | succeeded | 00:00:27.673444
+(1 row)
+
+== Refresh run 3 succeeded
+
+######## 12. Trust check page after C
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Reporting trust check</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:2em;max-width:1100px;color:#222}
+h1{font-size:1.5em} .v{font-size:1.4em;padding:.6em 1em;border-radius:6px;display:inline-block;font-weight:600}
+.OK{background:#e3f4e6;color:#14532d} .CHECK,.USE{background:#fde8e8;color:#7f1d1d} .FIRST{background:#eef2f7;color:#334155}
+table{border-collapse:collapse;width:100%;margin-top:1em}
+th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;font-size:.92em;vertical-align:top}
+th{background:#f5f5f5} td.n{text-align:right;white-space:nowrap}</style></head><body>
+<h1>Reporting trust check: can I quote these numbers today?</h1>
+<p class="v USE">USE WITH CARE: 5 item(s) below need a look before these figures are quoted.</p><p>Page made 2026-12-04 05:04. Compares the latest successful refresh with the one before it.</p>
+<p><b>Needs a look:</b></p><ul><li>Visits: 136,395 (was 138,688)</li><li>Bills for visits that do not exist: 2,555 (was 310)</li><li>Duplicate bill copies dropped: 920 (was 420)</li><li>Diagnosis-procedure pairs: 315 (was 300)</li><li>Diagnosis codes in use: 21 (was 20)</li></ul>
+<table><tr><th>Area</th><th>What is checked</th><th>Latest</th><th>Previous</th><th>Status</th><th>What it means</th></tr>
+<tr><td>Refresh</td><td>Last refresh run</td><td class="n">run 3: succeeded, started 2026-12-04 05:04</td><td class="n"></td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A failed or stuck refresh means the figures below are from an older run.</td></tr>
+<tr><td>Refresh</td><td>Figures are as of</td><td class="n">2026-12-04 05:04</td><td class="n"></td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Older than 26 hours means last night's refresh did not complete.</td></tr>
+<tr><td>Refresh</td><td>Time the refresh took</td><td class="n">00:00:27</td><td class="n">00:00:17</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Twice as long as last time is an early warning that the nightly window may be outgrown.</td></tr>
+<tr><td>How much data</td><td>Visits</td><td class="n">136,395</td><td class="n">138,688</td><td><span class="v CHECK" style="font-size:.85em;padding:.15em .5em">CHECK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>People (duplicate registrations merged)</td><td class="n">40,096</td><td class="n">40,096</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>Bill lines</td><td class="n">136,192</td><td class="n">136,192</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>How much data</td><td>Total billed (GH₵)</td><td class="n">264,401,386.41</td><td class="n">264,401,386.41</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Should grow a little each day. A drop, or a jump of more than 10 %, usually means a feed broke.</td></tr>
+<tr><td>Known data problems</td><td>Bills for visits that do not exist</td><td class="n">2,555</td><td class="n">310</td><td><span class="v CHECK" style="font-size:.85em;padding:.15em .5em">CHECK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Duplicate bill copies dropped</td><td class="n">920</td><td class="n">420</td><td><span class="v CHECK" style="font-size:.85em;padding:.15em .5em">CHECK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines with a negative charge</td><td class="n">140</td><td class="n">140</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits by a patient not on the patient list</td><td class="n">95</td><td class="n">95</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits by a provider not on the provider list</td><td class="n">236</td><td class="n">240</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Inpatient stays never closed</td><td class="n">312</td><td class="n">312</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Stays discharged before admitted</td><td class="n">180</td><td class="n">180</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits with no diagnosis, procedure or bill</td><td class="n">2,758</td><td class="n">2,806</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits whose specialty disagrees with the doctor's</td><td class="n">1,370</td><td class="n">1,397</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Visits with no known department</td><td class="n">5,399</td><td class="n">5,399</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Patient IDs sharing a name and birth date, not merged</td><td class="n">79</td><td class="n">79</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Headline answers</td><td>Readmission rate, agreed definition (%)</td><td class="n">6.01</td><td class="n">6.05</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Readmission rate, brief as written (%)</td><td class="n">24.92</td><td class="n">25.04</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Share of charges written off, unpaid part (%)</td><td class="n">6.22</td><td class="n">6.22</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Headline answers</td><td>Diagnosis-procedure pairs</td><td class="n">315</td><td class="n">300</td><td><span class="v CHECK" style="font-size:.85em;padding:.15em .5em">CHECK</span></td><td>A leadership figure. A move of more than 1 point overnight needs an explanation before it is quoted.</td></tr>
+<tr><td>Code lists</td><td>Diagnosis codes in use</td><td class="n">21</td><td class="n">20</td><td><span class="v CHECK" style="font-size:.85em;padding:.15em .5em">CHECK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Procedure codes in use</td><td class="n">15</td><td class="n">15</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Specialties with visits</td><td class="n">12</td><td class="n">12</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Code lists</td><td>Departments with visits</td><td class="n">33</td><td class="n">33</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>A new code, specialty or department, or a new spelling of an old one. Check it is real before reporting by it.</td></tr>
+<tr><td>Known data problems</td><td>Visits left out of Q1 (no admission date)</td><td class="n">0</td><td class="n">0</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines left out of Q4 (no usable billing date)</td><td class="n">0</td><td class="n">0</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+<tr><td>Known data problems</td><td>Bill lines whose payment status contradicts the amount paid</td><td class="n">72,491</td><td class="n">72,491</td><td><span class="v OK" style="font-size:.85em;padding:.15em .5em">OK</span></td><td>Known problem, flagged in the reports. A rise of more than 5 % means something new is going wrong at source.</td></tr>
+</table><p style="color:#666;font-size:.85em">Rules: volumes should not shrink or move more than 10 %;
+known problems should not rise more than 5 %; headline rates should not move more than 1 point;
+any new code, specialty or department is flagged for review; figures older than 26 hours mean the refresh
+did not complete. Source: etl.trust_check() in the reporting database.</p></body></html>
+   pass: damaged data: page says USE WITH CARE
+   pass: damaged data: all 5 planted problems named (found 5)
+
+######## 13. Delete both test databases
+DROP DATABASE
+DROP DATABASE
+== Test databases removed.
+
+######## 14. Fingerprint the REAL clinical database
+== 1. Server version
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+== 2. Objects in the clinical schema, by kind (r=table, i=index, v=view, m=materialised view, S=sequence)
+ relkind | objects 
+---------+---------
+ i       |       8
+ r       |       8
+
+== 3. Structure: one hash over every column name, type and nullability
+ columns |          structure_hash          
+---------+----------------------------------
+      50 | 670ab39aa266309171bc7c459b9a8233
+
+== 4. Constraints and indexes: one hash over their definitions
+ constraints | indexes | triggers |            index_hash            
+-------------+---------+----------+----------------------------------
+           8 |       8 |        0 | b154e09d932e9ed4a9c780d7bca64c95
+
+== 5. Contents: row count and an order-independent hash of every row, per table
+ table_name  | row_count |      content_hash       
+-------------+-----------+-------------------------
+ billing     |    136612 | -2005009342718682881069
+ departments |        33 |     4465366277339398569
+ diagnoses   |    255612 |  2285089883748799953890
+ encounters  |    138688 |   159711309545178663725
+ patients    |     40520 |   327032238305578149009
+ procedures  |    126377 |  1614142142609535411311
+ providers   |       318 |   -57615688113223213099
+ specialties |        12 |    -1629912163208918737
+
+   pass: real clinical fingerprint unchanged
+RESULT: PASS

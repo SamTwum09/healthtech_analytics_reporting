@@ -1,0 +1,29 @@
+﻿Timing is on.
+CREATE INDEX
+Time: 9228.638 ms (00:09.229)
+CREATE INDEX
+Time: 5115.139 ms (00:05.115)
+CREATE INDEX
+Time: 2261.230 ms (00:02.261)
+CREATE INDEX
+Time: 3736.786 ms (00:03.737)
+CREATE INDEX
+Time: 3179.359 ms (00:03.179)
+VACUUM
+Time: 3997.057 ms (00:03.997)
+Timing is off.
+== Space the indexes take (the first cost: disk; the second, extra work on every write, is not measured here)
+   index_name    |  on_table  | size  
+-----------------+------------+-------
+ ix_alt_bill_enc | billing    | 64 MB
+ ix_alt_dx_enc   | diagnoses  | 88 MB
+ ix_alt_enc_q1   | encounters | 65 MB
+ ix_alt_enc_q3   | encounters | 50 MB
+ ix_alt_px_enc   | procedures | 46 MB
+(5 rows)
+
+ total_added 
+-------------
+ 312 MB
+(1 row)
+

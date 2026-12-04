@@ -1,0 +1,13 @@
+﻿specialty_name,index_stays,readmissions,readmission_rate_pct,index_discharges_literal,readmissions_literal,readmission_rate_literal_pct
+General Surgery,1334,90,6.75,7481,1919,25.65
+Orthopaedics,1890,127,6.72,10606,2587,24.39
+Oncology,2536,162,6.39,15460,4298,27.80
+Psychiatry,1912,120,6.28,11193,2752,24.59
+Cardiology,1593,99,6.21,9059,2269,25.05
+Nephrology,2091,127,6.07,12073,2925,24.23
+Pulmonology,2080,126,6.06,11943,2994,25.07
+Emergency Medicine,2019,122,6.04,12020,2922,24.31
+General Medicine,2891,172,5.95,16230,4067,25.06
+Neurology,1567,89,5.68,9100,2197,24.14
+Obstetrics and Gynaecology,1683,95,5.64,9731,2372,24.38
+Paediatrics,2335,119,5.10,13227,3287,24.85

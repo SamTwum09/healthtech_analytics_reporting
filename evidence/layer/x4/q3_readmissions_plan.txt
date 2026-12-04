@@ -1,0 +1,26 @@
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=11.56..11.59 rows=13 width=109) (actual time=0.353..0.356 rows=12 loops=1)
+   Sort Key: (round(((100.0 * (sum(a.readmissions))::numeric) / (NULLIF(sum(a.index_stays), 0))::numeric), 2)) DESC NULLS LAST, s.specialty_name
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=9
+   ->  HashAggregate  (cost=10.80..11.32 rows=13 width=109) (actual time=0.304..0.325 rows=12 loops=1)
+         Group Key: s.specialty_name
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=3
+         ->  Hash Join  (cost=1.29..7.19 rows=289 width=29) (actual time=0.028..0.205 rows=289 loops=1)
+               Hash Cond: (a.specialty_key = s.specialty_key)
+               Buffers: shared hit=3
+               ->  Seq Scan on agg_readmission_month a  (cost=0.00..4.89 rows=289 width=20) (actual time=0.007..0.037 rows=289 loops=1)
+                     Buffers: shared hit=2
+               ->  Hash  (cost=1.13..1.13 rows=13 width=17) (actual time=0.008..0.009 rows=13 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on dim_specialty s  (cost=0.00..1.13 rows=13 width=17) (actual time=0.002..0.004 rows=13 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=269
+ Planning Time: 0.584 ms
+ Execution Time: 0.434 ms
+(22 rows)
+

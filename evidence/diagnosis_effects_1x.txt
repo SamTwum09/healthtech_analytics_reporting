@@ -1,0 +1,64 @@
+﻿== d09-Q1 Distinct patients over the two years: patient IDs vs suspected people
+ distinct_patient_ids | distinct_people_if_duplicates_merged | overcount 
+----------------------+--------------------------------------+-----------
+                40598 |                                40135 |       463
+
+== d09-Q1b Encounters per specialty: encounter copy vs provider specialty (largest differences)
+       specialty_name       | using_encounter_copy | using_provider_specialty | difference 
+----------------------------+----------------------+--------------------------+------------
+ Obstetrics and Gynaecology |                 9762 |                     9702 |         60
+ General Surgery            |                 7512 |                     7456 |         56
+ Neurology                  |                 9143 |                     9087 |         56
+ Orthopaedics               |                10655 |                    10622 |         33
+ Cardiology                 |                 9093 |                     9073 |         20
+ Emergency Medicine         |                12067 |                    12049 |         18
+ Psychiatry                 |                11239 |                    11223 |         16
+ General Medicine           |                16293 |                    16308 |        -15
+ Paediatrics                |                13275 |                    13285 |        -10
+ Nephrology                 |                12116 |                    12109 |          7
+ Pulmonology                |                11997 |                    12002 |         -5
+ Oncology                   |                15536 |                    15532 |          4
+
+== d09-Q2 Diagnosis-procedure pairs: codes as typed vs codes with the dot restored
+ pairs_as_typed | pairs_normalised | top_pair_count_as_typed | top_pair_count_normalised 
+----------------+------------------+-------------------------+---------------------------
+            555 |              300 |                    1568 |                      1619
+
+== d09-Q2b Top 10 pairs after normalising, with the count an as-typed report would show
+ diagnosis | procedure | encounters_normalised | encounters_dotted_only | missed_by_as_typed 
+-----------+-----------+-----------------------+------------------------+--------------------
+ C50911    | 96413     |                  1619 |                   1568 |                 51
+ N390      | 99213     |                   897 |                    840 |                 57
+ I10       | 99213     |                   863 |                      0 |                863
+ I509      | 27130     |                   843 |                    786 |                 57
+ J449      | 99213     |                   840 |                    766 |                 74
+ B509      | 59400     |                   839 |                    777 |                 62
+ E785      | 99213     |                   839 |                    781 |                 58
+ O80       | 90837     |                   838 |                      0 |                838
+ I10       | 90471     |                   835 |                      0 |                835
+ Z3800     | 36415     |                   831 |                    780 |                 51
+
+== d09-Q3 Readmission rate: the brief definition, then one hole closed at a time (network-wide)
+                                     step                                     | index_discharges | readmissions | rate_pct 
+------------------------------------------------------------------------------+------------------+--------------+----------
+ 1 brief as written: any discharge, any next encounter                        |           138123 |        34589 |    25.04
+ 2 index = inpatient stays only                                               |            29020 |         9115 |    31.41
+ 3 + next encounter must be inpatient or emergency                            |            29020 |         4091 |    14.10
+ 4 + exclude index stays that ended in death or transfer                      |            26733 |         3812 |    14.26
+ 5 + next must start after the discharge day (not a same-day transfer)        |            26733 |         3506 |    13.11
+ 6 + readmission must be an inpatient stay (emergency visits no longer count) |            26733 |         2169 |     8.11
+ 7 + exclude index stays discharged as planned_readmission                    |            25006 |         1461 |     5.84
+ 8 + drop discharges in the last 30 days of data (not yet observable)         |            23984 |         1431 |     5.97
+
+== d09-Q3b Note: which encounter carries planned_readmission? (the index, or the return visit?)
+ visit_type | encounters_marked_planned_readmission 
+------------+---------------------------------------
+ emergency  |                                   836
+ inpatient  |                                  1754
+ outpatient |                                  2371
+
+== d09-Q4 Revenue (sum of charges): naive total vs the problems inside it
+  all_bills   | naive_q4_total_inner_join | dropped_orphan_bills | counted_twice_duplicates | negative_charges | written_off_charges 
+--------------+---------------------------+----------------------+--------------------------+------------------+---------------------
+ 265274207.01 |              264638029.45 |            636177.56 |                872820.60 |       -297981.30 |         53321176.76
+

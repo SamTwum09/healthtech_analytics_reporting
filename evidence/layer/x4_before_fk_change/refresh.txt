@@ -1,0 +1,102 @@
+﻿SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 7 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+-- 1/4 staging the clinical data
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 162080
+SELECT 554752
+SELECT 1022448
+SELECT 505508
+SELECT 546448
+COMMIT
+ANALYZE
+   staged 8 tables
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+   reference dimensions up to date
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 0
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+SELECT 162080
+SELECT 160384
+SELECT 1048
+INSERT 0 160384
+INSERT 0 1
+INSERT 0 162080
+   people built
+SELECT 458
+SELECT 544764
+CREATE INDEX
+ANALYZE
+SELECT 554752
+ALTER TABLE
+UPDATE 554752
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 5792
+SELECT 138356
+INSERT 0 554752
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 1014048
+INSERT 0 505508
+SELECT 546448
+INSERT 0 544768
+   link tables and bill lines built
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+ANALYZE
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+-- 4/4 swapping in
+CALL
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      7 | succeeded | 00:03:11.416659
+(1 row)
+
+== Refresh run 7 succeeded

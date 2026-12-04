@@ -1,0 +1,21 @@
+﻿== M1. What was merged
+ merged_people | patient_ids_in_them 
+---------------+---------------------
+           424 |                 848
+
+== M2. Merged people whose records disagree on sex (M vs F)
+ merged_people | sex_conflicts 
+---------------+---------------
+           424 |             0
+
+== M3. Merged people whose two IDs had overlapping inpatient stays, against the same rate inside one ID
+         where_found         | people_with_overlap | people_with_stays 
+-----------------------------+---------------------+-------------------
+ merged, across the two IDs  |                   4 |               263
+ single ID (background rate) |                 154 |             15080
+
+== M4. How rare is the match? Pairs of DIFFERENT names sharing birth date, city, region and registration date
+ different_name_pairs_sharing_all_other_details 
+------------------------------------------------
+                                              0
+

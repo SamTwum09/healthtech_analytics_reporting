@@ -1,0 +1,12 @@
+﻿ agg_diagnosis_procedure_pair |    300 | f993b27d21397079d8f5a49e365a93d5
+ agg_readmission_month        |    289 | 1e8fd0290931a654640d36935df5a816
+ agg_revenue_month            |    312 | 7b7989e613865837b5b9e9ca5654a1b0
+ agg_specialty_month          |    864 | e6fce3240c3f4fa8545946fecd641f0c
+ bridge_encounter_diagnosis   | 253512 | 845f66b34f85336c985518f1a508e340
+ bridge_encounter_procedure   | 126377 | d841f80628a6852d2a383f8d0d844324
+ dim_person                   |  40097 | 977c00c30fb661a35a1bec86ddf71224
+ dim_provider                 |    319 | 1ffba0c0818cd279a0c2d7b4309ced2d
+ fact_billing                 | 136192 | 636d4987bd6e61c5e95af743b5c7bf35
+ fact_encounter               | 138688 | 5c07ab30b7e6d5fbda0fcdcf56f271f4
+ map_patient_person           |  40520 | 4a15792ac3e3e7f0b6195e81a3ccacac
+

@@ -1,0 +1,12 @@
+﻿run 1
+Time: 17.223 ms
+run 2
+Time: 1.115 ms
+run 3
+Time: 0.941 ms
+run 4
+Time: 0.976 ms
+run 5
+Time: 1.018 ms
+run 6
+Time: 0.929 ms

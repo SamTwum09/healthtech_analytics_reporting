@@ -1,0 +1,38 @@
+﻿SET
+== Row counts
+     t      |  count  
+------------+---------
+ providers  |     318
+ patients   |  486240
+ billing    | 1639344
+ encounters | 1664256
+ procedures | 1516524
+ diagnoses  | 3067344
+
+== Encounters: share of empty values and unmatched references (%)
+ pct_no_department | pct_no_discharge | pct_patient_not_found | pct_provider_not_found 
+-------------------+------------------+-----------------------+------------------------
+           41.4124 |           0.4074 |                0.0685 |                 0.1731
+
+== Child tables: share whose encounter is not found (%)
+     t      | pct_encounter_not_found 
+------------+-------------------------
+ diagnoses  |                  0.0000
+ procedures |                  0.0000
+ billing    |                  0.2277
+
+== Text values: distinct spellings (must not change with scale)
+ visit_type_values | icd10_values | sex_values 
+-------------------+--------------+------------
+                 3 |           37 |          9
+
+== Patients sharing first name + last name + birth date (% of patients)
+ pct_in_shared_groups 
+----------------------
+               2.4397
+
+== Money per billing row (must not change with scale)
+ avg_charge | avg_paid  
+------------+-----------
+  1941.8075 | 1344.0469
+

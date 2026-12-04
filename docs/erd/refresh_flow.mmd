@@ -1,0 +1,20 @@
+flowchart TD
+    T["02:00 every night<br/>Task Scheduler: run_refresh.ps1<br/>or cron: run_refresh.sh<br/>(or anyone, by hand, any time)"] --> L{"Is another update<br/>already running?<br/>(lock)"}
+    L -- yes --> SK["Stop and record 'skipped'<br/>in the run log"]
+    L -- no --> S1
+    subgraph CLIN["Clinical database (read only, never changed)"]
+        C[("8 clinical tables")]
+    end
+    C -. "read-only login<br/>one quick read" .-> S1["1 · Copy<br/>the 8 tables into working copies<br/>(one consistent moment)"]
+    S1 --> B
+    subgraph TX["One all-or-nothing step: readers keep seeing last night's figures throughout"]
+        B["2 · Build new tables alongside the live ones<br/>lookup lists · provider history (only adds/closes versions)<br/>people · visits with every data-quality flag<br/>diagnosis and procedure links · bill lines<br/>the 4 answer summaries"] --> K{"3 · Seven checks<br/>every visit, patient and cent<br/>accounted for?"}
+        K -- "all pass" --> SW["4 · Swap the new tables in<br/>(milliseconds)"]
+        K -- "any fails" --> RB["Undo everything<br/>live tables untouched"]
+    end
+    SW --> OK["Run log: 'succeeded'<br/>+ time of every step"]
+    RB --> F["Run log: 'failed', recorded at once<br/>by the nightly job (06_mark_failed.sql);<br/>copied patient names deleted; error code"]
+    OK --> TC["5 · Morning trust-check page<br/>OK / USE WITH CARE"]
+    F --> TC
+    SK --> TC
+    OK --> R["Four leadership reports<br/>answer in milliseconds"]

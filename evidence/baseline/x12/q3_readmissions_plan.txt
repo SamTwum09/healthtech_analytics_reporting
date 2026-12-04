@@ -1,0 +1,60 @@
+                                                                                   QUERY PLAN                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=17616055.12..17616055.15 rows=12 width=62) (actual time=6895.554..6895.562 rows=12 loops=1)
+   Sort Key: (round(((100.0 * (count(i_1.encounter_id))::numeric) / (count(*))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=811 read=35709, temp read=29344 written=29374
+   CTE index_discharges
+     ->  Seq Scan on encounters e  (cost=0.00..34898.56 rows=1657211 width=16) (actual time=421.300..715.104 rows=1657476 loops=1)
+           Filter: (discharge_date IS NOT NULL)
+           Rows Removed by Filter: 6780
+           Buffers: shared hit=417 read=17839
+   ->  HashAggregate  (cost=17581156.08..17581156.35 rows=12 width=62) (actual time=6895.497..6895.513 rows=12 loops=1)
+         Group Key: s.specialty_name
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=808 read=35709, temp read=29344 written=29374
+         ->  Merge Right Join  (cost=411927.63..11859614.38 rows=762872226 width=18) (actual time=5758.244..6569.322 rows=1657476 loops=1)
+               Merge Cond: (i_1.encounter_id = i.encounter_id)
+               Buffers: shared hit=808 read=35709, temp read=29344 written=29374
+               ->  Sort  (cost=135170.18..135400.35 rows=92067 width=4) (actual time=4451.974..4499.924 rows=415068 loops=1)
+                     Sort Key: i_1.encounter_id
+                     Sort Method: external merge  Disk: 4888kB
+                     Buffers: shared hit=807 read=35709, temp read=12783 written=18045
+                     ->  Hash Semi Join  (cost=63828.76..127579.07 rows=92067 width=4) (actual time=1228.434..4257.393 rows=415068 loops=1)
+                           Hash Cond: (i_1.patient_id = n.patient_id)
+                           Join Filter: ((n.encounter_id <> i_1.encounter_id) AND (n.admission_date >= i_1.discharge_date) AND (n.admission_date <= (i_1.discharge_date + 30)))
+                           Rows Removed by Join Filter: 10240428
+                           Buffers: shared hit=803 read=35709, temp read=12172 written=17432
+                           ->  CTE Scan on index_discharges i_1  (cost=0.00..33144.22 rows=1657211 width=12) (actual time=421.310..1348.927 rows=1657476 loops=1)
+                                 Buffers: shared hit=417 read=17839, temp written=5260
+                           ->  Hash  (cost=34898.56..34898.56 rows=1664256 width=12) (actual time=806.040..806.041 rows=1664256 loops=1)
+                                 Buckets: 262144  Batches: 16  Memory Usage: 6546kB
+                                 Buffers: shared hit=386 read=17870, temp written=6083
+                                 ->  Seq Scan on encounters n  (cost=0.00..34898.56 rows=1664256 width=12) (actual time=0.022..326.718 rows=1664256 loops=1)
+                                       Buffers: shared hit=386 read=17870
+               ->  Materialize  (cost=276757.45..285043.50 rows=1657211 width=18) (actual time=1306.202..1714.419 rows=1657476 loops=1)
+                     Buffers: shared hit=1, temp read=16561 written=11329
+                     ->  Sort  (cost=276757.45..280900.47 rows=1657211 width=18) (actual time=1306.195..1489.430 rows=1657476 loops=1)
+                           Sort Key: i.encounter_id
+                           Sort Method: external merge  Disk: 45232kB
+                           Buffers: shared hit=1, temp read=16561 written=11329
+                           ->  Hash Left Join  (cost=1.27..37587.85 rows=1657211 width=18) (actual time=0.082..521.524 rows=1657476 loops=1)
+                                 Hash Cond: (i.specialty_id = s.specialty_id)
+                                 Buffers: shared hit=1, temp read=5261 written=1
+                                 ->  CTE Scan on index_discharges i  (cost=0.00..33144.22 rows=1657211 width=8) (actual time=0.033..210.777 rows=1657476 loops=1)
+                                       Buffers: temp read=5261 written=1
+                                 ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.033..0.034 rows=12 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.023..0.025 rows=12 loops=1)
+                                             Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=253
+ Planning Time: 0.811 ms
+ JIT:
+   Functions: 37
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.611 ms, Inlining 108.948 ms, Optimization 190.326 ms, Emission 122.150 ms, Total 423.035 ms
+ Execution Time: 6939.613 ms
+(56 rows)
+

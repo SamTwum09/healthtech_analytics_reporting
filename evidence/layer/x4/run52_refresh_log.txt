@@ -1,0 +1,27 @@
+﻿Refresh started 2026-12-03 20:25:55 on reporting
+SET
+SET
+SET
+UPDATE 1
+INSERT 0 1
+== Refresh run 52 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 50
+psql:sql/03_reporting/refresh/05_source_contract.sql:89: ERROR:  SOURCE CONTRACT BROKEN, refresh stopped before reading any data: billing.billed_at (missing); billing.billing_id (missing); billing.charge_amount (missing); billing.encounter_id (missing); billing.paid_amount (missing); billing.payer_type (missing); billing.payment_status (missing); departments.department_id (missing); departments.department_name (missing); departments.hospital_id (missing); departments.hospital_name (missing); diagnoses.diagnosed_at (missing); diagnoses.diagnosis_id (missing); diagnoses.encounter_id (missing); diagnoses.icd10_code (missing); diagnoses.icd10_description (missing); diagnoses.is_primary (missing); encounters.admission_date (missing); encounters.admission_source (missing); encounters.department_id (missing); encounters.discharge_date (missing); encounters.discharge_disposition (missing); encounters.encounter_id (missing); encounters.patient_id (missing); encounters.provider_id (missing); encounters.specialty_id (missing); encounters.visit_type (missing); patients.city (missing); patients.date_of_birth (missing); patients.first_name (missing); patients.last_name (missing); patients.patient_id (missing); patients.region (missing); patients.registered_at (missing); patients.sex (missing); procedures.cpt_code (missing); procedures.cpt_description (missing); procedures.encounter_id (missing); procedures.performed_at (missing); procedures.procedure_id (missing); procedures.provider_id (missing); providers.active (missing); providers.department_id (missing); providers.full_name (missing); providers.hired_at (missing); providers.npi (missing); providers.provider_id (missing); providers.specialty_id (missing); specialties.specialty_id (missing); specialties.specialty_name (missing)
+CONTEXT:  PL/pgSQL function inline_code_block line 9 at RAISE
+Refresh ended 2026-12-03 20:25:58, exit code 3
+UPDATE 1
+TRUNCATE TABLE
+== Failed run recorded in etl.refresh_log; copied patient names removed.
+TRUST CHECK: USE WITH CARE - open reports\trust_check.html before quoting these figures.
+  - Last refresh run: run 52: failed, started 2026-12-03 20:25 (was -)

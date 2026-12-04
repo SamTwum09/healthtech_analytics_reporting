@@ -1,0 +1,141 @@
+﻿== R1. Last refresh (expect status succeeded)
+ run_id |  status   |          started_at           |    duration     |                              message                               
+--------+-----------+-------------------------------+-----------------+--------------------------------------------------------------------
+     53 | succeeded | 2026-12-03 20:26:16.909992+00 | 00:01:24.510388 | 
+     52 | failed    | 2026-12-03 20:25:58.302917+00 | 00:00:01.365207 | stopped by an error (psql exit code 3); see the log in logs/
+     51 | failed    | 2026-12-03 20:25:32.607892+00 |                 | interrupted: the run ended before finishing (found by a later run)
+
+== R2. Rows: source vs layer (expect visits and patients equal; bills = loaded + dropped duplicate copies)
+                        item                        | source  |  layer  | dropped_duplicates 
+----------------------------------------------------+---------+---------+--------------------
+ visits                                             |  554752 |  554752 |                  0
+ bill lines                                         |  546448 |  544768 |               1680
+ patient IDs                                        |  162080 |  162080 |                  0
+ diagnosis rows -> distinct cleaned codes per visit | 1022448 | 1014048 |                   
+ procedure rows -> distinct codes per visit         |  505508 |  505508 |                   
+
+== R3. Money: source vs layer (expect layer billed = source total - duplicate copies, to the cent)
+ source_all_charges | duplicate_copies_money | layer_billed  | difference_should_be_0 
+--------------------+------------------------+---------------+------------------------
+      1061096828.04 |             3491282.40 | 1057605545.64 |                   0.00
+
+== R4. Findings as flags (expect: F-05 312 / 180, F-06 2806, F-07 1397, F-08 95 / 240)
+ f05_never_closed | f05_discharge_before_admission | f06_empty | f07_specialty_mismatch | f08_unknown_patient | f08_unknown_provider 
+------------------+--------------------------------+-----------+------------------------+---------------------+----------------------
+             1248 |                            720 |     11224 |                   5588 |                 380 |                  960
+
+== R5. Bills as flags (expect 420 duplicate groups, GH 872,820.60; 310 orphan lines + 1 dropped orphan copy = 311)
+ f03_duplicate_groups | f03_duplicate_money | f03_orphan_lines_kept | f03_orphan_money_kept | f03_negative_lines_kept | f03_overpaid_lines_kept 
+----------------------+---------------------+-----------------------+-----------------------+-------------------------+-------------------------
+                 1680 |          3491282.40 |                  1240 |            2533887.16 |                     560 |                    2300
+
+== R6. People (F-02): expect 424 people formed from 848 IDs; 40,096 people from 40,520 IDs
+     match_rule      | patient_ids | people | namesake_ids_not_merged 
+---------------------+-------------+--------+-------------------------
+ merged_corroborated |        3392 |   1696 |                      24
+ single              |      158688 | 158688 |                    1024
+
+== R7. Provider department on visits (ADR-004; expect recorded 81,254 / inferred 52,035 / unknown 5,399)
+ department_basis | visits | pct  
+------------------+--------+------
+ inferred         | 208140 | 37.5
+ recorded         | 325016 | 58.6
+ unknown          |  21596 |  3.9
+
+== R8. Readmission (Q3): literal rate must equal the baseline query (25.04 %); default explained step by step
+ literal_index | literal_readmitted | literal_rate_pct | default_index | default_readmitted | default_rate_pct 
+---------------+--------------------+------------------+---------------+--------------------+------------------
+        552492 |             138356 |            25.04 |         95724 |               5792 |             6.05
+
+ diagnosis_index_stays | diagnosis_readmitted | minus_impossible_stays | minus_unknown_patients | readmitted_matching_patient_id | readmitted_matching_person 
+-----------------------+----------------------+------------------------+------------------------+--------------------------------+----------------------------
+                 95936 |                 5724 |                    136 |                     76 |                           5716 |                       5792
+
+== R9. Diagnosis-procedure pairs (Q2; expect 300 pairs, top pair 1,619 visits, 20 diagnosis codes)
+ pairs | top_pair_visits | diagnosis_codes | procedure_codes 
+-------+-----------------+-----------------+-----------------
+   300 |            6476 |              20 |              15
+
+== R9b. Lift (F-12): how far each pair is from chance (1.0 = no link). z: read at 1x only (clones inflate it)
+ one_base | base_visits | lowest_lift | median_lift | highest_lift | pairs_within_10pct_of_chance | pairs_above | pairs_beyond_chance_z38 
+----------+-------------+-------------+-------------+--------------+------------------------------+-------------+-------------------------
+ t        |      338144 |       0.862 |       1.005 |        1.729 |                          288 |           2 |                      37
+
+ icd10_code | cpt_code | encounters | expected_visits | lift  | z_score 
+------------+----------+------------+-----------------+-------+---------
+ C50.911    | 96413    |       6476 |          3744.8 | 1.729 |    44.6
+ N39.0      | 99213    |       3588 |          3165.5 | 1.133 |     7.5
+ Z38.00     | 85025    |       3308 |          3054.2 | 1.083 |     4.6
+ K35.80     | 71046    |       3308 |          3055.0 | 1.083 |     4.6
+ O80        | 90837    |       3352 |          3105.4 | 1.079 |     4.4
+ I10        | 99213    |       3452 |          3205.7 | 1.077 |     4.3
+ Z38.00     | 36415    |       3324 |          3083.3 | 1.078 |     4.3
+ I50.9      | 27130    |       3372 |          3140.7 | 1.074 |     4.1
+ B50.9      | 59400    |       3356 |          3130.3 | 1.072 |     4.0
+ J45.909    | 31500    |       3232 |          3019.6 | 1.070 |     3.9
+ N18.3      | 36415    |       2944 |          3156.5 | 0.933 |    -3.8
+ C50.911    | 93000    |       3132 |          3360.3 | 0.932 |    -3.9
+ I63.9      | 96413    |       3196 |          3425.0 | 0.933 |    -3.9
+ S72.001A   | 50590    |       2872 |          3099.8 | 0.927 |    -4.1
+ E11.9      | 96413    |       3196 |          3436.8 | 0.930 |    -4.1
+ C50.911    | 99213    |       3192 |          3454.1 | 0.924 |    -4.5
+ C50.911    | 36415    |       3152 |          3433.0 | 0.918 |    -4.8
+ O80        | 96413    |       3056 |          3356.9 | 0.910 |    -5.2
+ C50.911    | 71046    |       3084 |          3388.7 | 0.910 |    -5.2
+ D57.1      | 96413    |       3048 |          3350.4 | 0.910 |    -5.2
+ R07.9      | 96413    |       3132 |          3441.6 | 0.910 |    -5.3
+ C50.911    | 31500    |       3044 |          3366.0 | 0.904 |    -5.5
+ F32.9      | 96413    |       3076 |          3397.9 | 0.905 |    -5.5
+ C50.911    | 99285    |       3060 |          3388.3 | 0.903 |    -5.6
+ N18.3      | 96413    |       3116 |          3443.3 | 0.905 |    -5.6
+ C50.911    | 27130    |       3072 |          3404.1 | 0.902 |    -5.7
+ C50.911    | 90471    |       3048 |          3387.5 | 0.900 |    -5.8
+ Z38.00     | 96413    |       3020 |          3363.5 | 0.898 |    -5.9
+ I10        | 96413    |       3108 |          3475.6 | 0.894 |    -6.2
+ J44.9      | 96413    |       3056 |          3424.5 | 0.892 |    -6.3
+ C50.911    | 44970    |       2956 |          3361.5 | 0.879 |    -7.0
+ J18.9      | 96413    |       3028 |          3438.1 | 0.881 |    -7.0
+ C50.911    | 80053    |       2944 |          3348.1 | 0.879 |    -7.0
+ I50.9      | 96413    |       3040 |          3455.1 | 0.880 |    -7.1
+ N39.0      | 96413    |       2976 |          3432.0 | 0.867 |    -7.8
+ C50.911    | 85025    |       2940 |          3400.5 | 0.865 |    -7.9
+ C50.911    | 50590    |       2924 |          3392.8 | 0.862 |    -8.0
+
+== R10. Q1 totals: visits per specialty in the layer vs the source (expect identical)
+       specialty_name       | source_visits | layer_visits 
+----------------------------+---------------+--------------
+ Cardiology                 |         36372 |        36372
+ Emergency Medicine         |         48268 |        48268
+ General Medicine           |         65172 |        65172
+ General Surgery            |         30048 |        30048
+ Nephrology                 |         48464 |        48464
+ Neurology                  |         36572 |        36572
+ Obstetrics and Gynaecology |         39048 |        39048
+ Oncology                   |         62144 |        62144
+ Orthopaedics               |         42620 |        42620
+ Paediatrics                |         53100 |        53100
+ Psychiatry                 |         44956 |        44956
+ Pulmonology                |         47988 |        47988
+
+== R11. No double counting through the link tables (ADR-002): revenue joined once per visit = fact revenue
+ revenue_from_fact | revenue_via_bridge_once_per_visit | revenue_if_summed_through_bridge_wrong 
+-------------------+-----------------------------------+----------------------------------------
+     1055071658.48 |                     1055071658.48 |                          1976616305.12
+
+== VERDICT. Checks that must hold at any scale (stops with an error if one fails)
+SELECT 10
+                        check_name                         | result 
+-----------------------------------------------------------+--------
+ V01 last refresh succeeded                                | PASS
+ V02 every visit loaded                                    | PASS
+ V03 every patient ID mapped to a person                   | PASS
+ V04 every bill line = kept line or dropped duplicate copy | PASS
+ V05 money: source = layer + duplicate copies, to the cent | PASS
+ V06 Q1 visits per specialty identical to source           | PASS
+ V07 Q3 summary adds back to the visit flags               | PASS
+ V08 Q4 summary adds back to the bill lines                | PASS
+ V09 no double counting through the link tables            | PASS
+ V10 every pair has a lift, on one shared base             | PASS
+
+DO
+psql:sql/03_reporting/05_reconcile.sql:179: NOTICE:  RECONCILIATION PASSED: all 10 checks (V01-V10)

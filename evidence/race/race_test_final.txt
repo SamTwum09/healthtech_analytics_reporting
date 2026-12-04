@@ -1,0 +1,442 @@
+﻿Race test, 2026-12-04 05:06
+
+######## 1. Create empty throwaway clinical_test
+DROP DATABASE
+DROP DATABASE
+psql:tests/sql/h0_create_test_dbs.sql:4: NOTICE:  database "reporting_test" does not exist, skipping
+psql:tests/sql/h0_create_test_dbs.sql:5: NOTICE:  database "clinical_test" does not exist, skipping
+CREATE DATABASE
+== Empty clinical_test created. Next: schema.sql + load.sql into it (supplied scripts, unchanged).
+
+######## 2. Supplied schema.sql into clinical_test
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+######## 3. Supplied load.sql into clinical_test
+Timing is on.
+SET
+Time: 0.257 ms
+COPY 12
+Time: 3.056 ms
+COPY 33
+Time: 2.783 ms
+COPY 318
+Time: 3.647 ms
+COPY 40520
+Time: 140.981 ms
+COPY 138688
+Time: 963.597 ms
+COPY 255612
+Time: 2176.755 ms (00:02.177)
+COPY 126377
+Time: 724.802 ms
+COPY 136612
+Time: 664.570 ms
+ANALYZE
+Time: 733.739 ms
+ table_name  | count  
+-------------+--------
+ billing     | 136612
+ departments |     33
+ diagnoses   | 255612
+ encounters  | 138688
+ patients    |  40520
+ procedures  | 126377
+ providers   |    318
+ specialties |     12
+(8 rows)
+
+Time: 54.081 ms
+
+######## 4. Setup reporting_test linked to clinical_test
+== Clinical database: clinical_test  port: 5432
+== 1. Read-only login reporting_reader (created once, password refreshed every run)
+ALTER ROLE
+== 2. Permissions on the clinical side: connect + read only
+GRANT
+GRANT
+GRANT
+== 3. Reporting database (created once): reporting_test
+CREATE DATABASE
+REVOKE
+You are now connected to database "reporting_test" as user "healthtech".
+== 4. Link to the clinical database through postgres_fdw, as reporting_reader
+CREATE EXTENSION
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  server "clinical_src" does not exist, skipping
+DROP SERVER
+CREATE SERVER
+CREATE USER MAPPING
+== 5. Schema src: the clinical tables, visible here as read-only foreign tables
+psql:sql/03_reporting/01_setup.sql:71: NOTICE:  schema "src" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE FOREIGN TABLE
+COMMENT
+== 6. Schemas for the reporting layer itself
+CREATE SCHEMA
+CREATE SCHEMA
+== 7. Pipeline login reporting_etl: owns the reporting tables and runs the nightly refresh
+ALTER ROLE
+GRANT
+ALTER SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+GRANT
+CREATE USER MAPPING
+DO
+== 8. Read-only login for analysts: reporting_analyst (created once, password refreshed every run)
+ALTER ROLE
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+== Setup finished. Run sql/03_reporting/01_setup_check.sql next.
+
+######## 5. Persistent tables in reporting_test
+CREATE EXTENSION
+CREATE TABLE
+COMMENT
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+INSERT 0 13149
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE INDEX
+COMMENT
+INSERT 0 1
+== Persistent tables ready.
+
+######## 6. Rebuilt tables in reporting_test
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '' )
+
+######## 7. Refresh once (normal)
+SET
+SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 1 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+DROP TABLE
+CREATE TABLE
+INSERT 0 50
+SELECT 0
+DO
+DROP TABLE
+      [source contract: 0.1 s]
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 40520
+SELECT 138688
+SELECT 255612
+SELECT 126377
+SELECT 136612
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 3.6 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 12
+INSERT 0 33
+INSERT 0 20
+INSERT 0 15
+ANALYZE
+   reference dimensions up to date
+      [reference dims: 1.0 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 318
+   provider history: initial load = t , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 40520
+SELECT 40096
+SELECT 79
+INSERT 0 40096
+INSERT 0 1
+INSERT 0 40520
+   people built
+      [people: 0.8 s]
+SELECT 458
+SELECT 136191
+CREATE INDEX
+ANALYZE
+SELECT 138688
+      [visits: keys and flags: 1.8 s]
+ALTER TABLE
+UPDATE 138688
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 1448
+      [readmission: default: 1.1 s]
+SELECT 34589
+      [readmission: literal: 0.3 s]
+INSERT 0 138688
+      [visits: insert: 1.8 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 253512
+INSERT 0 126377
+SELECT 136612
+INSERT 0 136192
+   link tables and bill lines built
+      [link tables + bills: 3.9 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 1.7 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 0.6 s]
+ANALYZE
+      [analyze: 0.6 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 0.2 s]
+INSERT 0 26
+   trust-check measurements saved: 26
+      [trust-check measurements: 0.6 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.0 s]
+TRUNCATE TABLE
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+      1 | succeeded | 00:00:18.110453
+(1 row)
+
+== Refresh run 1 succeeded
+
+######## 8. TWO REFRESHES AT ONCE, WITHOUT THE LOCK
+== FIRST REFRESH:
+Process 7140 waits for ShareLock on transaction 9677; blocked by process 7128.
+HINT:  See server log for query details.
+== SECOND REFRESH, started 2 s later:
+
+== Refresh run 3 succeeded
+
+######## 9. Check data and log after the unguarded race
+== R1. Data: does the layer still match the clinical copy? (visits equal; money and rate unchanged)
+ source_visits | layer_visits | layer_billed | readmission_pct | provider_versions 
+---------------+--------------+--------------+-----------------+-------------------
+        138688 |       138688 | 264401386.41 |            6.05 |               319
+
+    r1_result    
+-----------------
+ R1 RESULT: PASS
+
+== R2. The run log: one row per run, as written
+ run_id |  status   | duration |                              message                               
+--------+-----------+----------+--------------------------------------------------------------------
+      1 | succeeded | 00:18    | 
+      2 | failed    |          | interrupted: the run ended before finishing (found by a later run)
+      3 | succeeded | 00:25    | 
+
+== R3. Runs whose log contradicts itself (status succeeded, message says interrupted)
+ contradictory_log_rows 
+------------------------
+                      0
+
+== R4. When each run copied the data and swapped it in (did the second wait for the first?)
+ run_id | step  | finished 
+--------+-------+----------
+      1 | stage | 05:06:43
+      1 | swap  | 05:06:57
+      2 | stage | 05:07:08
+      3 | stage | 05:07:09
+      3 | swap  | 05:07:25
+
+
+######## 10. TWO REFRESHES AT ONCE, WITH THE LOCK
+== FIRST REFRESH:
+
+== Refresh run 4 succeeded
+== SECOND REFRESH, started 2 s later:
+== SKIPPED: another refresh is already running. Recorded in etl.refresh_log.
+   pass: with the lock: one run succeeds, the other is skipped
+
+######## 11. Check data and log after the guarded race
+== R1. Data: does the layer still match the clinical copy? (visits equal; money and rate unchanged)
+ source_visits | layer_visits | layer_billed | readmission_pct | provider_versions 
+---------------+--------------+--------------+-----------------+-------------------
+        138688 |       138688 | 264401386.41 |            6.05 |               319
+
+    r1_result    
+-----------------
+ R1 RESULT: PASS
+
+== R2. The run log: one row per run, as written
+ run_id |  status   | duration |                              message                               
+--------+-----------+----------+--------------------------------------------------------------------
+      1 | succeeded | 00:18    | 
+      2 | failed    |          | interrupted: the run ended before finishing (found by a later run)
+      3 | succeeded | 00:25    | 
+      4 | succeeded | 00:18    | 
+      5 | skipped   | 00:00    | another refresh was already running
+
+== R3. Runs whose log contradicts itself (status succeeded, message says interrupted)
+ contradictory_log_rows 
+------------------------
+                      0
+
+== R4. When each run copied the data and swapped it in (did the second wait for the first?)
+ run_id | step  | finished 
+--------+-------+----------
+      1 | stage | 05:06:43
+      1 | swap  | 05:06:57
+      2 | stage | 05:07:08
+      3 | stage | 05:07:09
+      3 | swap  | 05:07:25
+      4 | stage | 05:07:30
+      4 | swap  | 05:07:45
+
+   pass: after the guarded race the data matches the source
+
+######## 12. Delete both test databases
+DROP DATABASE
+DROP DATABASE
+== Test databases removed.
+
+######## 13. Fingerprint the REAL clinical database
+== 1. Server version
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+== 2. Objects in the clinical schema, by kind (r=table, i=index, v=view, m=materialised view, S=sequence)
+ relkind | objects 
+---------+---------
+ i       |       8
+ r       |       8
+
+== 3. Structure: one hash over every column name, type and nullability
+ columns |          structure_hash          
+---------+----------------------------------
+      50 | 670ab39aa266309171bc7c459b9a8233
+
+== 4. Constraints and indexes: one hash over their definitions
+ constraints | indexes | triggers |            index_hash            
+-------------+---------+----------+----------------------------------
+           8 |       8 |        0 | b154e09d932e9ed4a9c780d7bca64c95
+
+== 5. Contents: row count and an order-independent hash of every row, per table
+ table_name  | row_count |      content_hash       
+-------------+-----------+-------------------------
+ billing     |    136612 | -2005009342718682881069
+ departments |        33 |     4465366277339398569
+ diagnoses   |    255612 |  2285089883748799953890
+ encounters  |    138688 |   159711309545178663725
+ patients    |     40520 |   327032238305578149009
+ procedures  |    126377 |  1614142142609535411311
+ providers   |       318 |   -57615688113223213099
+ specialties |        12 |    -1629912163208918737
+
+   pass: real clinical fingerprint unchanged
+RESULT: PASS

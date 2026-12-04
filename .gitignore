@@ -1,0 +1,9 @@
+.env
+scaled/
+__pycache__/
+logs/
+reports/
+data/
+
+# Claude Code's local settings (personal, not part of the project)
+.claude/

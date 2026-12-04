@@ -1,0 +1,58 @@
+﻿== Clinical database: healthtech  port: 5432
+== 1. Read-only login reporting_reader (created once, password refreshed every run)
+ALTER ROLE
+== 2. Permissions on the clinical side: connect + read only
+GRANT
+GRANT
+GRANT
+== 3. Reporting database (created once): reporting
+REVOKE
+You are now connected to database "reporting" as user "healthtech".
+== 4. Link to the clinical database through postgres_fdw, as reporting_reader
+CREATE EXTENSION
+psql:sql/03_reporting/01_setup.sql:63: NOTICE:  extension "postgres_fdw" already exists, skipping
+psql:sql/03_reporting/01_setup.sql:64: NOTICE:  drop cascades to 11 other objects
+DETAIL:  drop cascades to user mapping for healthtech on server clinical_src
+drop cascades to foreign table src.billing
+drop cascades to foreign table src.departments
+drop cascades to foreign table src.diagnoses
+drop cascades to foreign table src.encounters
+drop cascades to foreign table src.patients
+drop cascades to foreign table src.procedures
+drop cascades to foreign table src.providers
+drop cascades to foreign table src.specialties
+drop cascades to foreign table src.clinical_columns
+drop cascades to user mapping for reporting_etl on server clinical_src
+DROP SERVER
+CREATE SERVER
+CREATE USER MAPPING
+== 5. Schema src: the clinical tables, visible here as read-only foreign tables
+DROP SCHEMA
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE FOREIGN TABLE
+COMMENT
+== 6. Schemas for the reporting layer itself
+CREATE SCHEMA
+CREATE SCHEMA
+== 7. Pipeline login reporting_etl: owns the reporting tables and runs the nightly refresh
+psql:sql/03_reporting/01_setup.sql:82: NOTICE:  schema "dw" already exists, skipping
+psql:sql/03_reporting/01_setup.sql:83: NOTICE:  schema "etl" already exists, skipping
+ALTER ROLE
+GRANT
+ALTER SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+GRANT
+CREATE USER MAPPING
+DO
+== 8. Read-only login for analysts: reporting_analyst (created once, password refreshed every run)
+ALTER ROLE
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+== Setup finished. Run sql/03_reporting/01_setup_check.sql next.

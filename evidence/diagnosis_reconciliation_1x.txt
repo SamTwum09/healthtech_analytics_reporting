@@ -1,0 +1,21 @@
+﻿== d10 Reconciliation
+ step |                          stage                           |  rows  
+------+----------------------------------------------------------+--------
+    1 | Encounters in the extract                                | 138688
+    2 | ... with a patient that exists                           | 138593
+    3 | ... with a provider that exists                          | 138448
+    4 | ... with at least one bill, diagnosis or procedure       | 135882
+    5 | Encounters with a discharge date                         | 138123
+    6 | Bill lines in the extract                                | 136612
+    7 | ... whose encounter exists                               | 136301
+    8 | ... after removing exact duplicates                      | 135882
+    9 | Diagnosis rows                                           | 255612
+   10 | ... distinct code per encounter (code spellings unified) | 253512
+
+== d10b Supporting checks for statements in data_findings.md
+                            statement                             | value 
+------------------------------------------------------------------+-------
+ existing encounters with two bills that are NOT exact duplicates |     0
+ duplicate bill groups on a missing encounter                     |     1
+ encounters with diagnoses but no primary diagnosis               |     0
+

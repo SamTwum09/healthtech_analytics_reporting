@@ -1,0 +1,43 @@
+﻿Refresh tests, 2026-12-04 05:02
+   pass: the re-run refresh succeeds
+   pass: re-run gives identical tables (snapshot_before.txt = snapshot_after.txt)
+   pass: a second refresh started during the first is skipped
+   pass: a report during the build gets an answer
+   pass: the first refresh still succeeds
+
+######## Fingerprint the REAL clinical database
+== 1. Server version
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+== 2. Objects in the clinical schema, by kind (r=table, i=index, v=view, m=materialised view, S=sequence)
+ relkind | objects 
+---------+---------
+ i       |       8
+ r       |       8
+
+== 3. Structure: one hash over every column name, type and nullability
+ columns |          structure_hash          
+---------+----------------------------------
+      50 | 670ab39aa266309171bc7c459b9a8233
+
+== 4. Constraints and indexes: one hash over their definitions
+ constraints | indexes | triggers |            index_hash            
+-------------+---------+----------+----------------------------------
+           8 |       8 |        0 | b154e09d932e9ed4a9c780d7bca64c95
+
+== 5. Contents: row count and an order-independent hash of every row, per table
+ table_name  | row_count |      content_hash       
+-------------+-----------+-------------------------
+ billing     |    136612 | -2005009342718682881069
+ departments |        33 |     4465366277339398569
+ diagnoses   |    255612 |  2285089883748799953890
+ encounters  |    138688 |   159711309545178663725
+ patients    |     40520 |   327032238305578149009
+ procedures  |    126377 |  1614142142609535411311
+ providers   |       318 |   -57615688113223213099
+ specialties |        12 |    -1629912163208918737
+
+   pass: real clinical fingerprint unchanged
+RESULT: PASS

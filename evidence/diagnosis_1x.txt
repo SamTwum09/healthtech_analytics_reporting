@@ -1,0 +1,547 @@
+﻿Pager usage is off.
+       check       | count  
+-------------------+--------
+ encounters loaded | 138688
+(1 row)
+
+== d01 Relationship checks (orphans = value present but parent missing)
+              relationship               | empty | orphans | child_rows 
+-----------------------------------------+-------+---------+------------
+ providers.specialty_id -> specialties   |     0 |       0 |        318
+ providers.department_id -> departments  |     0 |       0 |        318
+ procedures.provider_id -> providers     |     0 |       0 |     126377
+ encounters.provider_id -> providers     |     0 |     240 |     138688
+ encounters.department_id -> departments | 57434 |       0 |     138688
+ encounters.specialty_id -> specialties  |     0 |       0 |     138688
+ diagnoses.encounter_id -> encounters    |     0 |       0 |     255612
+ encounters.patient_id -> patients       |     0 |      95 |     138688
+ billing.encounter_id -> encounters      |     0 |     311 |     136612
+ procedures.encounter_id -> encounters   |     0 |       0 |     126377
+
+== d01b Orphan money: bills whose encounter does not exist
+ orphan_bills | orphan_charged | pct_of_all_charged | lowest_id | highest_id 
+--------------+----------------+--------------------+-----------+------------
+          311 |      636177.56 |              0.240 |   2000451 |    2099463
+
+== d01c Orphan encounters: what do their patient/provider IDs look like?
+        kind        | rows | lowest | highest 
+--------------------+------+--------+---------
+ provider not found |  240 |   9001 |    9995
+ patient not found  |   95 | 999000 |  999996
+
+== d02 Encounter specialty vs provider specialty
+ encounters | provider_not_found | agree  | disagree | pct_disagree 
+------------+--------------------+--------+----------+--------------
+     138688 |                240 | 137051 |     1397 |         1.01
+
+== d02b Where they disagree: encounter specialty vs provider specialty (top 15)
+        on_encounter        |    on_provider     | encounters 
+----------------------------+--------------------+------------
+ Neurology                  | Oncology           |         21
+ Obstetrics and Gynaecology | Orthopaedics       |         20
+ Oncology                   | General Medicine   |         20
+ Psychiatry                 | Oncology           |         19
+ Cardiology                 | Paediatrics        |         19
+ Psychiatry                 | General Medicine   |         19
+ Orthopaedics               | Paediatrics        |         17
+ Obstetrics and Gynaecology | Paediatrics        |         17
+ Emergency Medicine         | Paediatrics        |         17
+ Obstetrics and Gynaecology | General Medicine   |         17
+ Paediatrics                | Pulmonology        |         17
+ General Medicine           | Pulmonology        |         16
+ General Medicine           | Emergency Medicine |         16
+ Orthopaedics               | Cardiology         |         15
+ Oncology                   | Paediatrics        |         15
+
+== d02c Disagreement over time (by admission month): steady or sudden?
+   month    | encounters | disagree 
+------------+------------+----------
+ 2024-09-01 |       5515 |       69
+ 2024-10-01 |       5821 |       62
+ 2024-11-01 |       5615 |       55
+ 2024-12-01 |       5985 |       71
+ 2025-01-01 |       5924 |       64
+ 2025-02-01 |       5308 |       50
+ 2025-03-01 |       5827 |       56
+ 2025-04-01 |       5802 |       64
+ 2025-05-01 |       5836 |       69
+ 2025-06-01 |       5709 |       57
+ 2025-07-01 |       5830 |       52
+ 2025-08-01 |       5786 |       52
+ 2025-09-01 |       5585 |       54
+ 2025-10-01 |       5984 |       61
+ 2025-11-01 |       5741 |       39
+ 2025-12-01 |       5885 |       41
+ 2026-01-01 |       5911 |       54
+ 2026-02-01 |       5278 |       56
+ 2026-03-01 |       5920 |       65
+ 2026-04-01 |       5697 |       47
+ 2026-05-01 |       6044 |       59
+ 2026-06-01 |       5699 |       72
+ 2026-07-01 |       5922 |       56
+ 2026-08-01 |       5824 |       72
+
+== d02d After the upgrade: does the encounter department name match the encounter specialty name?
+ encounters_with_department | dept_matches_encounter_specialty | dept_differs 
+----------------------------+----------------------------------+--------------
+                      81254 |                            78573 |         2681
+
+== d02e Providers: does their current department name match their specialty?
+ providers | dept_matches_specialty | dept_differs 
+-----------+------------------------+--------------
+       318 |                    318 |            0
+
+== d03 Suspected duplicates: same first name + last name + birth date (case and spaces ignored)
+ groups | patient_ids_involved | extra_ids_if_duplicates | groups_same_city | largest_group 
+--------+----------------------+-------------------------+------------------+---------------
+    462 |                  925 |                     463 |              429 |             3
+
+== d03b Same test without lower/trim: how many groups only appear once spelling is normalised?
+ groups_exact_spelling | groups_normalised 
+-----------------------+-------------------
+                   157 |               462
+
+== d03c Five example groups (to judge: same person or coincidence?). Names and birth dates are not printed (data minimisation):
+   each row says only whether it agrees with the first record of its group
+ group_no | patient_id | name_spelled_identically | birth_year | sex_as_typed | same_place_and_registration | encounters 
+----------+------------+--------------------------+------------+--------------+-----------------------------+------------
+        1 |     716230 | t                        |       1951 | 1            | t                           |          3
+        1 |     740026 | f                        |       1951 | 1            | t                           |          1
+        2 |     727260 | t                        |       2016 | (empty)      | t                           |          7
+        2 |     740105 | f                        |       2016 | (empty)      | t                           |          2
+        3 |     705521 | t                        |       1998 | (empty)      | t                           |          8
+        3 |     740282 | f                        |       1998 | (empty)      | t                           |          4
+        4 |     721668 | t                        |       1965 | (empty)      | t                           |          1
+        4 |     740377 | t                        |       1965 | (empty)      | t                           |          3
+        5 |     739089 | t                        |       1996 | Female       | t                           |          2
+        5 |     740089 | t                        |       1996 | Female       | t                           |          3
+
+== d03g Within each group, where does the later ID sit? (a block of IDs at the end of the range suggests a bulk re-registration)
+      member       | ids | ids_above_740000 | lowest | highest 
+-------------------+-----+------------------+--------+---------
+ first ID in group | 462 |                0 | 700125 |  739912
+ later ID in group | 463 |              424 | 702504 |  740519
+
+ all_patient_ids_above_740000 
+------------------------------
+                          520
+
+== d03h Do the pairs agree on everything else? (sex, city, region, registration date)
+ pairs | same_city_region_registration | name_spelled_differently | sex_coded_differently 
+-------+-------------------------------+--------------------------+-----------------------
+   464 |                           424 |                      305 |                    35
+
+== d03d How varied are names? (a small pool makes coincidences likely)
+ distinct_first_names | distinct_last_names | patients | no_birth_date 
+----------------------+---------------------+----------+---------------
+                   28 |                  25 |    40520 |             0
+
+== d03e sex: every value written, and how often
+ sex_value | patients 
+-----------+----------
+ F         |     6713
+ M         |     6557
+ f         |     3511
+ m         |     3467
+ Female    |     3431
+ U         |     3403
+ 1         |     3375
+ (empty)   |     3372
+ Male      |     3354
+ 2         |     3337
+
+== d03f Dates that cannot be right
+ born_in_future | born_after_registration | born_before_1900 
+----------------+-------------------------+------------------
+             24 |                    1645 |               70
+
+== d04 Bills per encounter
+ bills_on_encounter | encounters 
+--------------------+------------
+                  0 |       2806
+                  1 |     135463
+                  2 |        419
+
+== d04b Exact duplicate bills: every column equal except billing_id
+ duplicate_groups | extra_rows | extra_money_charged 
+------------------+------------+---------------------
+              420 |        420 |           872820.60
+
+== d04c Amounts that cannot be right
+ charge_empty | charge_zero | charge_negative | negative_total | paid_more_than_charged | paid_empty | min_charge | max_charge | median_charge 
+--------------+-------------+-----------------+----------------+------------------------+------------+------------+------------+---------------
+            0 |           0 |             141 |     -297981.30 |                    577 |          0 |  -23317.01 |   49438.13 |       344.145
+
+== d04d Very large charges (top 10): data-entry slips or real?
+ billing_id | encounter_id | charge_amount | paid_amount | payment_status | visit_type 
+------------+--------------+---------------+-------------+----------------+------------
+    8133823 |      1133823 |      49438.13 |    44494.32 | paid           | inpatient
+    8130226 |      1130226 |      48998.18 |    36748.64 | written_off    | inpatient
+    8054510 |      1054510 |      48952.37 |    24476.19 | paid           | inpatient
+    8043721 |      1043721 |      48933.79 |    48933.79 | paid           | inpatient
+    8129191 |      1129191 |      48694.97 |    24347.49 | paid           | inpatient
+    8028981 |      1028981 |      48403.11 |        0.00 | outstanding    | inpatient
+    8055367 |      1055367 |      48309.19 |    43478.27 | outstanding    | inpatient
+    8096274 |      1096274 |      48037.75 |        0.00 | outstanding    | inpatient
+    8106024 |      1106024 |      47568.83 |    42811.95 | outstanding    | inpatient
+    8087763 |      1087763 |      47520.82 |    23760.41 | written_off    | inpatient
+
+== d04e payment_status and payer_type values
+  column_name   |       value       | rows  |   charged    
+----------------+-------------------+-------+--------------
+ payer_type     | NHIS              | 67940 | 131403167.51
+ payer_type     | private_insurance | 23410 |  45475270.43
+ payer_type     | self_pay          | 22921 |  45083402.62
+ payer_type     | corporate         | 22341 |  43312366.45
+ payment_status | paid              | 54113 | 104518459.25
+ payment_status | partially_paid    | 27947 |  53815951.35
+ payment_status | outstanding       | 27444 |  53618619.65
+ payment_status | written_off       | 27108 |  53321176.76
+
+== d04e2 Payment status vs amount paid (F-13): does the status agree with the money?
+ payment_status | lines  | paid_nothing | paid_part | paid_in_full |   charged    |     paid     |   unpaid    
+----------------+--------+--------------+-----------+--------------+--------------+--------------+-------------
+ outstanding    |  27444 |         4861 |     13546 |         9040 |  53618619.65 |  36782812.60 | 16922635.24
+ paid           |  54113 |         9056 |     27209 |        17857 | 104518459.25 |  72456762.18 | 32248438.22
+ partially_paid |  27947 |         4573 |     14069 |         9308 |  53815951.35 |  37398107.60 | 16753832.72
+ written_off    |  27108 |         4542 |     13599 |         8968 |  53321176.76 |  36975250.27 | 16500123.97
+                | 136612 |        23032 |     68423 |        45173 | 265274207.01 | 183612932.65 | 82425030.15
+
+== d04f Billing date vs visit: billed before admission, or long after discharge
+ bills_with_encounter | billed_before_admission | billed_90_days_after | different_month_from_admission 
+----------------------+-------------------------+----------------------+--------------------------------
+               136301 |                       0 |                    0 |                              0
+
+== d04g Negative charges: reversals of a positive bill on the same encounter, or stand-alone?
+ negative_bills | has_matching_positive | on_missing_encounter 
+----------------+-----------------------+----------------------
+            141 |                     0 |                    0
+
+== d04h Encounters with no bill: are they also the encounters with no diagnosis or procedure?
+ visit_type | no_bill | also_no_diagnosis | also_no_procedure |  earliest  |   latest   
+------------+---------+-------------------+-------------------+------------+------------
+ emergency  |     257 |               257 |               257 | 2024-09-08 | 2026-08-31
+ inpatient  |     270 |               270 |               270 | 2024-09-08 | 2026-08-30
+ outpatient |    2279 |              2279 |              2279 | 2024-09-01 | 2026-08-31
+            |    2806 |              2806 |              2806 | 2024-09-01 | 2026-08-31
+
+== d05 Stay dates by visit type
+ visit_type | encounters | no_admission_date | no_discharge_date | discharge_before_admission | same_day | avg_days | max_days 
+------------+------------+-------------------+-------------------+----------------------------+----------+----------+----------
+ emergency  |      28542 |                 0 |               115 |                         37 |     5262 |     2.90 |       25
+ inpatient  |      29470 |                 0 |               450 |                         41 |     5150 |     2.87 |       25
+ outpatient |      80676 |                 0 |                 0 |                        102 |    80574 |     0.00 |        0
+
+== d05b Open encounters: how old are they? (recent = still in hospital; old = never closed)
+ visit_type | open_encounters | admitted_last_30_days_of_data |   oldest   |   newest   
+------------+-----------------+-------------------------------+------------+------------
+ emergency  |             115 |                           115 | 2026-08-09 | 2026-08-31
+ inpatient  |             450 |                           138 | 2024-09-01 | 2026-08-31
+
+== d05c discharge_disposition and admission_source values
+      column_name      |        value        | encounters 
+-----------------------+---------------------+------------
+ admission_source      | walk_in             |      60893
+ admission_source      | referral            |      42952
+ admission_source      | ambulance           |      16131
+ admission_source      | transfer            |      11189
+ admission_source      | clinic              |       7523
+ discharge_disposition | home                |     108051
+ discharge_disposition | home_health         |       9516
+ discharge_disposition | transferred         |       8206
+ discharge_disposition | against_advice      |       5264
+ discharge_disposition | planned_readmission |       4961
+ discharge_disposition | expired             |       2690
+
+== d05d Overlaps: a patient admitted again before the previous stay ended
+ starts_before_previous_discharge | starts_on_previous_discharge_day 
+----------------------------------+----------------------------------
+                             1439 |                             1451
+
+== d05e The brief definition, piece by piece: what kind of encounter follows a discharge within 30 days?
+ index_type |  next_encounter_type  | index_discharges 
+------------+-----------------------+------------------
+ emergency  | emergency             |             1639
+ emergency  | inpatient             |             1346
+ emergency  | (none within 30 days) |            21671
+ emergency  | outpatient            |             3771
+ inpatient  | emergency             |             1339
+ inpatient  | inpatient             |             2216
+ inpatient  | (none within 30 days) |            19905
+ inpatient  | outpatient            |             5560
+ outpatient | emergency             |             3771
+ outpatient | inpatient             |             3857
+ outpatient | (none within 30 days) |            61958
+ outpatient | outpatient            |            11090
+
+== d05f Data window: discharges in the last 30 days cannot yet show a readmission
+ first_admission | last_admission | last_discharge | discharges_in_last_30_days 
+-----------------+----------------+----------------+----------------------------
+ 2024-09-01      | 2026-08-31     | 2026-08-31     |                       5611
+
+== d06 ICD-10 codes: dotted vs undotted, and the same code written two ways
+ icd10_code | normalised | diagnoses | descriptions 
+------------+------------+-----------+--------------
+ B50.9      | B509       |     11866 |            1
+ B509       | B509       |       910 |            1
+ C50.911    | C50911     |     12641 |            1
+ C50911     | C50911     |       857 |            1
+ D57.1      | D571       |     11808 |            1
+ D571       | D571       |       901 |            1
+ E11.9      | E119       |     11907 |            1
+ E119       | E119       |       834 |            1
+ E78.5      | E785       |     11818 |            1
+ E785       | E785       |       907 |            1
+ F32.9      | F329       |     11914 |            1
+ F329       | F329       |       852 |            1
+ I50.9      | I509       |     11933 |            1
+ I509       | I509       |       911 |            1
+ I63.9      | I639       |     11890 |            1
+ I639       | I639       |       858 |            1
+ J18.9      | J189       |     11851 |            1
+ J189       | J189       |       906 |            1
+ J44.9      | J449       |     11812 |            1
+ J449       | J449       |       897 |            1
+ J45.909    | J45909     |     11808 |            1
+ J45909     | J45909     |       885 |            1
+ K35.80     | K3580      |     11627 |            1
+ K3580      | K3580      |       928 |            1
+ N18.3      | N183       |     11955 |            1
+ N183       | N183       |       870 |            1
+ N39.0      | N390       |     11871 |            1
+ N390       | N390       |       896 |            1
+ R07.9      | R079       |     11912 |            1
+ R079       | R079       |       948 |            1
+ S72.001A   | S72001A    |     11891 |            1
+ S72001A    | S72001A    |       885 |            1
+ Z38.00     | Z3800      |     11837 |            1
+ Z3800      | Z3800      |       869 |            1
+
+== d06b How much of the diagnoses table uses a non-standard spelling of a code that also exists in standard form
+ undotted_rows_in_split_codes | rows_in_split_codes | all_diagnoses 
+------------------------------+---------------------+---------------
+                        15114 |              217455 |        255612
+
+== d06c Other code oddities
+ icd_empty | icd_spaces | icd_lowercase | icd_distinct 
+-----------+------------+---------------+--------------
+         0 |          0 |             0 |           37
+
+ cpt_empty | cpt_distinct | cpt_not_5_digits 
+-----------+--------------+------------------
+         0 |           15 |                0
+
+== d06d Same diagnosis code twice on one encounter (would double a Q2 pair if not counted once)
+ repeated_pairs | extra_rows 
+----------------+------------
+           2100 |       2100
+
+== d06e Primary diagnosis: how many per encounter?
+ primaries | encounters 
+-----------+------------
+         0 |       2806
+         1 |     134367
+         2 |       1513
+         3 |          2
+
+== d06f Encounters with no diagnosis / no procedure
+ no_diagnosis | no_procedure | encounters 
+--------------+--------------+------------
+         2806 |        54152 |     138688
+
+== d06g Procedure done by a different provider from the encounter provider
+ procedures | same_provider | different_provider 
+------------+---------------+--------------------
+     126377 |        126169 |                208
+
+== d07 When does encounters.department_id start being filled? (by admission month)
+   month    | encounters | with_department | pct_filled 
+------------+------------+-----------------+------------
+ 2024-09-01 |       5523 |               0 |        0.0
+ 2024-10-01 |       5833 |               0 |        0.0
+ 2024-11-01 |       5624 |               0 |        0.0
+ 2024-12-01 |       5995 |               0 |        0.0
+ 2025-01-01 |       5930 |               0 |        0.0
+ 2025-02-01 |       5318 |               0 |        0.0
+ 2025-03-01 |       5837 |               0 |        0.0
+ 2025-04-01 |       5809 |               0 |        0.0
+ 2025-05-01 |       5847 |               0 |        0.0
+ 2025-06-01 |       5718 |               0 |        0.0
+ 2025-07-01 |       5842 |            5842 |      100.0
+ 2025-08-01 |       5795 |            5795 |      100.0
+ 2025-09-01 |       5598 |            5598 |      100.0
+ 2025-10-01 |       5994 |            5994 |      100.0
+ 2025-11-01 |       5755 |            5755 |      100.0
+ 2025-12-01 |       5894 |            5894 |      100.0
+ 2026-01-01 |       5918 |            5918 |      100.0
+ 2026-02-01 |       5286 |            5286 |      100.0
+ 2026-03-01 |       5929 |            5929 |      100.0
+ 2026-04-01 |       5709 |            5709 |      100.0
+ 2026-05-01 |       6055 |            6055 |      100.0
+ 2026-06-01 |       5710 |            5710 |      100.0
+ 2026-07-01 |       5939 |            5939 |      100.0
+ 2026-08-01 |       5830 |            5830 |      100.0
+
+== d07b First and last day with / without a department
+ first_with_department | last_without_department 
+-----------------------+-------------------------
+ 2025-07-01            | 2025-06-30
+
+== d07c After the upgrade: does the encounter department equal the provider's CURRENT department?
+ encounters_with_department | same_as_current | different_from_current 
+----------------------------+-----------------+------------------------
+                      81106 |           77457 |                   3649
+
+== d07d Providers seen in more than one department after the upgrade (= a recorded move)
+ departments_seen | providers 
+------------------+-----------
+                1 |       289
+                2 |        29
+
+ providers_total | no_encounter_after_upgrade 
+-----------------+----------------------------
+             318 |                          0
+
+== d07e Example providers with more than one department: when did each department appear?
+ provider_id | department_id | department_name  |      hospital_name      | first_seen | last_seen  | encounters | current_department 
+-------------+---------------+------------------+-------------------------+------------+------------+------------+--------------------
+        3001 |           208 | Oncology         | Ridge Memorial Hospital | 2025-07-02 | 2026-08-31 |         83 |                208
+        3001 |           220 | Oncology         | Korle Teaching Hospital | 2025-07-03 | 2026-05-24 |        178 |                208
+        3002 |           214 | Orthopaedics     | Korle Teaching Hospital | 2025-07-02 | 2025-07-20 |         11 |                202
+        3002 |           202 | Orthopaedics     | Ridge Memorial Hospital | 2025-07-04 | 2026-08-29 |        224 |                202
+        3007 |           212 | Psychiatry       | Ridge Memorial Hospital | 2025-07-05 | 2026-01-02 |         92 |                224
+        3007 |           224 | Psychiatry       | Korle Teaching Hospital | 2025-10-24 | 2026-08-31 |        165 |                224
+        3018 |           223 | Neurology        | Korle Teaching Hospital | 2025-07-01 | 2026-03-20 |        144 |                201
+        3018 |           201 | Cardiology       | Ridge Memorial Hospital | 2026-02-15 | 2026-08-31 |         93 |                201
+        3040 |           216 | General Medicine | Korle Teaching Hospital | 2025-07-02 | 2026-02-24 |        134 |                222
+        3040 |           222 | Pulmonology      | Korle Teaching Hospital | 2025-12-26 | 2026-08-31 |         99 |                222
+
+== d07h Two departments: a MOVE (one period ends before the next starts) or WORKING IN BOTH at once (periods overlap)?
+                pattern                 | provider_department_pairs 
+----------------------------------------+---------------------------
+ overlap over 31 days (working in both) |                        23
+ overlap up to 31 days (handover?)      |                         4
+ sequential (clean move)                |                         2
+
+== d07i Same hospital or different hospital, same specialty name or different?
+ same_hospital | same_unit_name | pairs 
+---------------+----------------+-------
+ f             | f              |     9
+ f             | t              |    14
+ t             | f              |     6
+
+== d07f Providers: hired after their own encounters? inactive but still seeing patients?
+ encounters_before_hire | providers_involved | inactive_providers_with_encounters 
+------------------------+--------------------+------------------------------------
+                      0 |                  0 |                                 12
+
+== d07g Duplicate providers? same NPI on more than one provider_id
+ npi_shared_groups | provider_ids_involved 
+-------------------+-----------------------
+                 0 |                     0
+
+== d08 visit_type
+   value    | count 
+------------+-------
+ outpatient | 80676
+ inpatient  | 29470
+ emergency  | 28542
+
+== d08b hospitals as written on departments
+ hospital_id |      hospital_name      | departments 
+-------------+-------------------------+-------------
+           1 | Ridge Memorial Hospital |          12
+           2 | Korle Teaching Hospital |          12
+           3 | Tema General Hospital   |           9
+
+== d08c specialty and department names: spaces or case variants?
+     tbl     | names | distinct_normalised 
+-------------+-------+---------------------
+ specialties |    12 |                  12
+ departments |    12 |                  12
+
+== d09-Q1 Distinct patients over the two years: patient IDs vs suspected people
+ distinct_patient_ids | distinct_people_if_duplicates_merged | overcount 
+----------------------+--------------------------------------+-----------
+                40598 |                                40135 |       463
+
+== d09-Q1b Encounters per specialty: encounter copy vs provider specialty (largest differences)
+       specialty_name       | using_encounter_copy | using_provider_specialty | difference 
+----------------------------+----------------------+--------------------------+------------
+ Obstetrics and Gynaecology |                 9762 |                     9702 |         60
+ General Surgery            |                 7512 |                     7456 |         56
+ Neurology                  |                 9143 |                     9087 |         56
+ Orthopaedics               |                10655 |                    10622 |         33
+ Cardiology                 |                 9093 |                     9073 |         20
+ Emergency Medicine         |                12067 |                    12049 |         18
+ Psychiatry                 |                11239 |                    11223 |         16
+ General Medicine           |                16293 |                    16308 |        -15
+ Paediatrics                |                13275 |                    13285 |        -10
+ Nephrology                 |                12116 |                    12109 |          7
+ Pulmonology                |                11997 |                    12002 |         -5
+ Oncology                   |                15536 |                    15532 |          4
+
+== d09-Q2 Diagnosis-procedure pairs: codes as typed vs codes with the dot restored
+ pairs_as_typed | pairs_normalised | top_pair_count_as_typed | top_pair_count_normalised 
+----------------+------------------+-------------------------+---------------------------
+            555 |              300 |                    1568 |                      1619
+
+== d09-Q2b Top 10 pairs after normalising, with the count an as-typed report would show
+ diagnosis | procedure | encounters_normalised | encounters_dotted_only | missed_by_as_typed 
+-----------+-----------+-----------------------+------------------------+--------------------
+ C50911    | 96413     |                  1619 |                   1568 |                 51
+ N390      | 99213     |                   897 |                    840 |                 57
+ I10       | 99213     |                   863 |                      0 |                863
+ I509      | 27130     |                   843 |                    786 |                 57
+ J449      | 99213     |                   840 |                    766 |                 74
+ B509      | 59400     |                   839 |                    777 |                 62
+ E785      | 99213     |                   839 |                    781 |                 58
+ O80       | 90837     |                   838 |                      0 |                838
+ I10       | 90471     |                   835 |                      0 |                835
+ Z3800     | 36415     |                   831 |                    780 |                 51
+
+== d09-Q3 Readmission rate: the brief definition, then one hole closed at a time (network-wide)
+                                     step                                     | index_discharges | readmissions | rate_pct 
+------------------------------------------------------------------------------+------------------+--------------+----------
+ 1 brief as written: any discharge, any next encounter                        |           138123 |        34589 |    25.04
+ 2 index = inpatient stays only                                               |            29020 |         9115 |    31.41
+ 3 + next encounter must be inpatient or emergency                            |            29020 |         4091 |    14.10
+ 4 + exclude index stays that ended in death or transfer                      |            26733 |         3812 |    14.26
+ 5 + next must start after the discharge day (not a same-day transfer)        |            26733 |         3506 |    13.11
+ 6 + readmission must be an inpatient stay (emergency visits no longer count) |            26733 |         2169 |     8.11
+ 7 + exclude index stays discharged as planned_readmission                    |            25006 |         1461 |     5.84
+ 8 + drop discharges in the last 30 days of data (not yet observable)         |            23984 |         1431 |     5.97
+
+== d09-Q3b Note: which encounter carries planned_readmission? (the index, or the return visit?)
+ visit_type | encounters_marked_planned_readmission 
+------------+---------------------------------------
+ emergency  |                                   836
+ inpatient  |                                  1754
+ outpatient |                                  2371
+
+== d09-Q4 Revenue (sum of charges): naive total vs the problems inside it
+  all_bills   | naive_q4_total_inner_join | dropped_orphan_bills | counted_twice_duplicates | negative_charges | written_off_charges 
+--------------+---------------------------+----------------------+--------------------------+------------------+---------------------
+ 265274207.01 |              264638029.45 |            636177.56 |                872820.60 |       -297981.30 |         53321176.76
+
+== d10 Reconciliation
+ step |                          stage                           |  rows  
+------+----------------------------------------------------------+--------
+    1 | Encounters in the extract                                | 138688
+    2 | ... with a patient that exists                           | 138593
+    3 | ... with a provider that exists                          | 138448
+    4 | ... with at least one bill, diagnosis or procedure       | 135882
+    5 | Encounters with a discharge date                         | 138123
+    6 | Bill lines in the extract                                | 136612
+    7 | ... whose encounter exists                               | 136301
+    8 | ... after removing exact duplicates                      | 135882
+    9 | Diagnosis rows                                           | 255612
+   10 | ... distinct code per encounter (code spellings unified) | 253512
+
+== d10b Supporting checks for statements in docs/data_findings.md
+                            statement                             | value 
+------------------------------------------------------------------+-------
+ existing encounters with two bills that are NOT exact duplicates |     0
+ duplicate bill groups on a missing encounter                     |     1
+ encounters with diagnoses but no primary diagnosis               |     0
+

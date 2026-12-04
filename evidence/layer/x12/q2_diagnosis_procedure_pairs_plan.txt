@@ -1,0 +1,30 @@
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=23.12..23.87 rows=300 width=110) (actual time=0.365..0.380 rows=300 loops=1)
+   Sort Key: a.encounters DESC, dx.icd10_code, px.cpt_code
+   Sort Method: quicksort  Memory: 67kB
+   Buffers: shared hit=11
+   ->  Hash Join  (cost=2.83..10.77 rows=300 width=110) (actual time=0.050..0.200 rows=300 loops=1)
+         Hash Cond: (a.procedure_key = px.procedure_key)
+         Buffers: shared hit=5
+         ->  Hash Join  (cost=1.47..8.42 rows=300 width=69) (actual time=0.027..0.123 rows=300 loops=1)
+               Hash Cond: (a.diagnosis_key = dx.diagnosis_key)
+               Buffers: shared hit=4
+               ->  Seq Scan on agg_diagnosis_procedure_pair a  (cost=0.00..6.00 rows=300 width=30) (actual time=0.004..0.028 rows=300 loops=1)
+                     Buffers: shared hit=3
+               ->  Hash  (cost=1.21..1.21 rows=21 width=47) (actual time=0.008..0.008 rows=21 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on dim_diagnosis dx  (cost=0.00..1.21 rows=21 width=47) (actual time=0.002..0.004 rows=21 loops=1)
+                           Buffers: shared hit=1
+         ->  Hash  (cost=1.16..1.16 rows=16 width=49) (actual time=0.014..0.016 rows=16 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 10kB
+               Buffers: shared hit=1
+               ->  Seq Scan on dim_procedure px  (cost=0.00..1.16 rows=16 width=49) (actual time=0.005..0.006 rows=16 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=230
+ Planning Time: 0.616 ms
+ Execution Time: 0.446 ms
+(26 rows)
+

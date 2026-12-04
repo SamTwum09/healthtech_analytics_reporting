@@ -1,0 +1,151 @@
+﻿SET
+SET
+UPDATE 0
+INSERT 0 1
+== Refresh run 10 started
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE FUNCTION
+-- 1/4 staging the clinical data
+BEGIN
+DROP TABLE
+SELECT 12
+SELECT 33
+SELECT 318
+SELECT 162080
+SELECT 554752
+SELECT 1022448
+SELECT 505508
+SELECT 546448
+COMMIT
+ANALYZE
+   staged 8 tables
+      [stage: 21.0 s]
+-- 2/4 building (one transaction)
+BEGIN
+SET
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+   reference dimensions up to date
+      [reference dims: 6.4 s]
+SELECT 318
+UPDATE 0
+SELECT 0
+UPDATE 0
+UPDATE 0
+INSERT 0 0
+INSERT 0 0
+   provider history: initial load = f , versions closed tonight = 0 , same-day versions overwritten = 0
+      [provider history: 0.0 s]
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+== Rebuilt tables ready (suffix: '__new' )
+      [create __new tables: 0.1 s]
+SELECT 15
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys deferred until after the load: 15
+SELECT 162080
+SELECT 160384
+SELECT 1048
+INSERT 0 160384
+INSERT 0 1
+INSERT 0 162080
+   people built
+      [people: 6.5 s]
+SELECT 458
+SELECT 544764
+CREATE INDEX
+ANALYZE
+SELECT 554752
+      [visits: keys and flags: 9.7 s]
+ALTER TABLE
+UPDATE 554752
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+SELECT 5792
+      [readmission: default: 5.6 s]
+SELECT 138356
+      [readmission: literal: 2.5 s]
+INSERT 0 554752
+      [visits: insert: 11.2 s]
+   fact_encounter built (data ends 2026-08-31 )
+INSERT 0 1014048
+INSERT 0 505508
+SELECT 546448
+INSERT 0 544768
+   link tables and bill lines built
+      [link tables + bills: 29.7 s]
+INSERT 0 864
+INSERT 0 300
+INSERT 0 289
+INSERT 0 312
+   summaries built
+      [summaries: 6.2 s]
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+   foreign keys restored and checked: 15
+      [foreign keys added + checked: 4.0 s]
+ANALYZE
+      [analyze: 1.0 s]
+-- 3/4 checking
+DO
+   all 7 pre-swap checks passed
+      [checks: 1.9 s]
+-- 4/4 swapping in
+CALL
+      [swap: 0.1 s]
+UPDATE 1
+COMMIT
+ run_id |  status   |    duration     
+--------+-----------+-----------------
+     10 | succeeded | 00:01:45.919333
+(1 row)
+
+== Refresh run 10 succeeded

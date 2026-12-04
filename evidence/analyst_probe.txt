@@ -1,0 +1,22 @@
+﻿== A1. Read a report (expect allowed, 00000)
+ visits 
+--------
+ 138688
+
+RESULT A1 read dw.agg_specialty_month: 00000
+== A2. Read the working copies of clinical data in etl (expect 42501)
+RESULT A2 read etl.stg_patients: 42501
+== A3. Read clinical data through the link in src (expect 42501)
+RESULT A3 read src.patients: 42501
+== A4. Change a report table (expect 42501)
+RESULT A4 delete from dw.agg_specialty_month: 42501
+== A5. Create a table in the reporting schema (expect 42501)
+RESULT A5 create table in dw: 42501
+== A6. Patient names or full birth dates in the reporting tables (expect 0 columns)
+ name_or_birth_date_columns 
+----------------------------
+                          0
+
+== A7. Read the clinical database directly (expect 42501)
+You are now connected to database "healthtech" as user "reporting_analyst".
+RESULT A7 read clinical.patients: 42501

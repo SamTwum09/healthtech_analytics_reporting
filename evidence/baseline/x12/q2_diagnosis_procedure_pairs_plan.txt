@@ -1,0 +1,39 @@
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=720413.61..720415.00 rows=555 width=20) (actual time=23137.460..23193.918 rows=555 loops=1)
+   Sort Key: (count(DISTINCT d.encounter_id)) DESC, d.icd10_code, p.cpt_code
+   Sort Method: quicksort  Memory: 51kB
+   Buffers: shared hit=1342 read=50207, temp read=36243 written=36419
+   ->  GroupAggregate  (cost=284141.01..720388.31 rows=555 width=20) (actual time=21216.573..23192.814 rows=555 loops=1)
+         Group Key: d.icd10_code, p.cpt_code
+         Buffers: shared hit=1339 read=50207, temp read=36243 written=36419
+         ->  Gather Merge  (cost=284141.01..693990.04 rows=3519030 width=16) (actual time=21212.581..22736.279 rows=2844216 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=1339 read=50207, temp read=36243 written=36419
+               ->  Sort  (cost=283140.98..286806.64 rows=1466262 width=16) (actual time=21086.702..21273.568 rows=948072 loops=3)
+                     Sort Key: d.icd10_code, p.cpt_code, d.encounter_id
+                     Sort Method: external merge  Disk: 24216kB
+                     Buffers: shared hit=1339 read=50207, temp read=36243 written=36419
+                     Worker 0:  Sort Method: external merge  Disk: 25808kB
+                     Worker 1:  Sort Method: external merge  Disk: 25328kB
+                     ->  Parallel Hash Join  (cost=34914.79..107908.54 rows=1466262 width=16) (actual time=3708.519..5873.338 rows=948072 loops=3)
+                           Hash Cond: (d.encounter_id = p.encounter_id)
+                           Buffers: shared hit=1211 read=50207, temp read=17438 written=17568
+                           ->  Parallel Seq Scan on diagnoses d  (cost=0.00..46524.60 rows=1278060 width=10) (actual time=0.076..555.149 rows=1022448 loops=3)
+                                 Buffers: shared hit=577 read=33167
+                           ->  Parallel Hash  (cost=23933.24..23933.24 rows=631724 width=10) (actual time=1960.923..1960.924 rows=505508 loops=3)
+                                 Buckets: 262144  Batches: 16  Memory Usage: 6560kB
+                                 Buffers: shared hit=576 read=17040, temp written=5632
+                                 ->  Parallel Seq Scan on procedures p  (cost=0.00..23933.24 rows=631724 width=10) (actual time=836.458..1356.724 rows=505508 loops=3)
+                                       Buffers: shared hit=576 read=17040
+ Planning:
+   Buffers: shared hit=124
+ Planning Time: 0.844 ms
+ JIT:
+   Functions: 33
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 2.116 ms, Inlining 855.831 ms, Optimization 869.464 ms, Emission 784.596 ms, Total 2512.007 ms
+ Execution Time: 23214.811 ms
+(35 rows)
+

@@ -1,0 +1,57 @@
+﻿== Size of every reporting table and its indexes
+          table_name          | rows_estimate | table_size | indexes | index_size 
+------------------------------+---------------+------------+---------+------------
+ fact_encounter               |        138688 | 17 MB      |       3 | 9928 kB
+ bridge_encounter_diagnosis   |        253512 | 11 MB      |       2 | 9512 kB
+ fact_billing                 |        136192 | 12 MB      |       2 | 5984 kB
+ bridge_encounter_procedure   |        126377 | 4512 kB    |       2 | 4672 kB
+ dim_person                   |         40097 | 2776 kB    |       1 | 1184 kB
+ map_patient_person           |         40520 | 1808 kB    |       1 | 1552 kB
+ dim_date                     |         13149 | 816 kB     |       2 | 608 kB
+ agg_specialty_month          |           864 | 88 kB      |       1 | 56 kB
+ dim_provider                 |           319 | 72 kB      |       3 | 64 kB
+ agg_diagnosis_procedure_pair |           300 | 48 kB      |       1 | 16 kB
+ agg_revenue_month            |           312 | 48 kB      |       1 | 16 kB
+ agg_readmission_month        |           289 | 40 kB      |       1 | 16 kB
+ dim_procedure                |            16 | 16 kB      |       2 | 32 kB
+ dim_department               |            34 | 16 kB      |       2 | 32 kB
+ dim_specialty                |            13 | 16 kB      |       2 | 32 kB
+ dim_diagnosis                |            21 | 16 kB      |       2 | 32 kB
+
+== Totals
+ all_tables | all_indexes | index_share_pct | whole_reporting_database 
+------------+-------------+-----------------+--------------------------
+ 50 MB      | 33 MB       |            39.7 | 149 MB
+
+== Every index (name and what it is on)
+          tablename           |             indexname             |                                                              indexdef                                                               
+------------------------------+-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+ agg_diagnosis_procedure_pair | agg_diagnosis_procedure_pair_pkey | CREATE UNIQUE INDEX agg_diagnosis_procedure_pair_pkey ON dw.agg_diagnosis_procedure_pair USING btree (diagnosis_key, procedure_key)
+ agg_readmission_month        | agg_readmission_month_pkey        | CREATE UNIQUE INDEX agg_readmission_month_pkey ON dw.agg_readmission_month USING btree (specialty_key, month_start)
+ agg_revenue_month            | agg_revenue_month_pkey            | CREATE UNIQUE INDEX agg_revenue_month_pkey ON dw.agg_revenue_month USING btree (specialty_key, month_start)
+ agg_specialty_month          | agg_specialty_month_pkey          | CREATE UNIQUE INDEX agg_specialty_month_pkey ON dw.agg_specialty_month USING btree (specialty_key, visit_type, month_start)
+ bridge_encounter_diagnosis   | bridge_enc_dx_diagnosis_idx       | CREATE INDEX bridge_enc_dx_diagnosis_idx ON dw.bridge_encounter_diagnosis USING btree (diagnosis_key)
+ bridge_encounter_diagnosis   | bridge_encounter_diagnosis_pkey   | CREATE UNIQUE INDEX bridge_encounter_diagnosis_pkey ON dw.bridge_encounter_diagnosis USING btree (encounter_id, diagnosis_key)
+ bridge_encounter_procedure   | bridge_enc_px_procedure_idx       | CREATE INDEX bridge_enc_px_procedure_idx ON dw.bridge_encounter_procedure USING btree (procedure_key)
+ bridge_encounter_procedure   | bridge_encounter_procedure_pkey   | CREATE UNIQUE INDEX bridge_encounter_procedure_pkey ON dw.bridge_encounter_procedure USING btree (encounter_id, procedure_key)
+ dim_date                     | dim_date_calendar_date_key        | CREATE UNIQUE INDEX dim_date_calendar_date_key ON dw.dim_date USING btree (calendar_date)
+ dim_date                     | dim_date_pkey                     | CREATE UNIQUE INDEX dim_date_pkey ON dw.dim_date USING btree (date_key)
+ dim_department               | dim_department_department_id_key  | CREATE UNIQUE INDEX dim_department_department_id_key ON dw.dim_department USING btree (department_id)
+ dim_department               | dim_department_pkey               | CREATE UNIQUE INDEX dim_department_pkey ON dw.dim_department USING btree (department_key)
+ dim_diagnosis                | dim_diagnosis_icd10_code_key      | CREATE UNIQUE INDEX dim_diagnosis_icd10_code_key ON dw.dim_diagnosis USING btree (icd10_code)
+ dim_diagnosis                | dim_diagnosis_pkey                | CREATE UNIQUE INDEX dim_diagnosis_pkey ON dw.dim_diagnosis USING btree (diagnosis_key)
+ dim_person                   | dim_person_pkey                   | CREATE UNIQUE INDEX dim_person_pkey ON dw.dim_person USING btree (person_key)
+ dim_procedure                | dim_procedure_cpt_code_key        | CREATE UNIQUE INDEX dim_procedure_cpt_code_key ON dw.dim_procedure USING btree (cpt_code)
+ dim_procedure                | dim_procedure_pkey                | CREATE UNIQUE INDEX dim_procedure_pkey ON dw.dim_procedure USING btree (procedure_key)
+ dim_provider                 | dim_provider_no_overlap           | CREATE INDEX dim_provider_no_overlap ON dw.dim_provider USING gist (provider_id, daterange(valid_from, valid_to))
+ dim_provider                 | dim_provider_one_current          | CREATE UNIQUE INDEX dim_provider_one_current ON dw.dim_provider USING btree (provider_id) WHERE is_current
+ dim_provider                 | dim_provider_pkey                 | CREATE UNIQUE INDEX dim_provider_pkey ON dw.dim_provider USING btree (provider_key)
+ dim_specialty                | dim_specialty_pkey                | CREATE UNIQUE INDEX dim_specialty_pkey ON dw.dim_specialty USING btree (specialty_key)
+ dim_specialty                | dim_specialty_specialty_id_key    | CREATE UNIQUE INDEX dim_specialty_specialty_id_key ON dw.dim_specialty USING btree (specialty_id)
+ fact_billing                 | fact_billing_encounter_idx        | CREATE INDEX fact_billing_encounter_idx ON dw.fact_billing USING btree (encounter_id)
+ fact_billing                 | fact_billing_pkey                 | CREATE UNIQUE INDEX fact_billing_pkey ON dw.fact_billing USING btree (billing_id)
+ fact_encounter               | fact_encounter_person_adm_idx     | CREATE INDEX fact_encounter_person_adm_idx ON dw.fact_encounter USING btree (person_key, admission_date)
+ fact_encounter               | fact_encounter_pkey               | CREATE UNIQUE INDEX fact_encounter_pkey ON dw.fact_encounter USING btree (encounter_id)
+ fact_encounter               | fact_encounter_spec_adm_idx       | CREATE INDEX fact_encounter_spec_adm_idx ON dw.fact_encounter USING btree (specialty_key, admission_date_key)
+ map_patient_person           | map_patient_person_pkey           | CREATE UNIQUE INDEX map_patient_person_pkey ON dw.map_patient_person USING btree (patient_id)
+
