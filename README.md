@@ -2,8 +2,6 @@
 
 > The supplied bundle (`M04_Resources.zip`) contained only `schema.sql`, `load.sql` and `data/*.csv`. Everything else in this folder (this README, `docker-compose.yml`, `.env.example`, `.gitignore`, `scale_up.py`, and everything under `docs/`, `sql/`, `scripts/`, `tests/` and `evidence/`) I wrote for this project. Paths in every document are written from this folder.
 
-> **One file is not in this repository yet: `sql/03_reporting/01_setup.sql`** (Reporting layer, step 2: creates the reporting database, its three logins and the read-only link to the clinical database). My organisation's pre-commit security scan flagged two of its lines as a possible hardcoded password. They are not: the value given there is the psql variable `reader_password`, filled in at run time from the `REPORTING_READER_PASSWORD` environment setting, and no password is stored anywhere in the project. The file is waiting for the security team to confirm this and will be added unchanged once they do. Until then, Reporting layer step 2 cannot be run from a clone; everything else (the other SQL, scripts, tests, documents and evidence) is here.
-
 ## Deliverables: where to find each one
 
 | What the brief asks for | Where it is |
